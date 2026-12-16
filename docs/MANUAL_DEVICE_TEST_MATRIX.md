@@ -15,8 +15,16 @@ Mulai setidaknya dengan satu Pixel/reference device bila ada, Samsung Galaxy, Xi
 | Non-target | Buka app bukan target | Tidak ada gate |
 | Gate | Tap, Back, Home, rotate, split-screen | Overlay state/recovery |
 | Activity | Mulai tilawah dari gate | Foreground success |
-| Audio | TikTok/Instagram aktif sebelum gate | Focus result, sound fade/stop |
-| Audio fallback | Sumber tetap bersuara | Manual-stop path |
+| Audio / focus | TikTok, Instagram, Facebook active media before gate; start visible Recitation Activity | Request result/callback, source playback state, measured audible fade/stop |
+| Audio / dedicated pause | Test KEYCODE_MEDIA_PAUSE down/up; ensure no toggle behavior | Current media session/package, pause state, no accidental start |
+| Audio / mismatch | Another music player owns media controls while a different selected app triggers gate | Confirm Quran First does not pause unrelated playback without safe package/session match |
+| Audio / media session | Test with and without published MediaSession; Notification Listener denied/granted | Availability, session package, pause result, additional permission behavior |
+| Audio / old OS | Android 11 or lower if in support range | Source app cooperation; expected possibility of continuing audio |
+| Audio / newer OS | Android 12, Android 15 targetSdk 35+, Android 17 behavior-change test where device/build available | Focus request result while Recitation Activity top; repeat after Activity backgrounded |
+| Audio / PiP | Target app video enters PiP after gate | Targeted PiP detection/dismiss attempt and remaining sound |
+| Audio / manual stop gate | Focus/pause unavailable, request denied, or audio still audible | Mic remains OFF; clear manual-stop instruction; retry/confirmation works |
+| Audio / interruption | Incoming call, alarm, assistant, notification, Bluetooth route change | Pause state, focus callback, mic stop/recovery; no auto-start of target audio |
+| Audio fallback | Source audio does not pause | User can stop it manually; do not begin microphone until confirmed/retried |
 | Microphone | Allow/deny/revoke | State/error; tidak hidden capture |
 | Speech | Ruang tenang/berisik/headset | Recognition/error |
 | Bluetooth | Connect/disconnect headset | Input route/recovery |
