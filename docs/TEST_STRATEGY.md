@@ -6,7 +6,7 @@ Uji perilaku pengguna, bukan implementation detail saja. Setiap requirement dipe
 ## Lapisan test
 
 ### Unit
-Sequential cursor; passage ranges; surah boundary; completion state machine; unlock expiry; setting validation; engine event mapping; retry/error transitions.
+Sequential cursor; passage ranges; surah boundary; completion state machine; unlock expiry; setting validation (preset 15/30/60/120 menit, custom menit/jam, invalid/empty/overflow); engine event mapping; retry/error transitions.
 
 ### Android instrumented
 AccessibilityService config/lifecycle; overlay attach/detach; Activity transitions; runtime permissions; Audio Focus result/callback/release; persistence/process recreation; foreground service bila nanti disetujui.
@@ -43,7 +43,7 @@ OEM lifecycle; Accessibility event reliability; overlay/touch/system navigation;
 | T-018 | Unlock aktif | Semua app target terbuka bersama setelah satu sesi tilawah sukses; tidak gate berulang pada app mana pun. |
 | T-025 | Timer mulai | Timer bersama dimulai tepat saat tilawah sukses, bukan saat app target pertama dibuka. |
 | T-019 | Unlock expired | Semua app target kembali memunculkan gate setelah satu grant bersama kedaluwarsa. |
-| T-026 | HP idle selama masa bebas | Timer tetap berjalan saat pengguna belum membuka app target; sisa durasi berkurang sesuai waktu berlalu. |
+| T-026 | HP idle selama masa bebas | Timer tetap berjalan saat pengguna belum membuka app target; sisa durasi berkurang sesuai waktu berlalu. |\n| T-027 | Pilih preset durasi | Setiap preset 15, 30, 60, 120 menit diteruskan sebagai durasi unlock bersama yang benar. |\n| T-028 | Masukkan durasi custom | Nilai custom menit/jam yang valid diterima dan digunakan; nilai kosong/tidak valid/di luar batas ditolak dengan pesan jelas. Batas ditetapkan sebelum test final. |
 | T-020 | Accessibility dimatikan | Status proteksi menunjukkan nonaktif. |
 | T-021 | Process killed | Recovery sesuai aturan sesi/unlock. |
 | T-022 | Reboot | Recovery sesuai timer/cursor. |
