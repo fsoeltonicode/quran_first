@@ -3,12 +3,14 @@
 Ini rencana test, bukan bukti kompatibilitas. Tambahkan hasil hanya setelah test dilakukan.
 
 ## Device coverage
-Mulai setidaknya dengan satu Pixel/reference device bila ada, Samsung Galaxy, Xiaomi/Redmi, OPPO/realme, dan Vivo. Catat model exact, Android, OEM skin, security patch bila relevan, dan battery optimization.
+Prioritas pertama adalah satu HP fisik yang menjalankan Android API 24/25 untuk membuktikan batas minimum kandidat, lalu API 26+ dan versi lebih baru. Setelah itu, cakup setidaknya Samsung Galaxy, Xiaomi/Redmi, OPPO/realme, dan Vivo bila perangkat tersedia. Catat model exact, Android/API, OEM skin, security patch bila relevan, dan battery optimization.
 
 ## Test matrix
 
 | Area | Test | Evidence |
 |---|---|---|
+| Minimum OS | Install dan jalankan semua fitur inti pada Android API 24/25 | Model HP fisik, API/build, hasil tiap requirement, log aman |
+| Engine minimum OS | Download/cache/init Tilawa Full, recite, stop, offline reload pada API 24/25 | Runtime model identity, latency, memory, mic state, offline result |
 | Setup | Install, first launch, permission education | Screenshot/consent path |
 | Accessibility | Enable/disable di Settings | Service state/event log |
 | App detection | Buka tiap target dari launcher | Latency/package |
@@ -19,6 +21,7 @@ Mulai setidaknya dengan satu Pixel/reference device bila ada, Samsung Galaxy, Xi
 | Audio / dedicated pause | Test KEYCODE_MEDIA_PAUSE down/up; ensure no toggle behavior | Current media session/package, pause state, no accidental start |
 | Audio / mismatch | Another music player owns media controls while a different selected app triggers gate | Confirm Quran First does not pause unrelated playback without safe package/session match |
 | Audio / media session | Test with and without published MediaSession; Notification Listener denied/granted | Availability, session package, pause result, additional permission behavior |
+| Audio / min OS | Android API 24/25; focus compatibility path and dedicated pause/manual stop | Focus API path, actual source audio result, mic stays OFF until manual confirmation when needed |
 | Audio / old OS | Android 11 or lower if in support range | Source app cooperation; expected possibility of continuing audio |
 | Audio / newer OS | Android 12, Android 15 targetSdk 35+, Android 17 behavior-change test where device/build available | Focus request result while Recitation Activity top; repeat after Activity backgrounded |
 | Audio / PiP | Target app video enters PiP after gate | Targeted PiP detection/dismiss attempt and remaining sound |
