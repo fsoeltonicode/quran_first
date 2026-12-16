@@ -9,7 +9,7 @@ Sumber:
 - Android README: https://github.com/yazinsai/tilawa/blob/main/packages/tilawa-android/README.md
 - Core changelog: https://github.com/yazinsai/tilawa/blob/main/packages/tilawa-core/CHANGELOG.md
 
-SDK artifact yang didokumentasikan: dev.tilawa:tilawa-android:2.4.0. Upstream menyebut native Android SDK **Experimental**.
+SDK artifact yang didokumentasikan: dev.tilawa:tilawa-android:2.4.0. Upstream menyebut native Android SDK **Experimental**. Pada README tag v2.4.0, Quickstart menggunakan Lite secara default; pilihan Full harus diberikan eksplisit melalui opsi tier dan dibuktikan dari identitas model runtime. Telemetry juga aktif secara default; Quran First harus mengatur telemetry OFF secara eksplisit dan memverifikasi trafik jaringan.
 
 Poin yang terdokumentasi:
 - Engine berjalan melalui QuickJS dan ONNX Runtime.
@@ -21,7 +21,7 @@ Poin yang terdokumentasi:
 - Quickstart memakai Lite 24.7 MB dan reference 8.5 MB secara default. Changelog v3 mencantumkan Full 68 MB dan Lite sekitar 25 MB. Quran First wajib memilih Full secara eksplisit dan memverifikasi model runtime; jangan menganggap default Full.
 - Telemetry aktif secara default. README mendokumentasikan TilawaOptions(telemetry = false). Quran First harus mematikannya dan menguji tidak ada request telemetry.
 - Event Flow menyediakan capability, position, checker. API/schema harus dicek pada versi yang dipin.
-- Full adalah pilihan POC berorientasi kualitas, bukan jaminan unggul pada semua metrik/device.
+- Full adalah pilihan POC berorientasi kualitas, bukan jaminan unggul pada semua metrik/device. Model-card v3 pada branch utama memiliki hasil evaluasi spesifik dataset; jangan menganggap hasil tersebut identik dengan model yang terpasang pada artifact Android 2.4.0 sebelum model ID dan SHA-256 dipastikan sama.
 - Penggunaan pertama dapat perlu download model/reference; offline-after-download harus diuji.
 - ONNX Runtime native libs menambah ukuran APK; upstream menyarankan ABI-specific APK atau App Bundle daripada universal APK.
 
@@ -44,7 +44,7 @@ Wajib diverifikasi saat implementasi:
 - `AudioFocusRequest` is available from API 26; Audio Focus behavior and fallback must therefore be checked separately on API 24/25. https://developer.android.com/reference/android/media/AudioFocusRequest
 - Status: API 24 is only a candidate minSdk until Quran First's complete core flow is tested on real API 24/25 hardware. Do not lower the dependency's floor or declare device support based on compilation alone.
 
-## 2. Android AccessibilityService dan overlay### Package visibility and app selection
+## 2. Android AccessibilityService dan overlay\n\n### Package visibility and app selection
 
 Official references:
 - https://developer.android.com/training/package-visibility
@@ -54,12 +54,12 @@ Official references:
 
 Findings:
 - Untuk aplikasi yang menarget Android 11/API 30 atau lebih tinggi, Android menyaring informasi aplikasi lain secara default. Sebagian aplikasi terlihat otomatis; untuk aplikasi lain, gunakan deklarasi `<queries>` yang sesuai.
-- `QUERY_ALL_PACKAGES` dapat memberi visibilitas luas ke aplikasi terpasang. Android menyebutnya pilihan untuk kasus langka; Google Play membatasi dan meminta deklarasi/kepatuhan policy karena inventaris aplikasi dianggap data pribadi dan sensitif.
+- `QUERY_ALL_PACKAGES` dapat memberi visibilitas luas ke aplikasi terpasang. Android menyebutnya pilihan untuk kasus langka; Google Play menganggap inventaris aplikasi sebagai data pribadi/sensitif dan hanya mengizinkan core use case tertentu (contoh: device search, antivirus, file manager, browser). App-blocker tidak secara eksplisit termasuk contoh yang diizinkan. Metode alternatif yang meniru visibilitas luas juga dapat dibatasi; jangan mencoba menghindari policy dengan intent query luas.
 - Quran First membutuhkan pemilihan aplikasi sebagai fitur inti, tetapi belum ada keputusan bahwa penggunaan `QUERY_ALL_PACKAGES` akan disetujui Play. Tidak boleh mengasumsikan kelayakan hanya karena AccessibilityService juga digunakan.
 - POC harus membuktikan desain app picker dengan cakupan paling kecil, mengevaluasi kebutuhan pencarian aplikasi arbitrer, mendokumentasikan izin/consent, dan membuat keputusan Play policy sebelum rilis.
 - Simpan daftar pilihan target lokal saja; jangan mengunggah inventaris atau pilihan pengguna ke server/ads/analytics.
 
-Evidence status: Android behavior documented; Quran First app picker implementation and Google Play eligibility remain POC / POLICY REVIEW REQUIRED.
+Evidence status: Android behavior documented; Google Play permission eligibility for Quran First broad discovery is HIGH RISK / NOT ESTABLISHED. Use a curated list and narrow package queries first; policy review required before arbitrary installed-app search.
 
 
 
