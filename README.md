@@ -4,13 +4,15 @@ Quran First adalah aplikasi Android untuk membantu pengguna mendahulukan tilawah
 
 ## Mulai dari sini
 1. Baca **AGENTS.md** sebelum mengubah apa pun.
-2. Baca **docs/PROJECT_BRIEF.md** untuk memahami produk.
-3. Baca **docs/DECISION_REGISTER.md** untuk membedakan keputusan yang disepakati, pilihan khusus POC, dan hal yang masih terbuka.
-4. Baca **docs/ARCHITECTURE.md** dan **docs/REQUIREMENTS.md** sebelum mengerjakan fitur.
-5. Ikuti **docs/DEVELOPMENT_WORKFLOW.md** dan **docs/QUALITY_GATES.md** untuk setiap perubahan.
+2. Baca **docs/AI_HANDOFF.md** untuk mengetahui posisi terakhir proyek, keputusan pemilik, pekerjaan berikutnya, dan seluruh checklist lintas fase.
+3. Baca **docs/PROJECT_BRIEF.md** untuk memahami produk.
+4. Baca **docs/DECISION_REGISTER.md** untuk membedakan keputusan yang disepakati, pilihan khusus POC, dan hal yang masih terbuka.
+5. Baca **docs/ARCHITECTURE.md** dan **docs/REQUIREMENTS.md** sebelum mengerjakan fitur.
+6. Ikuti **docs/DEVELOPMENT_WORKFLOW.md** dan **docs/QUALITY_GATES.md** untuk setiap perubahan.
 
 ## Dokumen inti
 - AGENTS.md — aturan AI coding agent.
+- docs/AI_HANDOFF.md — **panduan serah-terima AI dan tracker proyek**: status terakhir, riwayat kerja, keputusan owner, semua fase/checklist dengan penjelasan, dan task selanjutnya.
 - docs/PROJECT_BRIEF.md — tujuan, pengguna, ruang lingkup, prinsip.
 - docs/REQUIREMENTS.md — kebutuhan yang dapat diuji.
 - docs/ARCHITECTURE.md — tanggung jawab komponen.
@@ -20,11 +22,11 @@ Quran First adalah aplikasi Android untuk membantu pengguna mendahulukan tilawah
 - docs/DEVELOPMENT_WORKFLOW.md — branch, PR, CI, APK, feedback.
 - docs/QUALITY_GATES.md dan docs/TEST_STRATEGY.md — standar bukti dan test.
 - docs/MANUAL_DEVICE_TEST_MATRIX.md — test perangkat fisik.
-- docs/ROADMAP.md — urutan fase.
+- docs/ROADMAP.md — urutan fase dan exit criteria.
 - docs/TEMPLATES.md — template feature spec, implementation plan, ADR, bug.
 
 ## Status repository
-Saat dokumentasi ini dibuat, repository belum memiliki kode Android, konfigurasi Gradle, automated tests, GitHub Actions workflow, atau APK. Dokumen ini adalah fondasi keputusan dan proses, bukan bukti fitur telah diimplementasikan atau diuji.
+Snapshot 16 Desember 2026: fondasi dokumentasi sudah digabung ke main melalui PR #1 (squash commit `092fbc4016ca550f8e0f535e8e27d689cdfce206`). Fondasi ini belum merupakan aplikasi. Pada snapshot tersebut repository belum memiliki kode Android, konfigurasi Gradle, automated tests, GitHub Actions workflow, atau APK. **Gunakan docs/AI_HANDOFF.md sebagai sumber status operasional dan periksa GitHub untuk kondisi terbaru sebelum bekerja.**
 
 ## Aturan perubahan
 Perubahan dilakukan pada branch terfokus dan diajukan melalui pull request. Setiap PR melaporkan file yang berubah, perintah/test yang benar-benar dijalankan, keterbatasan, dan APK QA jika build berhasil. Penggabungan ke branch utama menunggu persetujuan pemilik.
