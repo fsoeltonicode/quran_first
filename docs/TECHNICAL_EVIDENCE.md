@@ -85,7 +85,7 @@ CI harus menjalankan PR checks dan menghasilkan QA APK hanya setelah build/test 
 
 ## 7. AI coding references
 
-- https://learn.chatgpt.com/docs/agent-configuration/agents-md
+- https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide (Using agents.md section)
 - https://github.com/openai/codex/blob/main/codex-rs/protocol/src/prompts/base_instructions/default.md
 - https://github.github.com/spec-kit/
 - https://github.github.com/spec-kit/quickstart
