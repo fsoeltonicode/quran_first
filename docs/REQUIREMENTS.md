@@ -21,7 +21,7 @@
 | FR-013 | Bacaan berurutan. | Sesi berikut dari ayat pertama yang belum selesai. | ACCEPTED |
 | FR-014 | Passage lintas surah. | Urutan mushaf dijaga dan sesuai batasan SDK. | DESIGN REQUIRED |
 | FR-015 | Unlock setelah target selesai. | Hanya completion valid membuka akses. | ACCEPTED; UX fallback OPEN |
-| FR-016 | Unlock berdurasi. | Expiry benar sesuai aturan foreground/background/restart. | DESIGN REQUIRED |
+| FR-016 | Unlock berdurasi. | Satu jatah waktu bersama mulai dihitung langsung saat tilawah berhasil selesai, tetap berkurang saat HP tidak dipakai, dan semua aplikasi target kembali terlindungi saat waktunya habis. | ACCEPTED PRODUCT BEHAVIOR; RESTART RULE OPEN |
 | FR-017 | Pemulihan ke app tujuan. | Mic stop, sesi ditutup, focus dilepas, gate hilang. | POC REQUIRED |
 | FR-018 | Gate kembali setelah expiry. | Pembukaan berikutnya memicu gate. | POC REQUIRED |
 | FR-019 | Pengguna dapat mematikan perlindungan. | Izin/layanan tetap dapat dicabut melalui Android. | ACCEPTED |
@@ -69,8 +69,7 @@
 3. Compose atau Views; state management/DI/database/navigation; desain visual final belum ditentukan.
 4. Cara teknis pencarian aplikasi lain, kebutuhan package visibility/izin luas, dan kelayakan kebijakan Google Play.
 5. Daftar final aplikasi rekomendasi (contoh awal sudah disetujui: TikTok, Instagram, Facebook, YouTube).
-6. Kapan jatah waktu unlock bersama mulai dihitung: segera setelah tilawah selesai atau saat pertama kali aplikasi target dibuka.
-7. Apakah timer tetap berjalan saat aplikasi tidak digunakan.
+6. Bagaimana jatah waktu bersama dipulihkan saat HP restart, jam sistem berubah, atau Quran First dihentikan paksa.
 8. Recovery saat force-stop/reboot/perubahan jam.
 9. Sesi terputus, panggilan, Bluetooth, layar mati, permission dicabut.
 10. Completion rules: confidence, self-correction, repeat, wrong/skipped/added words, noise.
