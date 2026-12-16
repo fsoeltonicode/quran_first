@@ -5,11 +5,11 @@ Fase selesai bila exit criteria dibuktikan dan deliverable diterima pemilik.
 | Fase | Lingkup | Exit criteria |
 |---|---|---|
 | 1. Baseline audit | Akses, repo, files, branches, commits, build/test/CI state. | Selesai 16 Des 2026: repo kosong. |
-| 2. Documentation foundation | Brief, agent rules, requirements, architecture, decisions, evidence, workflow, QA, templates. | Dokumentasi PR direview/diterima. |
+| 2. Documentation foundation | Brief, agent rules, requirements, architecture, keputusan, technical evidence, product research audit, workflow, QA, templates. | Dokumentasi dan audit riset tersedia; keputusan owner, hipotesis, risiko policy, serta gerbang POC terpisah jelas. |
 | 3. Android project foundation | Minimal Kotlin app, build config, proposal package ID, conventions; UI sementara sederhana. | Build/install pada baseline device; test runnable; tidak mengunci desain visual final. |
 | 4. CI/CD foundation | GitHub Actions build/lint/unit tests/artifact; PR workflow dan repository protection. | PR checks jalan; APK QA dapat diunduh/ditelusuri. |
 | 5. Baseline APK | Build/test app shell minimal. | Pemilik konfirmasi startup/basic navigation. |
-| 6. Blocker spike | Accessibility event, package detection, overlay, Activity transition. | Device report; policy/lifecycle risk ditinjau; API 24/25 diuji bila kandidat minimum dipertahankan. |
+| 6. Blocker spike | Policy/visibility feasibility first, then Accessibility event, package detection, overlay, Activity transition. | Ada jalur policy yang layak; device report; disclosure/consent dirancang; API 24/25 diuji bila kandidat minimum dipertahankan. |
 | 7. Audio spike | Audio Focus, mic lifecycle, manual fallback. | TikTok/Instagram pada HP fisik diuji. |
 | 8. Tilawa integration | Pin SDK/model, Full tier, telemetry OFF, download/cache, event bridge. | Integration tests dan device performance test. |
 | 9. Quran logic & unlock | Cursor, passage builder, completion validator, timer. | Unit edge tests dan semantics disetujui. |
