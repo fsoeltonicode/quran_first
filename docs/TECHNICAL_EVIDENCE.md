@@ -44,7 +44,9 @@ Wajib diverifikasi saat implementasi:
 - `AudioFocusRequest` is available from API 26; Audio Focus behavior and fallback must therefore be checked separately on API 24/25. https://developer.android.com/reference/android/media/AudioFocusRequest
 - Status: API 24 is only a candidate minSdk until Quran First's complete core flow is tested on real API 24/25 hardware. Do not lower the dependency's floor or declare device support based on compilation alone.
 
-## 2. Android AccessibilityService dan overlay\n\n### Package visibility and app selection
+## 2. Android AccessibilityService dan overlay
+
+### Package visibility and app selection
 
 Official references:
 - https://developer.android.com/training/package-visibility
