@@ -13,7 +13,7 @@ SDK artifact yang didokumentasikan: dev.tilawa:tilawa-android:2.4.0. Upstream me
 
 Poin yang terdokumentasi:
 - Engine berjalan melalui QuickJS dan ONNX Runtime.
-- minSdk SDK adalah 24.
+- minSdk SDK pada tag v2.4.0 adalah 24; `packages/tilawa-android/tilawa/build.gradle.kts` menyebut `minSdk = 24 // onnxruntime-android's floor`. Contoh aplikasi upstream juga memakai minSdk 24. Ini menetapkan batas dependency kandidat, bukan bukti Quran First sudah kompatibel pada semua HP API 24.
 - API mencakup Tilawa.create, startMemorization, session.events, session.listen, pushAudio, end/dispose.
 - Input mono 16 kHz direkomendasikan; rate lain diproses melalui JS resampler yang dapat lebih lambat.
 - RECORD_AUDIO perlu dideklarasikan/diminta aplikasi bila memakai microphone listener bawaan.
@@ -34,6 +34,15 @@ Wajib diverifikasi saat implementasi:
 6. Telemetry OFF pada semua init paths.
 7. Lisensi SDK/model/data/reference dan attribution obligations.
 8. Benchmark HP fisik; emulator bukan bukti performa device.
+
+### Minimum OS candidate
+
+- Pinned source: https://github.com/yazinsai/tilawa/blob/v2.4.0/packages/tilawa-android/tilawa/build.gradle.kts
+- Upstream example: https://github.com/yazinsai/tilawa/blob/v2.4.0/packages/tilawa-android/example/build.gradle.kts
+- SDK module sets `minSdk = 24` because of ONNX Runtime Android's floor; the example also sets 24. API 24 is Android 7.0; API 25 is Android 7.1.
+- Official Android build documentation explains that minSdk restricts which devices can install but does not verify actual behavior. https://developer.android.com/studio/publish/versioning
+- `AudioFocusRequest` is available from API 26; Audio Focus behavior and fallback must therefore be checked separately on API 24/25. https://developer.android.com/reference/android/media/AudioFocusRequest
+- Status: API 24 is only a candidate minSdk until Quran First's complete core flow is tested on real API 24/25 hardware. Do not lower the dependency's floor or declare device support based on compilation alone.
 
 ## 2. Android AccessibilityService dan overlay
 
