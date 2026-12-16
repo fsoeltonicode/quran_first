@@ -18,7 +18,7 @@
 7. **Tilawa Adapter:** membungkus SDK/model/session/events/errors.
 8. **Sequential Quran Cursor:** menentukan passage berikutnya.
 9. **Ayah Completion Validator:** mengubah event engine menjadi progress/completion/uncertain/error.
-10. **Unlock Manager:** menyimpan satu grant bersama untuk seluruh aplikasi target dan waktu kedaluwarsa; bukan grant terpisah untuk aplikasi pemicu saja.
+10. **Unlock Manager:** saat validator menyatakan tilawah selesai, langsung membuat satu grant bersama untuk seluruh aplikasi target dengan waktu mulai dan waktu kedaluwarsa. Hitungan tetap berjalan saat app target belum dibuka atau HP idle; bukan grant terpisah untuk aplikasi pemicu saja.
 11. **Local Persistence:** preferensi, cursor, unlock, statistik minimum.
 
 ## Alur runtime target
@@ -35,8 +35,8 @@
 11. Validator memproses event dan menentukan progress/completion/uncertain/error.
 12. Jika lengkap, mic dihentikan dan seluruh Audio Focus/resource sesi dilepas.
 13. Unlock Manager memberi satu grant bersama kepada seluruh aplikasi target untuk durasi yang disetujui.
-14. Gate ditutup dan pengguna dapat membuka aplikasi target mana pun tanpa tilawah tambahan selama grant bersama masih berlaku.
-15. Setelah grant bersama kedaluwarsa, gate kembali berlaku untuk seluruh aplikasi target pada pembukaan berikutnya.
+14. Timer grant bersama sudah berjalan sejak tilawah dinyatakan selesai; gate ditutup dan pengguna dapat membuka aplikasi target mana pun tanpa tilawah tambahan selama grant masih berlaku.
+15. Setelah durasi habis, gate kembali berlaku untuk seluruh aplikasi target pada pembukaan berikutnya, sekalipun pengguna belum pernah memakai jatah bebas tersebut.
 
 ## Batas tanggung jawab
 - AccessibilityService mendeteksi event; bukan tempat menjalankan AI/audio processing.
