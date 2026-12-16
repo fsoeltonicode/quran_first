@@ -32,6 +32,7 @@ Indeks status keputusan. Alasan, alternatif, konsekuensi, dan trigger peninjauan
 | D-025 | minSdk API 24 (Android 7.0) sebagai batas minimum kandidat. | POC-ONLY | Tilawa Android 2.4.0 menetapkan minSdk 24 karena batas ONNX Runtime; wajib buktikan alur inti pada device API 24/25 sebelum final. |
 | D-026 | POC teknis bertahap wajib sebelum implementasi penuh. | ACCEPTED | POC membuktikan blocker, audio, engine Full, validator, dan unlock; hasil harus punya test report dan batas dukungan yang jelas. |
 | D-027 | Pemilihan aplikasi target memakai daftar rekomendasi dan pencarian aplikasi lain di HP. | ACCEPTED PRODUCT FLOW; IMPLEMENTATION POC REQUIRED | Contoh awal mencakup media sosial/video (TikTok, Instagram, Facebook, YouTube), game, dan streaming film/drama; pengguna dapat mencari serta menambahkan aplikasi terpasang lain. Visibilitas paket dan kebijakan Play harus diuji; jangan langsung meminta izin melihat semua aplikasi. |
+| D-028 | Satu sesi tilawah yang berhasil membuka seluruh aplikasi target sekaligus. | ACCEPTED PRODUCT BEHAVIOR; TIMER RULE OPEN | Semua app yang dipilih pengguna dibuka selama satu jatah waktu bersama; bukan hanya app yang memicu gate. Awal penghitungan durasi masih perlu ditentukan. |
 | D-013 | Pengguna menentukan jumlah ayat dan durasi. | ACCEPTED | Rentang/default OPEN. |
 | D-014 | Bacaan berurutan dari posisi terakhir sukses. | ACCEPTED | Edge case/passage lintas surah perlu spec. |
 | D-015 | Ayah Completion Validator milik Quran First. | ACCEPTED DESIGN PRINCIPLE | Event posisi bukan completion. |
@@ -42,7 +43,7 @@ Indeks status keputusan. Alasan, alternatif, konsekuensi, dan trigger peninjauan
 | D-020 | Tiap fitur punya test evidence dan APK QA bila build berhasil. | ACCEPTED WORKFLOW | APK ditautkan ke commit/run SHA. |
 
 ## OPEN — jangan diasumsikan
-Application ID; targetSdk; UI toolkit (Compose/Views), state/DI/persistence/navigation; desain visual final; cara teknis pencarian aplikasi lain dan kebutuhan Package Visibility/izin luas (POC/policy review); daftar final aplikasi rekomendasi; unlock scope/timer semantics; reboot/force-stop/time-change; interruption recovery; completion thresholds/self-correction; Audio Focus fallback UX; statistics/retention; kebutuhan RAM/perangkat minimum. minSdk API 24 masih POC-ONLY sampai lolos uji; lisensi SDK/model/reference/Quran assets; eligibility AccessibilityService untuk Play Store.
+Application ID; targetSdk; UI toolkit (Compose/Views), state/DI/persistence/navigation; desain visual final; cara teknis pencarian aplikasi lain dan kebutuhan Package Visibility/izin luas (POC/policy review); daftar final aplikasi rekomendasi; awal hitung timer unlock bersama; reboot/force-stop/time-change; interruption recovery; completion thresholds/self-correction; Audio Focus fallback UX; statistics/retention; kebutuhan RAM/perangkat minimum. minSdk API 24 masih POC-ONLY sampai lolos uji; lisensi SDK/model/reference/Quran assets; eligibility AccessibilityService untuk Play Store.
 
 ## Mengubah keputusan
 Ajukan opsi, evidence, biaya migrasi, risiko, dan dampak pengguna. Buat ADR baru yang mengganti keputusan lama. Tandai keputusan lama SUPERSEDED. Persetujuan pemilik wajib untuk perubahan produk, permission, privasi, atau arsitektur lintas modul.
