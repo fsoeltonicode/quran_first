@@ -40,8 +40,8 @@ OEM lifecycle; Accessibility event reliability; overlay/touch/system navigation;
 | T-015 | Lintas surah | Urutan dan passage SDK valid. |
 | T-016 | Ayat terakhir surah | Cursor lanjut sesuai urutan mushaf. |
 | T-017 | Target selesai | Mic stop, session dispose, focus release, unlock tersimpan. |
-| T-018 | Unlock aktif | Perilaku sesuai unlock scope; tidak gate berulang. |
-| T-019 | Unlock expired | Target berikutnya memunculkan gate. |
+| T-018 | Unlock aktif | Semua app target terbuka bersama setelah satu sesi tilawah sukses; tidak gate berulang pada app mana pun. |
+| T-019 | Unlock expired | Semua app target kembali memunculkan gate setelah satu grant bersama kedaluwarsa. |
 | T-020 | Accessibility dimatikan | Status proteksi menunjukkan nonaktif. |
 | T-021 | Process killed | Recovery sesuai aturan sesi/unlock. |
 | T-022 | Reboot | Recovery sesuai timer/cursor. |
