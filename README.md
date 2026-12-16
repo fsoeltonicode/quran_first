@@ -15,7 +15,7 @@ Quran First adalah aplikasi Android untuk membantu pengguna mendahulukan tilawah
 - docs/REQUIREMENTS.md — kebutuhan yang dapat diuji.
 - docs/ARCHITECTURE.md — tanggung jawab komponen.
 - docs/DECISION_REGISTER.md dan docs/ADR_LOG.md — keputusan, alasan, dan status.
-- docs/TECHNICAL_EVIDENCE.md — sumber primer, versi, batasan, verifikasi.
+- docs/TECHNICAL_EVIDENCE.md — sumber primer, versi, batasan, verifikasi.\n- docs/PRODUCT_RESEARCH_AUDIT.md — audit keputusan produk/teknis berbasis riset dan gerbang POC.
 - docs/DEVELOPMENT_WORKFLOW.md — branch, PR, CI, APK, feedback.
 - docs/QUALITY_GATES.md dan docs/TEST_STRATEGY.md — standar bukti dan test.
 - docs/MANUAL_DEVICE_TEST_MATRIX.md — test perangkat fisik.
