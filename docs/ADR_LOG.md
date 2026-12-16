@@ -142,3 +142,27 @@ Setiap POC menghasilkan kode minimal, test IDs, perintah yang dijalankan, device
 **Konsekuensi:** Kegagalan POC menghentikan implementasi bagian terkait; jangan menutupi keterbatasan dengan klaim bahwa fitur sudah selesai.
 
 **Tinjau ulang:** Saat semua gerbang POC inti sudah memiliki bukti dan pemilik menerima batas dukungannya.
+
+
+## ADR-0012 — Pemilihan aplikasi target: rekomendasi + pencarian aplikasi terpasang
+**Status:** ACCEPTED PRODUCT FLOW; IMPLEMENTATION / PLAY POLICY REVIEW REQUIRED · **Tanggal:** 16 Desember 2026
+
+**Konteks:** Pemilik memilih gabungan daftar rekomendasi dan kemampuan memilih aplikasi lain sendiri.
+
+**Keputusan produk:**
+- Pada pengaturan awal, tampilkan daftar rekomendasi aplikasi yang umum dipilih untuk dibatasi. Contoh awal: TikTok, Instagram, Facebook, dan YouTube.
+- Pengguna dapat mencentang atau membatalkan pilihan rekomendasi tersebut.
+- Sediakan pencarian untuk menemukan dan menambahkan aplikasi lain yang terpasang di HP.
+- Pengguna dapat melihat, menambah, dan menghapus pilihan aplikasi target kapan saja.
+- Pilihan disimpan di perangkat. Jangan mengirim daftar aplikasi terpasang atau pilihan target ke server, iklan, atau analitik.
+
+**Batas teknis dan privasi:** Android 11/API 30+ membatasi aplikasi yang dapat dilihat melalui package queries. Android menyediakan deklarasi `<queries>` untuk visibilitas yang ditargetkan; `QUERY_ALL_PACKAGES` membuka inventaris aplikasi yang luas dan dibatasi kebijakan Google Play. Jangan menambahkan izin luas itu sebagai jalan pintas. Lakukan POC untuk pencarian yang diperlukan, mulai dari visibilitas seminimal mungkin, lalu evaluasi apakah fungsi pencarian semua aplikasi benar-benar memerlukan izin luas dan apakah layak untuk Play Store.
+
+**Bukan keputusan:** Belum diputuskan cara implementasi package picker, apakah izin `QUERY_ALL_PACKAGES` akan diminta, daftar rekomendasi final, dan apakah distribusi Play Store akan menerima kebutuhan visibilitasnya.
+
+**Acceptance criteria POC:** Daftar rekomendasi tampil; aplikasi terpasang yang relevan dapat ditemukan; aplikasi yang dipilih tersimpan lokal; aplikasi yang tidak dipilih tidak memunculkan gate; pencarian tidak mengirim inventory ke internet; hasil diuji pada Android 7.0 sampai Android baru, terutama Android 11+.
+
+**Sumber:**
+- https://developer.android.com/training/package-visibility
+- https://developer.android.com/training/package-visibility/declaring
+- https://support.google.com/googleplay/android-developer/answer/10158779?hl=en
