@@ -456,6 +456,6 @@ Setiap laporan kemajuan/PR harus menyebut:
 | Tanggal | Perubahan | Bukti |
 |---|---|---|
 | 16 Desember 2026 | Fondasi dokumentasi PR #1 digabungkan ke `main`. | Merge commit `092fbc4016ca550f8e0f535e8e27d689cdfce206`; [PR #1](https://github.com/fsoeltonicode/quran_first/pull/1). |
-| 16 Desember 2026 | Dokumen AI Handoff & Project Tracker dibuat untuk menjaga kesinambungan pekerjaan antar-AI. | Branch/PR tracker akan dicatat setelah dibuat. |
+| 16 Desember 2026 | Dokumen AI Handoff & Project Tracker dibuat; README dan AGENTS diarahkan untuk selalu membacanya. | [PR #2](https://github.com/fsoeltonicode/quran_first/pull/2), branch `docs/ai-handoff-project-tracker`; status OPEN, belum merge. |
 
 **Aturan pemeliharaan:** Setiap kali PR di-merge, fase berubah, APK dibuat, uji perangkat dijalankan, atau keputusan owner berubah, update bagian status dan riwayat di dokumen ini. Jangan menghapus sejarah; tambahkan entri baru dan tandai keputusan lama SUPERSEDED bila diganti.
