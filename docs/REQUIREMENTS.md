@@ -27,6 +27,7 @@
 | FR-019 | Pengguna dapat mematikan perlindungan. | Izin/layanan tetap dapat dicabut melalui Android. | ACCEPTED |
 | FR-020 | Pengaturan/cursor bertahan. | State pulih sesuai recovery rules yang disetujui. | DESIGN REQUIRED |
 | FR-021 | Pemilihan aplikasi target gabungan rekomendasi + pencarian. | Pengguna dapat mencentang rekomendasi kategori media sosial/video (contoh: TikTok, Instagram, Facebook, YouTube), game, dan streaming film/drama; mencari aplikasi lain yang terpasang; menambah/menghapus pilihan; dan menyimpan pilihan secara lokal. | ACCEPTED FLOW; POC REQUIRED |
+| FR-022 | Satu sesi tilawah membuka semua aplikasi target. | Setelah satu sesi tilawah berhasil diverifikasi, seluruh aplikasi yang dipilih pengguna mendapat akses dalam satu periode unlock bersama, bukan hanya app yang memicu gate. | ACCEPTED PRODUCT BEHAVIOR; TIMER RULE OPEN |
 
 ## Non-functional requirements
 
@@ -68,8 +69,8 @@
 3. Compose atau Views; state management/DI/database/navigation; desain visual final belum ditentukan.
 4. Cara teknis pencarian aplikasi lain, kebutuhan package visibility/izin luas, dan kelayakan kebijakan Google Play.
 5. Daftar final aplikasi rekomendasi (contoh awal sudah disetujui: TikTok, Instagram, Facebook, YouTube).
-6. Unlock scope: app pemicu atau semua protected apps.
-7. Apakah timer berjalan saat app tidak digunakan.
+6. Kapan jatah waktu unlock bersama mulai dihitung: segera setelah tilawah selesai atau saat pertama kali aplikasi target dibuka.
+7. Apakah timer tetap berjalan saat aplikasi tidak digunakan.
 8. Recovery saat force-stop/reboot/perubahan jam.
 9. Sesi terputus, panggilan, Bluetooth, layar mati, permission dicabut.
 10. Completion rules: confidence, self-correction, repeat, wrong/skipped/added words, noise.
