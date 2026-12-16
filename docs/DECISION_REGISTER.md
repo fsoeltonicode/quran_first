@@ -15,7 +15,7 @@ Indeks status keputusan. Alasan, alternatif, konsekuensi, dan trigger peninjauan
 |---|---|---|---|
 | D-001 | Android sebagai platform awal. | ACCEPTED | Platform lain di luar MVP. |
 | D-002 | Target pengguna umum/self-control. | ACCEPTED | Bukan parental/enterprise. |
-| D-003 | Kotlin. | ACCEPTED | UI framework belum dipilih. |
+| D-003 | Kotlin sebagai bahasa implementasi. | PROPOSED | Rekomendasi teknis; perlu persetujuan pemilik. |
 | D-004 | Tilawa v3 Full engine utama Technical POC. | POC-ONLY | Bukan klaim terbaik untuk semua metrik/device. |
 | D-005 | SDK Android Tilawa 2.4.0 kandidat awal. | POC-ONLY | Upstream menyebut experimental; pin/audit API. |
 | D-006 | Memorization mode; Pronunciation Mode OFF. | ACCEPTED FOR MVP | Bukan penilaian tajwid. |
