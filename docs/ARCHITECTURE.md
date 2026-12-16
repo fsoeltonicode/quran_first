@@ -9,7 +9,7 @@
 - Batas OS kandidat: minSdk API 24 (Android 7.0), POC-ONLY berdasarkan batas SDK Tilawa 2.4.0; belum VERIFIED.
 
 ## Komponen logis
-1. **Settings & App Selection:** menampilkan daftar rekomendasi aplikasi dalam kategori media sosial/video, game, dan streaming film/drama; menyediakan pencarian aplikasi terpasang; dan menyimpan package target, jumlah ayat, serta pilihan durasi secara lokal. Durasi menyediakan preset 15/30/60/120 menit dan input custom 1–30 menit; batas custom berlaku hanya pada input manual.
+1. **Settings & App Selection:** menampilkan daftar rekomendasi aplikasi dalam kategori media sosial/video, game, dan streaming film/drama; menyediakan pencarian aplikasi terpasang; dan menyimpan package target, jumlah ayat (input bebas atau preset cepat), serta pilihan durasi secara lokal. Nilai preset dan batas input jumlah ayat masih OPEN. Durasi menyediakan preset 15/30/60/120 menit dan input custom 1–30 menit; batas custom berlaku hanya pada input manual.
 2. **App Detection:** AccessibilityService menerima event relevan dan mencocokkan package target.
 3. **Gate Presentation:** menampilkan Full-Screen Accessibility Overlay.
 4. **Recitation Activity:** Activity Quran First yang terlihat di foreground selama tilawah.
