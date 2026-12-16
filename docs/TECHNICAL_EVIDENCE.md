@@ -44,7 +44,24 @@ Wajib diverifikasi saat implementasi:
 - `AudioFocusRequest` is available from API 26; Audio Focus behavior and fallback must therefore be checked separately on API 24/25. https://developer.android.com/reference/android/media/AudioFocusRequest
 - Status: API 24 is only a candidate minSdk until Quran First's complete core flow is tested on real API 24/25 hardware. Do not lower the dependency's floor or declare device support based on compilation alone.
 
-## 2. Android AccessibilityService dan overlay
+## 2. Android AccessibilityService dan overlay### Package visibility and app selection
+
+Official references:
+- https://developer.android.com/training/package-visibility
+- https://developer.android.com/training/package-visibility/declaring
+- https://developer.android.com/training/package-visibility/automatic
+- https://support.google.com/googleplay/android-developer/answer/10158779?hl=en
+
+Findings:
+- Untuk aplikasi yang menarget Android 11/API 30 atau lebih tinggi, Android menyaring informasi aplikasi lain secara default. Sebagian aplikasi terlihat otomatis; untuk aplikasi lain, gunakan deklarasi `<queries>` yang sesuai.
+- `QUERY_ALL_PACKAGES` dapat memberi visibilitas luas ke aplikasi terpasang. Android menyebutnya pilihan untuk kasus langka; Google Play membatasi dan meminta deklarasi/kepatuhan policy karena inventaris aplikasi dianggap data pribadi dan sensitif.
+- Quran First membutuhkan pemilihan aplikasi sebagai fitur inti, tetapi belum ada keputusan bahwa penggunaan `QUERY_ALL_PACKAGES` akan disetujui Play. Tidak boleh mengasumsikan kelayakan hanya karena AccessibilityService juga digunakan.
+- POC harus membuktikan desain app picker dengan cakupan paling kecil, mengevaluasi kebutuhan pencarian aplikasi arbitrer, mendokumentasikan izin/consent, dan membuat keputusan Play policy sebelum rilis.
+- Simpan daftar pilihan target lokal saja; jangan mengunggah inventaris atau pilihan pengguna ke server/ads/analytics.
+
+Evidence status: Android behavior documented; Quran First app picker implementation and Google Play eligibility remain POC / POLICY REVIEW REQUIRED.
+
+
 
 - https://developer.android.com/guide/topics/ui/accessibility/service
 - https://developer.android.com/reference/android/accessibilityservice/AccessibilityService
