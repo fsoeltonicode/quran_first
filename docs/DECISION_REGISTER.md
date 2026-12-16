@@ -23,8 +23,11 @@ Indeks status keputusan. Alasan, alternatif, konsekuensi, dan trigger peninjauan
 | D-008 | AccessibilityService untuk deteksi target. | POC-ONLY | Policy/OEM reliability belum VERIFIED. |
 | D-009 | Full-screen Accessibility Overlay sebagai gate. | POC-ONLY | Bukan system lock. |
 | D-010 | Recitation Activity foreground selama tilawah. | ACCEPTED FLOW / POC REQUIRED | Overlay-to-Activity harus diuji. |
-| D-011 | Audio Focus selama sesi. | POC-ONLY | Tidak menjamin semua app berhenti bersuara. |
-| D-012 | Manual-stop fallback jika suara tetap berjalan. | ACCEPTED UX FALLBACK | UI dirinci saat feature spec. |
+| D-011 | Audio dari app target harus berhenti sebelum mic tilawah aktif. | ACCEPTED PRODUCT REQUIREMENT | Penghentian aktual dan fallback belum terbukti; lihat ADR-0008. |
+| D-012 | Audio Focus dari Recitation Activity yang foreground. | POC-ONLY | Android 12+ enforcement bersyarat; Android 15+ top app/eligible FGS rule. |
+| D-021 | Dedicated media PAUSE sebagai lapisan kedua. | POC-ONLY | Tidak package-scoped; risiko mem-pause sesi yang salah. |
+| D-022 | MediaController melalui NotificationListenerService. | OPEN / POC COMPARISON | Izin notifikasi sensitif; hanya sesi yang dipublikasikan dan dikontrol. |
+| D-023 | Jika audio target belum terkonfirmasi berhenti, mic tetap OFF dan pengguna diminta manual stop + retry. | ACCEPTED SAFETY BEHAVIOR | Jangan anggap UI gate atau request grant sebagai bukti audio hening. |
 | D-013 | Pengguna menentukan jumlah ayat dan durasi. | ACCEPTED | Rentang/default OPEN. |
 | D-014 | Bacaan berurutan dari posisi terakhir sukses. | ACCEPTED | Edge case/passage lintas surah perlu spec. |
 | D-015 | Ayah Completion Validator milik Quran First. | ACCEPTED DESIGN PRINCIPLE | Event posisi bukan completion. |
