@@ -12,6 +12,15 @@ Status hijau tanpa bukti tidak cukup.
 - [ ] API/library claims punya sumber dan versi.
 - [ ] File, risiko, dan test diidentifikasi.
 
+## Gate 0.5 — Minimum Android + technical POC
+- [ ] minSdk kandidat bersumber dari dependency yang dipin; saat ini API 24 berdasarkan Tilawa Android 2.4.0 / ONNX Runtime Android.
+- [ ] Build/install dan init Tilawa Full diuji pada API 24/25 (emulator untuk smoke test; HP nyata wajib untuk mic, audio, dan OEM behavior).
+- [ ] App target detection, overlay, transisi ke Activity, mic permission/lifecycle, audio stop/fallback manual, completion validator, cursor, dan unlock masing-masing punya test ID.
+- [ ] Recitation Full dipastikan melalui identitas model saat runtime; bukan asumsi dari konfigurasi.
+- [ ] Bila salah satu fitur wajib gagal pada API 24/25 dan tidak ada fallback aman, minSdk dinaikkan ke batas paling rendah yang lulus dan ADR diperbarui.
+- [ ] UI yang dipakai hanya UI sementara untuk POC; desain final tidak dianggap disetujui.
+- [ ] Hasil POC memuat device/OS, command, hasil, log/screenshot yang aman, batas dukungan, dan keputusan lanjut/perbaiki.
+
 ## Gate 1 — Implementasi
 - [ ] Perubahan sesuai scope.
 - [ ] Tidak ada dependency/permission/schema/API/arsitektur baru tanpa persetujuan.
@@ -54,6 +63,12 @@ AI tidak boleh mengklaim device verification tanpa bukti HP nyata.
 - [ ] Spec/ADR berubah bila perlu.
 - [ ] Target main benar.
 - [ ] AI tidak merge tanpa approval eksplisit.
+
+## Batas klaim kompatibilitas
+- minSdk hanya menentukan batas perangkat yang boleh memasang; bukan bukti semua fitur bekerja di setiap model HP.
+- Klaim dukungan hanya boleh mencantumkan kombinasi Android/API dan model perangkat yang benar-benar diuji, beserta fitur yang lulus.
+- Emulator/CI tidak menggantikan validasi fisik untuk audio, mikrofon, AccessibilityService, overlay, dan perilaku OEM.
+- Jika pengujian belum mencakup merek/model tertentu, nyatakan sebagai belum diuji—bukan kompatibel.
 
 ## Release candidate
 Selain gate di atas: Accessibility policy/declaration; permission/disclosure/privacy; dependency/model licenses; supported device/OS; audio/mic lifecycle; crash/stability/battery/performance; signing release terpisah; release APK/AAB berasal dari commit reviewed/tagged.
