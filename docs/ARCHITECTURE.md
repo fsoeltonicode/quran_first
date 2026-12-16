@@ -9,7 +9,7 @@
 - Batas OS kandidat: minSdk API 24 (Android 7.0), POC-ONLY berdasarkan batas SDK Tilawa 2.4.0; belum VERIFIED.
 
 ## Komponen logis
-1. **Settings & App Selection:** menyimpan package target, jumlah ayat, durasi.
+1. **Settings & App Selection:** menampilkan daftar rekomendasi aplikasi, menyediakan pencarian aplikasi terpasang, dan menyimpan package target, jumlah ayat, durasi secara lokal.
 2. **App Detection:** AccessibilityService menerima event relevan dan mencocokkan package target.
 3. **Gate Presentation:** menampilkan Full-Screen Accessibility Overlay.
 4. **Recitation Activity:** Activity Quran First yang terlihat di foreground selama tilawah.
@@ -50,6 +50,8 @@
 - Tidak ada pengiriman audio/transkrip/posisi ke server.
 
 ## Data dan privasi
+Daftar aplikasi: gunakan package visibility Android paling terbatas yang tetap dapat memenuhi fitur pencarian. Jangan menambahkan `QUERY_ALL_PACKAGES` tanpa POC teknis dan policy review terpisah. Daftar aplikasi terpasang/target adalah informasi sensitif; proses hanya untuk app picker dan simpan pilihan lokal, tanpa upload/ads/analytics. Android 11/API 30+ menyaring hasil query secara default; app perlu `<queries>` untuk package/intent yang dinyatakan, sedangkan izin luas tunduk pada kebijakan Google Play.
+
 Rencana data lokal minimum: selected package, target jumlah ayat/durasi, cursor ayat terakhir selesai, status/waktu unlock, statistik minimum yang disetujui.
 
 Audio hanya aktif selama sesi dimulai pengguna, diproses lokal, tidak disimpan setelah pemrosesan tanpa keputusan baru, dan tidak dikirim. Accessibility memakai package identity/event minimum; jangan membaca konten target app bila tidak perlu. Telemetry Tilawa OFF eksplisit. Model/reference mungkin perlu diunduh pertama kali lalu dicache.
