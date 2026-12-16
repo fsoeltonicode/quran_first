@@ -7,7 +7,7 @@
 | ID | Persyaratan | Acceptance criteria minimum | Status |
 |---|---|---|---|
 | FR-001 | Pengguna memilih app target. | Tambah/hapus app; pilihan lokal. | ACCEPTED |
-| FR-002 | Atur jumlah ayat per sesi. | Default awal 3 ayat; pilihan cepat 3, 5, 10; pengguna dapat memasukkan jumlah sendiri. Pilihan terakhir disimpan dan digunakan pada sesi berikutnya; batas min/maks input manual masih OPEN. | ACCEPTED PRODUCT BEHAVIOR; VALIDATION RULE OPEN |
+| FR-002 | Atur jumlah ayat per sesi. | Default awal 3 ayat; pilihan cepat 3, 5, 10; pengguna dapat memasukkan jumlah sendiri. Pilihan terakhir disimpan dan digunakan pada sesi berikutnya; batas min/maks input manual masih OPEN. Default 3 adalah hipotesis usability, bukan angka optimum yang terbukti. | ACCEPTED PRODUCT BEHAVIOR; VALIDATION RULE OPEN |
 | FR-003 | Atur durasi akses. | Pengguna dapat memilih preset 15, 30, 60, atau 120 menit, atau memasukkan durasi custom 1–30 menit. Batas custom tidak menghapus preset 60/120 menit. | ACCEPTED; INPUT VALIDATION REQUIRED |
 | FR-004 | Deteksi app target foreground. | Package target memicu satu gate tanpa loop. | POC REQUIRED |
 | FR-005 | Full-screen gate. | Menutup interaksi target pada skenario yang didukung. | POC REQUIRED |
