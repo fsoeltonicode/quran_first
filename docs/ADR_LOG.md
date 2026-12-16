@@ -167,3 +167,21 @@ Setiap POC menghasilkan kode minimal, test IDs, perintah yang dijalankan, device
 - https://developer.android.com/training/package-visibility
 - https://developer.android.com/training/package-visibility/declaring
 - https://support.google.com/googleplay/android-developer/answer/10158779?hl=en
+
+
+## ADR-0013 — Satu sesi tilawah membuka semua aplikasi target
+**Status:** ACCEPTED PRODUCT BEHAVIOR; TIMER SEMANTICS OPEN · **Tanggal:** 16 Desember 2026
+
+**Konteks:** Pemilik memilih agar setelah satu sesi tilawah selesai, pengguna tidak perlu mengulang tilawah untuk tiap aplikasi yang dibatasi.
+
+**Keputusan produk:**
+- Satu sesi tilawah yang berhasil diverifikasi memberikan akses ke SELURUH aplikasi yang telah dipilih pengguna sebagai aplikasi target.
+- Akses berlaku bersama untuk semua aplikasi itu, bukan hanya aplikasi yang memicu gate.
+- Semua aplikasi target menggunakan satu periode unlock bersama dan satu masa kedaluwarsa.
+- Setelah masa kedaluwarsa berakhir, perlindungan berlaku kembali untuk seluruh aplikasi target.
+
+**Belum diputuskan:** Kapan hitungan durasi dimulai—langsung setelah tilawah selesai, atau saat pertama kali pengguna membuka salah satu aplikasi yang dilindungi. Jangan mengasumsikan salah satunya sebelum pemilik menjawab.
+
+**Konsekuensi teknis:** Unlock Manager menyimpan satu grant global untuk kumpulan target yang aktif. Perubahan daftar aplikasi selama masa unlock dan perilaku saat HP restart masih perlu ditentukan.
+
+**Acceptance criteria:** Selesaikan tilawah saat mencoba membuka satu app target; pastikan app target lain juga dapat dibuka tanpa tilawah tambahan; pastikan semua kembali terkunci setelah grant bersama habis.
