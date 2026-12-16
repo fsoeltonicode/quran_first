@@ -1,7 +1,32 @@
 # Quran First
 
-Android application project. This repository is being initialized.
+Quran First adalah aplikasi Android untuk membantu pengguna mendahulukan tilawah sebelum membuka aplikasi media sosial atau hiburan yang dipilih sendiri.
 
-The project documentation foundation is proposed in a dedicated pull request; no application code or build pipeline is present yet.
+## Mulai dari sini
+1. Baca **AGENTS.md** sebelum mengubah apa pun.
+2. Baca **docs/PROJECT_BRIEF.md** untuk memahami produk.
+3. Baca **docs/DECISION_REGISTER.md** untuk membedakan keputusan yang disepakati, pilihan khusus POC, dan hal yang masih terbuka.
+4. Baca **docs/ARCHITECTURE.md** dan **docs/REQUIREMENTS.md** sebelum mengerjakan fitur.
+5. Ikuti **docs/DEVELOPMENT_WORKFLOW.md** dan **docs/QUALITY_GATES.md** untuk setiap perubahan.
 
-Development changes should be reviewed through pull requests. Do not add secrets, signing keys, personal data, or local build outputs to this public repository.
+## Dokumen inti
+- AGENTS.md — aturan AI coding agent.
+- docs/PROJECT_BRIEF.md — tujuan, pengguna, ruang lingkup, prinsip.
+- docs/REQUIREMENTS.md — kebutuhan yang dapat diuji.
+- docs/ARCHITECTURE.md — tanggung jawab komponen.
+- docs/DECISION_REGISTER.md dan docs/ADR_LOG.md — keputusan, alasan, dan status.
+- docs/TECHNICAL_EVIDENCE.md — sumber primer, versi, batasan, verifikasi.
+- docs/DEVELOPMENT_WORKFLOW.md — branch, PR, CI, APK, feedback.
+- docs/QUALITY_GATES.md dan docs/TEST_STRATEGY.md — standar bukti dan test.
+- docs/MANUAL_DEVICE_TEST_MATRIX.md — test perangkat fisik.
+- docs/ROADMAP.md — urutan fase.
+- docs/TEMPLATES.md — template feature spec, implementation plan, ADR, bug.
+
+## Status repository
+Saat dokumentasi ini dibuat, repository belum memiliki kode Android, konfigurasi Gradle, automated tests, GitHub Actions workflow, atau APK. Dokumen ini adalah fondasi keputusan dan proses, bukan bukti fitur telah diimplementasikan atau diuji.
+
+## Aturan perubahan
+Perubahan dilakukan pada branch terfokus dan diajukan melalui pull request. Setiap PR melaporkan file yang berubah, perintah/test yang benar-benar dijalankan, keterbatasan, dan APK QA jika build berhasil. Penggabungan ke branch utama menunggu persetujuan pemilik.
+
+## Keamanan
+Repository ini publik. Jangan commit token, password, signing keystore, konfigurasi rahasia, data pribadi, rekaman audio, atau artefak build lokal. Rahasia CI disimpan di GitHub Actions Secrets/Variables, bukan source control.

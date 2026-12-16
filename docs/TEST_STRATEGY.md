@@ -1,0 +1,60 @@
+# Test Strategy — Quran First
+
+## Prinsip
+Uji perilaku pengguna, bukan implementation detail saja. Setiap requirement dipetakan ke test. Unit tests untuk logic deterministik; instrumented tests untuk komponen Android; manual tests untuk perilaku OEM/nyata. Emulator tidak menggantikan device test.
+
+## Lapisan test
+
+### Unit
+Sequential cursor; passage ranges; surah boundary; completion state machine; unlock expiry; setting validation; engine event mapping; retry/error transitions.
+
+### Android instrumented
+AccessibilityService config/lifecycle; overlay attach/detach; Activity transitions; runtime permissions; Audio Focus result/callback/release; persistence/process recreation; foreground service bila nanti disetujui.
+
+### Tilawa integration
+SDK/model init; Full tier resolved; v3 reference/model load; telemetry disabled; passage creation; position/checker events; mic permission denied/unavailable; inference/session error; explicit mic stop/session dispose; mono 16 kHz; first download/cached load/offline subsequent session.
+
+Gunakan synthetic sample atau rekaman dengan consent. Jangan commit audio sensitif/copyrighted tanpa izin.
+
+### Manual physical-device
+OEM lifecycle; Accessibility event reliability; overlay/touch/system navigation; Activity transition; TikTok/Instagram Audio Focus; mic dengan speaker/headset/Bluetooth/call/notification; battery/thermal; relaunch setelah force-stop/reboot; Settings/permission.
+
+## Core scenarios
+
+| ID | Scenario | Expected |
+|---|---|---|
+| T-001 | Buka non-target | Gate tidak muncul. |
+| T-002 | Buka target tanpa unlock | Gate muncul sekali dan menutup interaksi. |
+| T-003 | Event berulang | Tidak ada overlay duplikat/flicker loop. |
+| T-004 | Tap Start Recitation | Activity terlihat; mic tidak aktif sebelum sesi siap. |
+| T-005 | Audio Focus granted | Status dicatat dan sesi lanjut. |
+| T-006 | Focus denied/failed | Fallback jelas; jangan klaim audio target mute. |
+| T-007 | Target tetap bersuara | Minta user stop audio manual. |
+| T-008 | Mic permission denied | Tidak merekam; recovery jelas. |
+| T-009 | Model belum ada/network gagal | Error jelas; tidak false completion. |
+| T-010 | Model Lite saat POC Full | POC gagal; jangan lanjut diam-diam. |
+| T-011 | Ayat lengkap | Validator complete hanya jika rule lulus. |
+| T-012 | Ayat parsial/audio unclear | Tidak unlock; retry. |
+| T-013 | Wrong/skipped/repeated/self-corrected | Sesuai policy validator dan ada test. |
+| T-014 | Multi-ayah | Cursor maju hanya ayat selesai. |
+| T-015 | Lintas surah | Urutan dan passage SDK valid. |
+| T-016 | Ayat terakhir surah | Cursor lanjut sesuai urutan mushaf. |
+| T-017 | Target selesai | Mic stop, session dispose, focus release, unlock tersimpan. |
+| T-018 | Unlock aktif | Perilaku sesuai unlock scope; tidak gate berulang. |
+| T-019 | Unlock expired | Target berikutnya memunculkan gate. |
+| T-020 | Accessibility dimatikan | Status proteksi menunjukkan nonaktif. |
+| T-021 | Process killed | Recovery sesuai aturan sesi/unlock. |
+| T-022 | Reboot | Recovery sesuai timer/cursor. |
+| T-023 | Keluar saat mic aktif | Mic stop/transition sesuai policy; tidak hidden capture. |
+| T-024 | Call/focus loss | Sesi pause/stop aman; tidak false unlock. |
+
+## Test oracle
+Quran reference/index harus berasal dari sumber ditinjau dan berlisensi. Passage boundaries deterministik/versioned. Pakai synthetic events untuk edge cases. Pakai recitation recordings dengan consent untuk evaluasi audio. Catat engine/SDK/model/reference version.
+
+## Metrics
+Teknis: event-to-gate latency, duplicate gate count, Activity transition, focus grant/fail/loss, manual audio fallback, mic init failure, cold/cached model start, inference vs real-time, memory/CPU/battery/thermal/crash, false completion/rejection.
+
+Produk: gate-to-tilawah start, target completion, unlock success, repeat use/retention, user-reported friction/comprehension. Jangan kumpulkan analytics tanpa keputusan privasi dan consent.
+
+## Test report
+Catat test ID/requirement, commit/APK, device/API, steps/data, expected/actual, PASS/FAIL/BLOCKED/NOT RUN, logs/screenshots yang aman, issue link.

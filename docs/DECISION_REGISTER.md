@@ -1,0 +1,41 @@
+# Decision Register — Quran First
+
+Indeks status keputusan. Alasan, alternatif, konsekuensi, dan trigger peninjauan ada di docs/ADR_LOG.md.
+
+## Status
+- ACCEPTED: keputusan produk/arah disepakati.
+- POC-ONLY: pilihan Technical POC, belum otomatis keputusan produksi.
+- PROPOSED: usulan belum disetujui.
+- OPEN: belum diputuskan; AI tidak boleh mengasumsikan.
+- VERIFIED: dibuktikan melalui implementasi/test yang dapat dirujuk.
+- SUPERSEDED: digantikan keputusan yang lebih baru.
+
+## Keputusan
+| ID | Keputusan | Status | Catatan |
+|---|---|---|---|
+| D-001 | Android sebagai platform awal. | ACCEPTED | Platform lain di luar MVP. |
+| D-002 | Target pengguna umum/self-control. | ACCEPTED | Bukan parental/enterprise. |
+| D-003 | Kotlin. | ACCEPTED | UI framework belum dipilih. |
+| D-004 | Tilawa v3 Full engine utama Technical POC. | POC-ONLY | Bukan klaim terbaik untuk semua metrik/device. |
+| D-005 | SDK Android Tilawa 2.4.0 kandidat awal. | POC-ONLY | Upstream menyebut experimental; pin/audit API. |
+| D-006 | Memorization mode; Pronunciation Mode OFF. | ACCEPTED FOR MVP | Bukan penilaian tajwid. |
+| D-007 | Audio mono 16 kHz untuk POC. | POC-ONLY | Verifikasi mic/performa. |
+| D-008 | AccessibilityService untuk deteksi target. | POC-ONLY | Policy/OEM reliability belum VERIFIED. |
+| D-009 | Full-screen Accessibility Overlay sebagai gate. | POC-ONLY | Bukan system lock. |
+| D-010 | Recitation Activity foreground selama tilawah. | ACCEPTED FLOW / POC REQUIRED | Overlay-to-Activity harus diuji. |
+| D-011 | Audio Focus selama sesi. | POC-ONLY | Tidak menjamin semua app berhenti bersuara. |
+| D-012 | Manual-stop fallback jika suara tetap berjalan. | ACCEPTED UX FALLBACK | UI dirinci saat feature spec. |
+| D-013 | Pengguna menentukan jumlah ayat dan durasi. | ACCEPTED | Rentang/default OPEN. |
+| D-014 | Bacaan berurutan dari posisi terakhir sukses. | ACCEPTED | Edge case/passage lintas surah perlu spec. |
+| D-015 | Ayah Completion Validator milik Quran First. | ACCEPTED DESIGN PRINCIPLE | Event posisi bukan completion. |
+| D-016 | Core flow lokal tanpa akun/backend wajib. | ACCEPTED PRINCIPLE | Model/reference bisa perlu download awal. |
+| D-017 | Telemetry Tilawa OFF eksplisit. | ACCEPTED | Perlu implementasi dan network test. |
+| D-018 | User dapat mencabut izin/menonaktifkan/menghapus. | ACCEPTED | Tidak ada anti-disable/uninstall. |
+| D-019 | Branch + PR + owner approval sebelum merge main. | ACCEPTED WORKFLOW | Tidak coding langsung di main. |
+| D-020 | Tiap fitur punya test evidence dan APK QA bila build berhasil. | ACCEPTED WORKFLOW | APK ditautkan ke commit/run SHA. |
+
+## OPEN — jangan diasumsikan
+Application ID; minSdk/targetSdk; UI/state/DI/persistence/navigation; app picker/Package Visibility; default app list; unlock scope/timer semantics; reboot/force-stop/time-change; interruption recovery; completion thresholds/self-correction; Audio Focus fallback UX; statistics/retention; minimum device/RAM; lisensi SDK/model/reference/Quran assets; eligibility AccessibilityService untuk Play Store.
+
+## Mengubah keputusan
+Ajukan opsi, evidence, biaya migrasi, risiko, dan dampak pengguna. Buat ADR baru yang mengganti keputusan lama. Tandai keputusan lama SUPERSEDED. Persetujuan pemilik wajib untuk perubahan produk, permission, privasi, atau arsitektur lintas modul.

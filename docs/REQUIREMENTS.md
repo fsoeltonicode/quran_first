@@ -1,0 +1,67 @@
+# Product Requirements — Quran First MVP
+
+**Status:** Baseline untuk review pemilik. FR=functional; NFR=non-functional; AC=acceptance criteria.
+
+## Functional requirements
+
+| ID | Persyaratan | Acceptance criteria minimum | Status |
+|---|---|---|---|
+| FR-001 | Pengguna memilih app target. | Tambah/hapus app; pilihan lokal. | ACCEPTED |
+| FR-002 | Atur jumlah ayat. | Dapat diubah/divalidasi; rentang OPEN. | ACCEPTED |
+| FR-003 | Atur durasi akses. | Durasi dipakai oleh unlock; rentang/default OPEN. | ACCEPTED |
+| FR-004 | Deteksi app target foreground. | Package target memicu satu gate tanpa loop. | POC REQUIRED |
+| FR-005 | Full-screen gate. | Menutup interaksi target pada skenario yang didukung. | POC REQUIRED |
+| FR-006 | Sesi tilawah dimulai secara sadar. | Mic off sebelum aksi pengguna; status mic terlihat. | ACCEPTED |
+| FR-007 | Quran First Activity foreground saat tilawah. | Activity terlihat dan alur audio memenuhi aturan OS. | POC REQUIRED |
+| FR-008 | Audio Focus selama tilawah. | Request result, callback, release ditangani. | POC REQUIRED |
+| FR-009 | Engine tilawah lokal. | Tidak upload rekaman/teks/posisi ayat; telemetry OFF. | ACCEPTED; VERIFY |
+| FR-010 | Tilawa v3 Full untuk POC. | Runtime membuktikan Full, bukan Lite/auto. | POC REQUIRED |
+| FR-011 | Progres passage. | Position/checker events diproses; position bukan completion. | ACCEPTED |
+| FR-012 | Validator completion. | Test ayat lengkap, parsial, terlewat, pengulangan, ketidakpastian. | DESIGN REQUIRED |
+| FR-013 | Bacaan berurutan. | Sesi berikut dari ayat pertama yang belum selesai. | ACCEPTED |
+| FR-014 | Passage lintas surah. | Urutan mushaf dijaga dan sesuai batasan SDK. | DESIGN REQUIRED |
+| FR-015 | Unlock setelah target selesai. | Hanya completion valid membuka akses. | ACCEPTED; UX fallback OPEN |
+| FR-016 | Unlock berdurasi. | Expiry benar sesuai aturan foreground/background/restart. | DESIGN REQUIRED |
+| FR-017 | Pemulihan ke app tujuan. | Mic stop, sesi ditutup, focus dilepas, gate hilang. | POC REQUIRED |
+| FR-018 | Gate kembali setelah expiry. | Pembukaan berikutnya memicu gate. | POC REQUIRED |
+| FR-019 | Pengguna dapat mematikan perlindungan. | Izin/layanan tetap dapat dicabut melalui Android. | ACCEPTED |
+| FR-020 | Pengaturan/cursor bertahan. | State pulih sesuai recovery rules yang disetujui. | DESIGN REQUIRED |
+
+## Non-functional requirements
+
+| ID | Persyaratan | Verifikasi |
+|---|---|---|
+| NFR-001 | Privasi lokal. | Audit permission, network calls, telemetry, log, storage. |
+| NFR-002 | Least privilege. | Tiap API/permission sensitif punya alasan dan bukti kebutuhan. |
+| NFR-003 | Responsivitas gate. | Ukur event-to-gate pada device; target angka ditetapkan setelah baseline. |
+| NFR-004 | Stabilitas sesi. | Uji durasi, lifecycle, interruption, engine errors. |
+| NFR-005 | Tidak memblokir sistem. | Home, Settings, emergency calling, permission dialogs tetap dapat digunakan. |
+| NFR-006 | Testability. | Logic punya unit tests; platform behavior punya instrumented/manual tests. |
+| NFR-007 | QA reproducible. | APK terkait commit SHA, workflow run, versi, SHA-256. |
+| NFR-008 | Transparansi. | UI menjelaskan kapan mic aktif, data diproses, dan data tidak dikirim. |
+
+## Aturan AI bacaan
+- MVP membangun kebiasaan, bukan menguji qari.
+- Jangan mensyaratkan tanpa kesalahan sama sekali tanpa evaluasi usability dan false rejection.
+- Engine memberi posisi/kesalahan/uncertainty; validator Quran First menentukan completion.
+- Aturan completion eksplisit, dapat diuji, dan dapat dijelaskan.
+- Jika tidak yakin, jangan menebak completion; beri retry yang ramah dan opsi keluar.
+- Jangan tampilkan skor agama atau label mempermalukan.
+
+## Open questions — jangan diasumsikan
+1. Application ID/package name.
+2. minSdk dan targetSdk.
+3. Compose atau Views; state management/DI/database/navigation.
+4. App picker dan Package Visibility strategy.
+5. Daftar default app target.
+6. Unlock scope: app pemicu atau semua protected apps.
+7. Apakah timer berjalan saat app tidak digunakan.
+8. Recovery saat force-stop/reboot/perubahan jam.
+9. Sesi terputus, panggilan, Bluetooth, layar mati, permission dicabut.
+10. Completion rules: confidence, self-correction, repeat, wrong/skipped/added words, noise.
+11. Fallback bila Audio Focus tidak menghentikan suara.
+12. Statistik dan retensi lokal.
+13. Lisensi SDK/model/reference/aset Quran.
+14. Kelayakan AccessibilityService untuk distribusi Google Play.
+
+Setiap feature spec menyebut requirement IDs; setiap AC dipetakan ke test. Requirement tanpa test evidence belum VERIFIED.
