@@ -7,7 +7,7 @@
 | ID | Persyaratan | Acceptance criteria minimum | Status |
 |---|---|---|---|
 | FR-001 | Pengguna memilih app target. | Tambah/hapus app; pilihan lokal. | ACCEPTED |
-| FR-002 | Atur jumlah ayat. | Dapat diubah/divalidasi; rentang OPEN. | ACCEPTED |
+| FR-002 | Atur jumlah ayat per sesi. | Pengguna dapat mengetik jumlah ayat sendiri atau memilih preset cepat; nilai preset, batas min/maks, dan default masih OPEN. | ACCEPTED PRODUCT FLOW; VALIDATION RULE OPEN |
 | FR-003 | Atur durasi akses. | Pengguna dapat memilih preset 15, 30, 60, atau 120 menit, atau memasukkan durasi custom 1–30 menit. Batas custom tidak menghapus preset 60/120 menit. | ACCEPTED; INPUT VALIDATION REQUIRED |
 | FR-004 | Deteksi app target foreground. | Package target memicu satu gate tanpa loop. | POC REQUIRED |
 | FR-005 | Full-screen gate. | Menutup interaksi target pada skenario yang didukung. | POC REQUIRED |
@@ -64,7 +64,7 @@
 - Jangan tampilkan skor agama atau label mempermalukan.
 
 ## Open questions — jangan diasumsikan
-1. Application ID/package name.
+1. Nilai preset cepat, batas min/maks, dan default jumlah ayat per sesi.
 2. targetSdk; minSdk API 24 masih kandidat sampai POC lulus.
 3. Compose atau Views; state management/DI/database/navigation; desain visual final belum ditentukan.
 4. Cara teknis pencarian aplikasi lain, kebutuhan package visibility/izin luas, dan kelayakan kebijakan Google Play.
