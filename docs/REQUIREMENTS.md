@@ -12,8 +12,8 @@
 | FR-004 | Deteksi app target foreground. | Package target memicu satu gate tanpa loop. | POC REQUIRED |
 | FR-005 | Full-screen gate. | Menutup interaksi target pada skenario yang didukung. | POC REQUIRED |
 | FR-006 | Sesi tilawah dimulai secara sadar. | Mic off sebelum aksi pengguna; status mic terlihat. | ACCEPTED |
-| FR-007 | Quran First Activity foreground saat tilawah. | Activity terlihat dan alur audio memenuhi aturan OS. | POC REQUIRED |
-| FR-008 | Audio Focus selama tilawah. | Request result, callback, release ditangani. | POC REQUIRED |
+| FR-007 | Quran First Activity foreground saat tilawah. | Activity terlihat sebelum meminta Audio Focus; alur sesuai batas Android 15+ dan lifecycle OS. | POC REQUIRED |
+| FR-008 | Hentikan audio dari app target sebelum tilawah. | Saat gate dipicu oleh app yang sedang memutar media, Quran First mencoba menghentikan playback melalui strategi audio berlapis; hanya lanjut ke mic/tilawah setelah pause terkonfirmasi atau pengguna menghentikan audio secara manual dan mengonfirmasi. | POC REQUIRED |
 | FR-009 | Engine tilawah lokal. | Tidak upload rekaman/teks/posisi ayat; telemetry OFF. | ACCEPTED; VERIFY |
 | FR-010 | Tilawa v3 Full untuk POC. | Runtime membuktikan Full, bukan Lite/auto. | POC REQUIRED |
 | FR-011 | Progres passage. | Position/checker events diproses; position bukan completion. | ACCEPTED |
@@ -40,6 +40,17 @@
 | NFR-007 | QA reproducible. | APK terkait commit SHA, workflow run, versi, SHA-256. |
 | NFR-008 | Transparansi. | UI menjelaskan kapan mic aktif, data diproses, dan data tidak dikirim. |
 
+## Aturan audio sebelum tilawah
+
+- Audio dari app target yang memicu gate harus berhenti; overlay visual saja tidak memenuhi kebutuhan.
+- Minta Audio Focus dari Recitation Activity yang terlihat; evaluasi hasil/callback.
+- POC membandingkan dedicated media PAUSE dengan kontrol MediaSession/MediaController yang memerlukan Notification Listener.
+- Jangan menggunakan toggle PLAY/PAUSE yang berpotensi memulai audio.
+- Jangan menjeda pemutar yang tidak terkait dengan app target secara sembarangan.
+- Bila status pause tidak dapat dipastikan atau suara masih terdengar, hentikan proses sebelum mic aktif; minta pengguna menghentikan audio secara manual lalu mengonfirmasi/retry.
+- Hasil “pause terkonfirmasi” dan “suara benar-benar tidak terdengar” dicatat terpisah; telemetry audio hanya untuk QA lokal dan tidak boleh mengandung rekaman audio.
+- Keberhasilan baru dapat berstatus VERIFIED setelah uji fisik pada kombinasi app/Android/OEM yang dicatat.
+
 ## Aturan AI bacaan
 - MVP membangun kebiasaan, bukan menguji qari.
 - Jangan mensyaratkan tanpa kesalahan sama sekali tanpa evaluasi usability dan false rejection.
@@ -59,7 +70,7 @@
 8. Recovery saat force-stop/reboot/perubahan jam.
 9. Sesi terputus, panggilan, Bluetooth, layar mati, permission dicabut.
 10. Completion rules: confidence, self-correction, repeat, wrong/skipped/added words, noise.
-11. Fallback bila Audio Focus tidak menghentikan suara.
+11. Metode pause tambahan, izin yang diperlukan, dan kriteria konfirmasi bahwa audio target benar-benar berhenti.
 12. Statistik dan retensi lokal.
 13. Lisensi SDK/model/reference/aset Quran.
 14. Kelayakan AccessibilityService untuk distribusi Google Play.
