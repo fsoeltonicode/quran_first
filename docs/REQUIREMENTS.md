@@ -26,6 +26,7 @@
 | FR-018 | Gate kembali setelah expiry. | Pembukaan berikutnya memicu gate. | POC REQUIRED |
 | FR-019 | Pengguna dapat mematikan perlindungan. | Izin/layanan tetap dapat dicabut melalui Android. | ACCEPTED |
 | FR-020 | Pengaturan/cursor bertahan. | State pulih sesuai recovery rules yang disetujui. | DESIGN REQUIRED |
+| FR-021 | Pemilihan aplikasi target gabungan rekomendasi + pencarian. | Pengguna dapat mencentang rekomendasi (contoh: TikTok, Instagram, Facebook, YouTube), mencari aplikasi lain yang terpasang, menambah/menghapus pilihan, dan pilihan tersimpan lokal. | ACCEPTED FLOW; POC REQUIRED |
 
 ## Non-functional requirements
 
@@ -40,6 +41,7 @@
 | NFR-007 | QA reproducible. | APK terkait commit SHA, workflow run, versi, SHA-256. |
 | NFR-008 | Transparansi. | UI menjelaskan kapan mic aktif, data diproses, dan data tidak dikirim. |
 | NFR-009 | Batas minimum OS harus serendah mungkin tanpa mengorbankan fitur inti. | Kandidat awal API 24 (Android 7.0) berdasarkan batas Tilawa SDK 2.4.0; wajib lulus POC seluruh alur inti pada API 24/25. Bila tidak, naikkan ke API paling rendah yang teruji lulus. | POC REQUIRED |
+| NFR-010 | Privasi daftar aplikasi. | Daftar aplikasi terpasang dan pilihan target diproses seperlunya, disimpan lokal, tidak dikirim untuk iklan/analitik; package visibility meminta cakupan paling kecil yang layak. | ACCEPTED PRINCIPLE; VERIFY |
 
 ## Aturan audio sebelum tilawah
 
@@ -64,8 +66,8 @@
 1. Application ID/package name.
 2. targetSdk; minSdk API 24 masih kandidat sampai POC lulus.
 3. Compose atau Views; state management/DI/database/navigation; desain visual final belum ditentukan.
-4. App picker dan Package Visibility strategy.
-5. Daftar default app target.
+4. Cara teknis pencarian aplikasi lain, kebutuhan package visibility/izin luas, dan kelayakan kebijakan Google Play.
+5. Daftar final aplikasi rekomendasi (contoh awal sudah disetujui: TikTok, Instagram, Facebook, YouTube).
 6. Unlock scope: app pemicu atau semua protected apps.
 7. Apakah timer berjalan saat app tidak digunakan.
 8. Recovery saat force-stop/reboot/perubahan jam.
