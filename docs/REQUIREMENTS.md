@@ -39,6 +39,7 @@
 | NFR-006 | Testability. | Logic punya unit tests; platform behavior punya instrumented/manual tests. |
 | NFR-007 | QA reproducible. | APK terkait commit SHA, workflow run, versi, SHA-256. |
 | NFR-008 | Transparansi. | UI menjelaskan kapan mic aktif, data diproses, dan data tidak dikirim. |
+| NFR-009 | Batas minimum OS harus serendah mungkin tanpa mengorbankan fitur inti. | Kandidat awal API 24 (Android 7.0) berdasarkan batas Tilawa SDK 2.4.0; wajib lulus POC seluruh alur inti pada API 24/25. Bila tidak, naikkan ke API paling rendah yang teruji lulus. | POC REQUIRED |
 
 ## Aturan audio sebelum tilawah
 
@@ -61,8 +62,8 @@
 
 ## Open questions — jangan diasumsikan
 1. Application ID/package name.
-2. minSdk dan targetSdk.
-3. Compose atau Views; state management/DI/database/navigation.
+2. targetSdk; minSdk API 24 masih kandidat sampai POC lulus.
+3. Compose atau Views; state management/DI/database/navigation; desain visual final belum ditentukan.
 4. App picker dan Package Visibility strategy.
 5. Daftar default app target.
 6. Unlock scope: app pemicu atau semua protected apps.
