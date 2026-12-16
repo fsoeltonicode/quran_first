@@ -220,3 +220,19 @@ Setiap POC menghasilkan kode minimal, test IDs, perintah yang dijalankan, device
 **Belum diputuskan:** Detail validasi input dan pemulihan timer setelah reboot, force-stop, atau perubahan jam sistem. Batas 1–30 menit berlaku untuk input custom saja; preset 60 dan 120 menit tetap tersedia.
 
 **Konsekuensi:** Settings menyimpan pilihan durasi; Unlock Manager menerima durasi final tervalidasi. UI POC boleh sederhana dan tidak menetapkan desain visual final.
+
+
+## ADR-0016 — Jumlah ayat: input bebas dan pilihan cepat
+**Status:** ACCEPTED PRODUCT FLOW; PRESET VALUES OPEN · **Tanggal:** 16 Desember 2026
+
+**Konteks:** Pemilik menginginkan pengguna bebas menentukan jumlah ayat untuk satu sesi, tetapi tetap tersedia pilihan cepat agar tidak perlu mengetik setiap kali.
+
+**Keputusan:**
+- Pengaturan jumlah ayat menyediakan input angka bebas.
+- Sediakan pilihan cepat/preset jumlah ayat yang dapat dipilih sekali sentuh.
+- Jumlah ayat yang dipilih menjadi target sesi; cursor tetap berurutan dan hanya ayat yang dinyatakan selesai oleh Ayah Completion Validator yang memajukan progress.
+- Sesi parsial tidak boleh melewati ayat yang belum selesai.
+
+**Belum diputuskan:** Nilai preset cepat, batas minimum/maksimum input, nilai default, dan perilaku ketika jumlah yang diminta melewati batas akhir surah/mushaf.
+
+**Konsekuensi:** Settings perlu menyimpan jumlah ayat target; validasi input dan passage builder harus diuji. Nilai preset tidak boleh diasumsikan sebelum dikonfirmasi pemilik.
