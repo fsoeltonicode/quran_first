@@ -3,7 +3,13 @@
 Berlaku untuk seluruh repository. Instruksi langsung pemilik proyek memiliki prioritas lebih tinggi. Jika instruksi bertentangan dengan keputusan proyek, jelaskan konflik; jangan memilih sendiri.
 
 ## Sumber kebenaran
-Sebelum bekerja, baca README, PROJECT_BRIEF, DECISION_REGISTER, dokumen fitur, ARCHITECTURE, REQUIREMENTS, dokumen test, dan ADR terkait.
+Sebelum bekerja, baca:
+1. README.md.
+2. docs/AI_HANDOFF.md — status proyek terakhir, keputusan owner, checklist fase, dan task berikutnya.
+3. docs/PROJECT_BRIEF.md dan docs/DECISION_REGISTER.md.
+4. Dokumen fitur, ARCHITECTURE, REQUIREMENTS, dokumen test, dan ADR terkait.
+
+Periksa kondisi GitHub dan source aktual sebelum mengandalkan snapshot status di dokumen. Setelah menyelesaikan task, perbarui AI_HANDOFF.md agar AI berikutnya tidak mengulang pekerjaan atau kehilangan konteks.
 
 Status keputusan:
 - ACCEPTED: disepakati.
@@ -72,8 +78,9 @@ Jangan menaikkan status tanpa persetujuan atau bukti yang sesuai.
 8. Perbarui spec/ADR/evidence bila perlu.
 9. Buat PR dengan ringkasan, hasil test, keterbatasan, dan langkah uji.
 10. Berikan APK QA hanya jika workflow build berhasil, dengan commit SHA yang cocok.
+11. Perbarui docs/AI_HANDOFF.md: status checklist, bukti, commit/PR, hasil test, risiko, dan pekerjaan selanjutnya.
 
 ## Build/test dan definisi selesai
-Repository saat ini belum punya proyek Android/Gradle wrapper. Jangan mengasumsikan perintah build/test sudah ada. Setelah project skeleton dibuat, dokumentasikan perintah berdasarkan file yang nyata.
+Status proyek dapat berubah. Periksa file proyek, Gradle Wrapper, workflows, tests, dan artifacts yang benar-benar ada sebelum menentukan perintah. Pada baseline dokumentasi 16 Desember 2026, repository belum memiliki proyek Android/Gradle wrapper; jangan menganggap perintah build/test sudah tersedia hanya berdasarkan status lama.
 
 Laporan wajib menyebut file berubah, branch/commit/PR, perintah yang dijalankan, hasil test/build/lint, artifact dan SHA-256 jika ada, pengujian yang perlu HP nyata, risiko, dan pekerjaan belum selesai. Task selesai hanya bila acceptance criteria dipenuhi dan buktinya tersedia. Jika belum dapat diverifikasi, tandai partial/blocked.
