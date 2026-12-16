@@ -26,7 +26,7 @@
 | FR-018 | Gate kembali setelah expiry. | Pembukaan berikutnya memicu gate. | POC REQUIRED |
 | FR-019 | Pengguna dapat mematikan perlindungan. | Izin/layanan tetap dapat dicabut melalui Android. | ACCEPTED |
 | FR-020 | Pengaturan/cursor bertahan. | State pulih sesuai recovery rules yang disetujui. | DESIGN REQUIRED |
-| FR-021 | Pemilihan aplikasi target gabungan rekomendasi + pencarian. | Pengguna dapat mencentang rekomendasi (contoh: TikTok, Instagram, Facebook, YouTube), mencari aplikasi lain yang terpasang, menambah/menghapus pilihan, dan pilihan tersimpan lokal. | ACCEPTED FLOW; POC REQUIRED |
+| FR-021 | Pemilihan aplikasi target gabungan rekomendasi + pencarian. | Pengguna dapat mencentang rekomendasi kategori media sosial/video (contoh: TikTok, Instagram, Facebook, YouTube), game, dan streaming film/drama; mencari aplikasi lain yang terpasang; menambah/menghapus pilihan; dan menyimpan pilihan secara lokal. | ACCEPTED FLOW; POC REQUIRED |
 
 ## Non-functional requirements
 
