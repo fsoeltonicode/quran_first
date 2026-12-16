@@ -8,7 +8,7 @@
 |---|---|---|---|
 | FR-001 | Pengguna memilih app target. | Tambah/hapus app; pilihan lokal. | ACCEPTED |
 | FR-002 | Atur jumlah ayat. | Dapat diubah/divalidasi; rentang OPEN. | ACCEPTED |
-| FR-003 | Atur durasi akses. | Durasi dipakai oleh unlock; rentang/default OPEN. | ACCEPTED |
+| FR-003 | Atur durasi akses. | Pengguna dapat memilih preset 15, 30, 60, atau 120 menit, atau memasukkan durasi custom (menit/jam); batas min/maks custom masih OPEN. | ACCEPTED; VALIDATION RULE OPEN |
 | FR-004 | Deteksi app target foreground. | Package target memicu satu gate tanpa loop. | POC REQUIRED |
 | FR-005 | Full-screen gate. | Menutup interaksi target pada skenario yang didukung. | POC REQUIRED |
 | FR-006 | Sesi tilawah dimulai secara sadar. | Mic off sebelum aksi pengguna; status mic terlihat. | ACCEPTED |
@@ -21,13 +21,13 @@
 | FR-013 | Bacaan berurutan. | Sesi berikut dari ayat pertama yang belum selesai. | ACCEPTED |
 | FR-014 | Passage lintas surah. | Urutan mushaf dijaga dan sesuai batasan SDK. | DESIGN REQUIRED |
 | FR-015 | Unlock setelah target selesai. | Hanya completion valid membuka akses. | ACCEPTED; UX fallback OPEN |
-| FR-016 | Unlock berdurasi. | Satu jatah waktu bersama mulai dihitung langsung saat tilawah berhasil selesai, tetap berkurang saat HP tidak dipakai, dan semua aplikasi target kembali terlindungi saat waktunya habis. | ACCEPTED PRODUCT BEHAVIOR; RESTART RULE OPEN |
+| FR-016 | Unlock berdurasi. | Satu jatah waktu bersama mulai dihitung langsung saat tilawah berhasil selesai, tetap berkurang saat HP tidak dipakai, dan semua aplikasi target kembali terlindungi saat waktunya habis. Durasi dipilih melalui preset atau input custom. | ACCEPTED PRODUCT BEHAVIOR; RESTART RULE OPEN |
 | FR-017 | Pemulihan ke app tujuan. | Mic stop, sesi ditutup, focus dilepas, gate hilang. | POC REQUIRED |
 | FR-018 | Gate kembali setelah expiry. | Pembukaan berikutnya memicu gate. | POC REQUIRED |
 | FR-019 | Pengguna dapat mematikan perlindungan. | Izin/layanan tetap dapat dicabut melalui Android. | ACCEPTED |
 | FR-020 | Pengaturan/cursor bertahan. | State pulih sesuai recovery rules yang disetujui. | DESIGN REQUIRED |
 | FR-021 | Pemilihan aplikasi target gabungan rekomendasi + pencarian. | Pengguna dapat mencentang rekomendasi kategori media sosial/video (contoh: TikTok, Instagram, Facebook, YouTube), game, dan streaming film/drama; mencari aplikasi lain yang terpasang; menambah/menghapus pilihan; dan menyimpan pilihan secara lokal. | ACCEPTED FLOW; POC REQUIRED |
-| FR-022 | Satu sesi tilawah membuka semua aplikasi target. | Setelah satu sesi tilawah berhasil diverifikasi, seluruh aplikasi yang dipilih pengguna mendapat akses dalam satu periode unlock bersama, bukan hanya app yang memicu gate. | ACCEPTED PRODUCT BEHAVIOR; TIMER RULE OPEN |
+| FR-022 | Satu sesi tilawah membuka semua aplikasi target. | Setelah satu sesi tilawah berhasil diverifikasi, seluruh aplikasi yang dipilih pengguna mendapat akses dalam satu periode unlock bersama, bukan hanya app yang memicu gate. Timer dimulai segera dengan durasi preset/custom yang dipilih. | ACCEPTED PRODUCT BEHAVIOR |
 
 ## Non-functional requirements
 
@@ -69,7 +69,7 @@
 3. Compose atau Views; state management/DI/database/navigation; desain visual final belum ditentukan.
 4. Cara teknis pencarian aplikasi lain, kebutuhan package visibility/izin luas, dan kelayakan kebijakan Google Play.
 5. Daftar final aplikasi rekomendasi (contoh awal sudah disetujui: TikTok, Instagram, Facebook, YouTube).
-6. Bagaimana jatah waktu bersama dipulihkan saat HP restart, jam sistem berubah, atau Quran First dihentikan paksa.
+6. Batas minimum/maksimum dan validasi input durasi custom.\n7. Bagaimana jatah waktu bersama dipulihkan saat HP restart, jam sistem berubah, atau Quran First dihentikan paksa.
 8. Recovery saat force-stop/reboot/perubahan jam.
 9. Sesi terputus, panggilan, Bluetooth, layar mati, permission dicabut.
 10. Completion rules: confidence, self-correction, repeat, wrong/skipped/added words, noise.
