@@ -213,10 +213,10 @@ Setiap POC menghasilkan kode minimal, test IDs, perintah yang dijalankan, device
 
 **Keputusan:**
 - Sediakan preset cepat: 15, 30, 60, dan 120 menit.
-- Sediakan input durasi custom, sehingga pengguna dapat menentukan waktu seperti 7 menit, 45 menit, atau 2 jam 15 menit.
+- Sediakan input durasi custom dengan batas minimum 1 menit dan maksimum 30 menit (keputusan awal pemilik; dapat ditinjau setelah POC/feedback). Contoh yang valid: 1, 7, atau 30 menit.
 - Durasi yang dipilih menjadi satu jatah unlock bersama untuk seluruh aplikasi target.
 - Timer mulai tepat ketika sesi tilawah berhasil diverifikasi dan tetap berjalan saat pengguna idle atau belum membuka aplikasi target.
 
-**Belum diputuskan:** Batas minimum/maksimum custom, validasi input, serta pemulihan timer setelah reboot, force-stop, atau perubahan jam sistem.
+**Belum diputuskan:** Detail validasi input dan pemulihan timer setelah reboot, force-stop, atau perubahan jam sistem. Batas 1–30 menit berlaku untuk input custom saja; preset 60 dan 120 menit tetap tersedia.
 
 **Konsekuensi:** Settings menyimpan pilihan durasi; Unlock Manager menerima durasi final tervalidasi. UI POC boleh sederhana dan tidak menetapkan desain visual final.
