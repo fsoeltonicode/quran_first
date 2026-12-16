@@ -28,9 +28,9 @@ Dokumen ini menyimpan keputusan awal. Template keputusan baru ada di docs/TEMPLA
 **Tinjau ulang:** Hasil POC, policy, user testing, OEM reliability.
 
 ## ADR-0004 — Visible foreground recitation Activity dan Audio Focus
-**Status:** ACCEPTED PRODUCT FLOW; POC REQUIRED · **Tanggal:** 16 Desember 2026  
+**Status:** SUPERSEDED IN AUDIO-STOP DETAIL BY ADR-0008; visible Activity flow remains accepted · **Tanggal:** 16 Desember 2026  
 **Konteks:** Pengguna sadar memulai sesi; perlu mic dan mengurangi audio target.  
-**Keputusan:** Setelah Start Recitation, tampilkan Quran First Activity di foreground. Minta Audio Focus saat Activity terlihat; mulai mic setelah permission/sesi siap; stop mic dan release focus di semua exit/error. Jika suara tetap ada, gunakan manual-stop fallback. Jangan private API mute.  
+**Keputusan awal:** Setelah Start Recitation, tampilkan Quran First Activity di foreground. Minta Audio Focus saat Activity terlihat; mulai mic setelah permission/sesi siap; stop mic dan release focus di semua exit/error. Rincian audio stop diperbarui oleh ADR-0008.  
 **Kualifikasi:** Android 15/API 35+ membatasi focus request bila app bukan top/FGS yang memenuhi syarat. Android 14+ membatasi mic while-in-use dan FGS start. Audio Focus bukan mute universal. FGS necessity OPEN. Overlay-to-Activity transition POC REQUIRED.  
 **Konsekuensi:** Sesi terlihat/disengaja; tidak ada hidden recording.  
 **Tinjau ulang:** Lifecycle Android, device result, SDK microphone behavior.
@@ -54,3 +54,32 @@ Dokumen ini menyimpan keputusan awal. Template keputusan baru ada di docs/TEMPLA
 **Konteks:** AI menulis kode/test melalui GitHub, CI menghasilkan APK untuk HP pemilik, feedback menjadi revisi.  
 **Keputusan:** Baseline audit → branch → plan/test → implementation → PR → GitHub Actions → QA APK + reports + SHA → owner device test → revisions → owner approval → merge.  
 **Konsekuensi:** Main hanya pekerjaan yang disetujui. CI green bukan pengganti device QA. AI tidak merge tanpa approval.
+
+
+## ADR-0008 — Audio target harus berhenti sebelum mic tilawah aktif
+**Status:** ACCEPTED PRODUCT REQUIREMENT; implementation POC REQUIRED · **Tanggal:** 16 Desember 2026
+
+**Konteks:** Pemilik menyatakan suara TikTok dan app hiburan lain mengganggu konsentrasi membaca Al-Qur'an. Menutupi layar target tanpa menghentikan audio tidak memenuhi kebutuhan produk.
+
+**Keputusan produk:** Audio dari app target yang memicu gate harus dihentikan sebelum sesi mic/tilawah dimulai. Jika Quran First tidak dapat mengonfirmasi penghentian, mic tetap OFF; tampilkan instruksi agar pengguna menghentikan audio secara manual dan konfirmasi/retry. Jangan menganggap overlay atau Audio Focus grant saja sudah cukup.
+
+**Strategi POC berlapis:**
+1. Buka Recitation Activity di foreground melalui aksi pengguna.
+2. Minta Audio Focus dengan mode yang tidak mengizinkan ducking; validasi return code/callback. Android 15+ memerlukan app top/eligible FGS untuk focus request.
+3. Lakukan eksperimen dedicated media PAUSE pada sesi aktif yang tepat, bukan toggle PLAY/PAUSE. Perintah media key ditujukan ke current media-key consumer dan tidak selalu terikat ke package pemicu.
+4. Bandingkan dengan MediaSessionManager/MediaController pause yang menggunakan enabled NotificationListenerService; opsi ini menambah akses notifikasi sensitif dan hanya bekerja bila app mempublikasikan controllable session.
+5. PiP handling terpisah, best-effort dan hanya untuk package target yang memicu gate.
+
+**Bukan keputusan:** Belum memilih Notification Listener sebagai izin MVP; belum menjanjikan seluruh perangkat/app dapat dipaksa berhenti. Tidak menggunakan private/system API, root, Device Owner, force-stop proses, global mute/volume-zero, atau manipulasi app target.
+
+**Konsekuensi dan release gates:** Buat Audio Pause Coordinator; pisahkan hasil request, playback-state signal, dan bukti suara benar-benar berhenti. Uji TikTok/Instagram, autoplay, PiP, Android 12/15/17, OEM, speaker/Bluetooth, serta kasus pemutar media yang tidak terkait. App Play eligibility dan izin tambahan perlu review. Status DEVICE VERIFIED hanya setelah ada laporan uji fisik yang dapat direproduksi.
+
+**Sumber utama:**
+- https://developer.android.com/media/optimize/audio-focus
+- https://developer.android.com/reference/android/media/AudioManager
+- https://developer.android.com/reference/android/media/session/MediaSessionManager
+- https://developer.android.com/reference/android/media/session/MediaController.TransportControls
+- https://developer.android.com/about/versions/15/behavior-changes-15
+- https://developer.android.com/about/versions/17/changes/bg-audio
+- https://dev.to/tryreclaim/making-a-video-stop-under-a-block-screen-on-android-audio-focus-a-media-key-and-a-1be0
+
