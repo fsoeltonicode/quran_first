@@ -7,12 +7,13 @@
 2. **App Detection:** AccessibilityService menerima event relevan dan mencocokkan package target.
 3. **Gate Presentation:** menampilkan Full-Screen Accessibility Overlay.
 4. **Recitation Activity:** Activity Quran First yang terlihat di foreground selama tilawah.
-5. **Audio Session:** Audio Focus, mic permission/capture, interruption, stop/release.
-6. **Tilawa Adapter:** membungkus SDK/model/session/events/errors.
-7. **Sequential Quran Cursor:** menentukan passage berikutnya.
-8. **Ayah Completion Validator:** mengubah event engine menjadi progress/completion/uncertain/error.
-9. **Unlock Manager:** menyimpan grant dan waktu kedaluwarsa.
-10. **Local Persistence:** preferensi, cursor, unlock, statistik minimum.
+5. **Audio Pause Coordinator:** mengatur strategi pause audio dari target (Audio Focus + percobaan PAUSE/media-session yang aman), status hasil, dan instruksi manual bila belum terkonfirmasi.
+6. **Recitation Audio Session:** Audio Focus Quran First, mic permission/capture, interruption, stop/release.
+7. **Tilawa Adapter:** membungkus SDK/model/session/events/errors.
+8. **Sequential Quran Cursor:** menentukan passage berikutnya.
+9. **Ayah Completion Validator:** mengubah event engine menjadi progress/completion/uncertain/error.
+10. **Unlock Manager:** menyimpan grant dan waktu kedaluwarsa.
+11. **Local Persistence:** preferensi, cursor, unlock, statistik minimum.
 
 ## Alur runtime target
 1. AccessibilityService menerima event window/foreground terkonfigurasi.
@@ -20,20 +21,23 @@
 3. Jika target dan tidak ada unlock, Gate ditampilkan.
 4. Pengguna menekan Mulai Tilawah.
 5. Interaksi itu membuka/menampilkan Recitation Activity; kemampuan Activity start dari overlay harus diuji terhadap background activity launch restrictions.
-6. Activity yang terlihat meminta Audio Focus dan memeriksa hasilnya.
-7. Setelah permission dan sesi siap, mic diaktifkan.
-8. Tilawa Adapter membuat memorization session berdasarkan passage dari Cursor.
-9. Validator memproses event dan menentukan progress/completion/uncertain/error.
-10. Jika lengkap, mic dihentikan dan Audio Focus dilepas.
-11. Unlock Manager menyimpan grant untuk durasi yang disetujui.
-12. Gate ditutup dan pengguna kembali ke app tujuan.
-13. Setelah grant expired, gate muncul pada pemicu berikutnya.
+6. Activity yang terlihat meminta Audio Focus dengan strategi yang tidak mengizinkan ducking dan memeriksa hasilnya.
+7. Audio Pause Coordinator membuat percobaan PAUSE yang aman untuk sesi media target bila dapat dicocokkan; hasil pause/state diperiksa.
+8. Bila audio target belum terkonfirmasi berhenti, mic tetap OFF dan UI meminta pengguna mematikan audio secara manual lalu retry/konfirmasi.
+9. Setelah audio berhenti, permission dan sesi siap, mic diaktifkan.
+10. Tilawa Adapter membuat memorization session berdasarkan passage dari Cursor.
+11. Validator memproses event dan menentukan progress/completion/uncertain/error.
+12. Jika lengkap, mic dihentikan dan seluruh Audio Focus/resource sesi dilepas.
+13. Unlock Manager menyimpan grant untuk durasi yang disetujui.
+14. Gate ditutup dan pengguna kembali ke app tujuan.
+15. Setelah grant expired, gate muncul pada pemicu berikutnya.
 
 ## Batas tanggung jawab
 - AccessibilityService mendeteksi event; bukan tempat menjalankan AI/audio processing.
 - Gate tidak melakukan klik otomatis pada app target.
 - Recitation Activity mengelola sesi terlihat.
-- Audio Session tidak menggunakan private API untuk memanipulasi audio app lain.
+- Audio Pause Coordinator hanya memakai API publik, tidak mematikan proses app lain, tidak melakukan global volume-zero, tidak merekam audio target, dan tidak menjeda sesi media yang tidak terkait bila identitas sesi tidak dapat dicocokkan.
+- Recitation Audio Session meminta focus dari Activity yang terlihat; focus grant dan laporan pause bukan bukti universal bahwa semua speaker/perangkat sudah hening.
 - Tilawa Adapter tidak memutuskan unlock.
 - Engine bukan satu-satunya penentu completion; validator memutuskan dengan aturan eksplisit.
 - Unlock Manager tidak menilai agama/tajwid.
@@ -45,7 +49,7 @@ Rencana data lokal minimum: selected package, target jumlah ayat/durasi, cursor 
 Audio hanya aktif selama sesi dimulai pengguna, diproses lokal, tidak disimpan setelah pemrosesan tanpa keputusan baru, dan tidak dikirim. Accessibility memakai package identity/event minimum; jangan membaca konten target app bila tidak perlu. Telemetry Tilawa OFF eksplisit. Model/reference mungkin perlu diunduh pertama kali lalu dicache.
 
 ## Failure/lifecycle
-Rancang dan uji service dicabut, event berulang, overlay gagal, process death, Home/Back, Activity start ditolak, Audio Focus gagal/hilang, suara sumber tetap ada, permission mic ditolak/dicabut, mic unavailable, model/inference error, sesi terputus, reboot/jam berubah, dan passage lintas surah.
+Rancang dan uji service dicabut, event berulang, overlay gagal, process death, Home/Back, Activity start ditolak, Audio Focus gagal/hilang, perintah PAUSE gagal/tidak tersedia, sesi media tidak cocok, suara sumber tetap ada, PiP tetap aktif, permission mic ditolak/dicabut, mic unavailable, model/inference error, sesi terputus, reboot/jam berubah, dan passage lintas surah.
 
 Fail-safe: jangan unlock dari hasil tidak diketahui; perangkat tetap dapat digunakan dan pengguna dapat keluar/menonaktifkan perlindungan.
 
