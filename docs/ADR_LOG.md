@@ -236,3 +236,25 @@ Setiap POC menghasilkan kode minimal, test IDs, perintah yang dijalankan, device
 **Belum diputuskan:** Batas minimum/maksimum input, nilai default, dan perilaku ketika jumlah yang diminta melewati batas akhir surah/mushaf.
 
 **Konsekuensi:** Settings perlu menyimpan jumlah ayat target; validasi input dan passage builder harus diuji. Nilai preset tidak boleh diasumsikan sebelum dikonfirmasi pemilik.
+
+
+## ADR-0017 — Default awal jumlah ayat adalah 3
+**Status:** ACCEPTED PRODUCT DEFAULT; VALIDATION THROUGH POC/USABILITY TEST · **Tanggal:** 16 Desember 2026
+
+**Konteks:** Quran First ditujukan kepada pengguna umum dengan kebiasaan membaca Al-Qur'an yang beragam. Tilawah menjadi langkah wajib sebelum seluruh aplikasi hiburan yang dipilih terbuka. Target pertama yang terlalu berat berisiko menambah friksi dan membuat pengguna baru berhenti memakai perlindungan, sedangkan target terlalu ringan mungkin tidak cocok bagi pengguna yang sudah rutin membaca.
+
+**Keputusan:**
+- Pada instalasi/pengaturan awal, pilihan jumlah ayat terisi default **3 ayat**.
+- Pilihan cepat tetap 3, 5, dan 10 ayat; pengguna dapat mengetik jumlah sendiri.
+- Setelah pengguna mengubah target, Quran First mengingat pilihan terakhir dan tidak mengembalikannya ke 3 setiap sesi.
+- Default ini tidak mengunci pengguna, tidak otomatis menaikkan target, dan tidak memberi penilaian moral/agama.
+- Nilai ini adalah hipotesis desain awal yang akan dievaluasi lewat usability test dan feedback pengguna, bukan angka universal.
+
+**Dasar riset dan batas bukti:**
+1. Meta-analisis 58 studi (n=73.675) menemukan efek default yang cukup besar secara rata-rata (d=0,68), tetapi bervariasi antar konteks. Karena itu default harus dipilih hati-hati dan mudah diubah. Jachimowicz et al., *When and why defaults influence decisions*, Behavioural Public Policy. https://www.cambridge.org/core/journals/behavioural-public-policy/article/when-and-why-defaults-influence-decisions-a-metaanalysis-of-default-effects/67AF6972CFB52698A60B6BD94B70C2C0
+2. Tinjauan sistematis 41 studi intervensi kebiasaan digital menyoroti goal setting, self-monitoring, dan prompts/cues sebagai teknik yang umum dipakai. Bukti ini mendukung target dan feedback yang jelas, tetapi mayoritas konteks bukan tilawah. Zhu et al., *Digital Behavior Change Intervention Designs for Habit Formation*, JMIR 2024. https://www.jmir.org/2024/1/e54375/
+3. Studi aplikasi Al-Qur'an pada mahasiswa FPTK UPI (sekitar 54 responden) melaporkan frekuensi penggunaan yang beragam: 17% harian, 41,5% beberapa kali seminggu, dan 20,8% jarang. Ini sampel kecil dan spesifik; tidak mengukur jumlah ayat ideal, sehingga hanya menjadi pengingat agar produk tidak mengasumsikan semua pengguna sudah rutin. Maulana et al., *Digital Al-Qur'an: A Medium to Assist...*, Atthulab 9(2), 2024. https://journal.uinsgd.ac.id/index.php/atthulab/issue/download/1204/pdf_3
+
+**Alasan pemilihan 3:** dari preset yang disepakati pemilik (3/5/10), 3 adalah pilihan awal dengan komitmen terendah. Karena pengguna baru mungkin berbeda tingkat rutinitas dan aplikasi muncul pada momen ingin membuka hiburan, pilihan awal yang ringan diperkirakan mengurangi friksi onboarding. Pengguna tetap dapat memilih 5/10 atau jumlah custom sesuai kebiasaannya.
+
+**Keterbatasan:** Tidak ditemukan studi representatif yang membandingkan 3 vs 5 vs 10 ayat sebagai default untuk pengguna aplikasi self-control. Oleh karena itu, jangan menyebut 3 sebagai angka yang terbukti paling efektif. Ukur melalui uji kegunaan: apakah pengguna menyelesaikan sesi pertama, memahami cara mengganti target, dan tetap mengaktifkan perlindungan. Pengumpulan data harus mengikuti prinsip local-first dan persetujuan; jangan mengirim data ayat/aktivitas ibadah ke server secara default.
