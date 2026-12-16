@@ -41,7 +41,9 @@ OEM lifecycle; Accessibility event reliability; overlay/touch/system navigation;
 | T-016 | Ayat terakhir surah | Cursor lanjut sesuai urutan mushaf. |
 | T-017 | Target selesai | Mic stop, session dispose, focus release, unlock tersimpan. |
 | T-018 | Unlock aktif | Semua app target terbuka bersama setelah satu sesi tilawah sukses; tidak gate berulang pada app mana pun. |
+| T-025 | Timer mulai | Timer bersama dimulai tepat saat tilawah sukses, bukan saat app target pertama dibuka. |
 | T-019 | Unlock expired | Semua app target kembali memunculkan gate setelah satu grant bersama kedaluwarsa. |
+| T-026 | HP idle selama masa bebas | Timer tetap berjalan saat pengguna belum membuka app target; sisa durasi berkurang sesuai waktu berlalu. |
 | T-020 | Accessibility dimatikan | Status proteksi menunjukkan nonaktif. |
 | T-021 | Process killed | Recovery sesuai aturan sesi/unlock. |
 | T-022 | Reboot | Recovery sesuai timer/cursor. |
