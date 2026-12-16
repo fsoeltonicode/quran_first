@@ -57,14 +57,70 @@ Sumber: https://support.google.com/googleplay/android-developer/answer/10964491?
 - Siapkan disclosure, consent, privacy explanation, dan demo penggunaan aktual. Jangan kumpulkan/kirim konten app lain.
 - Review ulang policy dan Play Console declaration pada fase release.
 
-## 4. Android Audio Focus
+## 4. Audio Focus and pausing third-party playback
 
+Official Android references:
 - https://developer.android.com/media/optimize/audio-focus
+- https://developer.android.com/reference/android/media/AudioFocusRequest
+- https://developer.android.com/about/versions/15/behavior-changes-15
+- https://developer.android.com/about/versions/17/changes/bg-audio
 - https://developer.android.com/reference/android/media/AudioManager
+- https://developer.android.com/reference/android/accessibilityservice/AccessibilityService
+- https://developer.android.com/reference/android/media/session/MediaSessionManager
+- https://developer.android.com/reference/android/media/session/MediaController
+- https://developer.android.com/reference/android/media/session/MediaController.TransportControls
+- https://developer.android.com/reference/android/service/notification/NotificationListenerService
 
-Android 12+ menerapkan fade-out pada skenario media/game tertentu bila app lain berhasil memperoleh focus dan kondisi terdokumentasi terpenuhi. Perilaku bergantung pada usage attributes, hasil request, OS, dan app sumber. App target Android 15/API 35+ tidak dapat meminta focus kecuali menjadi top app atau menjalankan foreground service yang memenuhi syarat. Audio Focus bukan perintah universal untuk mute aplikasi pihak ketiga.
+### What Android actually guarantees
 
-Quran First meminta focus saat Activity tampak di foreground, memeriksa hasil/callback, dan release pada semua exit/error paths. Uji TikTok/Instagram. Bila suara tetap terdengar, gunakan manual-stop fallback. Jangan gunakan private API.
+- Android mixes simultaneous audio streams. Audio Focus is a coordination mechanism; it is not an app-independent master mute command.
+- On Android 12/API 31+, the system fades the current media/game player only under documented conditions: that source used USAGE_MEDIA or USAGE_GAME, successfully requested AUDIOFOCUS_GAIN, is not marked CONTENT_TYPE_SPEECH, and another app successfully requests AUDIOFOCUS_GAIN. The source is notified of focus loss and remains muted until it requests focus again.
+- Apps before Android 12 may ignore focus loss; the system cannot force them to stop. Therefore Audio Focus alone cannot satisfy a universal “all audio stops” guarantee.
+- AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK explicitly allows another app to continue quietly. It is not the desired choice for Quran First's stop-audio objective.
+- AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE expresses that other apps/system components should not play during a short recording/speech-recognition-like session. It is still a focus request and must be treated as POC behavior, not a universal guarantee.
+- Android 15/API 35: apps targeting API 35+ must be the top app or run an eligible foreground service to request audio focus. Quran First therefore requests focus from its visible Recitation Activity after the user starts the session; do not assume a background AccessibilityService can acquire it.
+- Android 17 adds further background-audio interaction restrictions. Re-check the current official behavior-change page against the actual targetSdk before release.
+- Always inspect the request result/callback and release focus on every finish, cancellation, permission failure and error path.
+
+### Candidate ways to stop a playing app
+
+1. **Request exclusive Audio Focus from the visible Quran First Activity.** First strategy to test. On supported source apps/OS combinations this asks the current player to yield focus and can cause system fade-out. Verify request was granted and observe actual source audio; a granted result is not a universal proof of silence.
+2. **Send a media PAUSE command as a second attempt.** Android exposes media-key actions, including AccessibilityService's GLOBAL_ACTION_MEDIA_PLAY_PAUSE. AudioManager.dispatchMediaKeyEvent sends a media-button event to the current media-key consumer and requires a proper key-down/key-up pair. Prefer a dedicated PAUSE event (KEYCODE_MEDIA_PAUSE) rather than a toggle (KEYCODE_MEDIA_PLAY_PAUSE), because a toggle can start playback if nothing was playing. The command is routed to the current media-key session, not guaranteed to the package that triggered the blocker; it may pause an unrelated active player. It must be guarded, attempted only in the target-app gate context, logged as an attempt, and physically tested.
+3. **Use MediaSessionManager + MediaController for a more targeted pause attempt.** Android can expose active media sessions and MediaController.TransportControls.pause() requests that session's player to pause. For third-party apps, reading active sessions generally requires the user to enable a NotificationListenerService; MEDIA_CONTENT_CONTROL is privileged and not available as an ordinary third-party permission. This adds a sensitive notification-access permission. Apps must publish an active controllable media session and honor pause; availability and reliability vary. Treat this as a separate experiment, not an MVP dependency until privacy/value is proven.
+4. **Handle picture-in-picture (PiP) separately.** Bringing Quran First to foreground may leave video playback alive or in a PiP window. Window detection/dismissal by AccessibilityService is device/app dependent and should be best-effort only. Do not manipulate unrelated PiP sessions; scope any experiment to the package that triggered the gate and a short-lived state.
+
+### Blocker-method comparison
+
+| Method | What it is good at | Trade-off for Quran First |
+|---|---|---|
+| AccessibilityService + accessibility overlay | Event-driven foreground package detection and immediate gate. Can be configured for minimal event/package scope without reading target content. | Sensitive Play policy path; prominent disclosure + affirmative consent + declaration/review; OEM service lifecycle needs testing. POC-only pending policy review. |
+| UsageStatsManager | Less intrusive alternative to detect foreground app from usage events. | Requires user-granted Usage Access; polling creates delay and can miss/late-deliver events. Better for stats or an alternative blocker spike than immediate gate unless proven adequate. |
+| Local VPN | Network/domain filtering. | Not a reliable way to pause audio already buffered or media rendered locally; only one active VPN at a time on Android. Not selected for this requirement. |
+| Device Owner/Profile Owner/lock-task | Managed-device/kiosk restrictions. | Not appropriate for ordinary consumer self-control onboarding; conflicts with accepted product boundary. Not selected. |
+| Notification listener + MediaController | May identify and send pause to a particular published media session. | Extra sensitive notification access and app-session dependency; POC comparison only. |
+
+### External implementation reference (not a platform guarantee)
+
+- ReClaim engineering walkthrough (8 Dec 2026): https://dev.to/tryreclaim/making-a-video-stop-under-a-block-screen-on-android-audio-focus-a-media-key-and-a-1be0
+  - Describes a layered blocker: exclusive audio focus from takeover Activity, KEYCODE_MEDIA_PAUSE down/up, then scoped best-effort PiP dismissal.
+  - The author explicitly notes focus-request uncertainty on Android 15+, broad media-key routing to whichever app owns the media session, and device-dependent PiP behavior.
+  - It is an implementation write-up, not a device compatibility test or official Android guarantee. Its code is evidence for an experiment only.
+- Minimal Accessibility blocker example: https://github.com/karos555/focusforceplus/blob/main/app/src/main/java/com/focusforceplus/app/service/AppBlockerAccessibilityService.kt
+  - Shows package-only event detection, TYPE_WINDOW_STATE_CHANGED, no window-content retrieval, and event scope limited to packages selected for blocking. Reference pattern only; audit code and Play policy before reuse.
+- Foreground detection comparison: https://dev.to/focsy/detecting-the-foreground-app-on-android-usagestatsmanager-vs-accessibilityservice-1i4p
+  - Explains UsageStatsManager polling versus AccessibilityService event callbacks. Secondary engineering article; validate against Android API and device tests.
+
+### Quran First direction and POC gates
+
+- Product requirement: distracting audio from the selected app must be stopped before or during tilawah; merely covering the display is not enough.
+- Candidate POC sequence: show Recitation Activity in foreground → acquire the appropriate exclusive Audio Focus and inspect result → make a narrowly-scoped PAUSE attempt for the active media session where safe → verify pause state where an accessible session reports it → only then start microphone capture/recitation.
+- A system focus grant or successful dispatch call is not by itself proof the room/device is silent. Test source playback state and actual audible output separately. Do not claim a universal mute guarantee.
+- If Quran First cannot establish that the target playback has stopped, do not silently proceed as though the audio requirement passed. Show a clear manual-stop instruction and require user confirmation/retry before microphone capture. Preserve the ability to cancel/exit.
+- Do not use private/system APIs, root, Device Owner, process killing, global volume-zero hacks, or hidden capture of target app audio. Never pause an unrelated app when the active media session cannot be matched safely.
+- Do not add NotificationListenerService in the MVP without a separate privacy/permission review and a POC showing material improvement over focus + PAUSE.
+- Test target apps, Android versions, and OEM devices; record request result, current media package/session when available, pause result/state, audible result, PiP behavior, and failures.
+
+Evidence status: DOCUMENTED = Android/SDK documents the API behavior; POC REQUIRED = Quran First implementation and device test not yet done; DEVICE VERIFIED = only after a reproducible physical-device test report; POLICY REVIEW REQUIRED = Google Play approval not guaranteed.
 
 ## 5. Microphone dan foreground service
 
