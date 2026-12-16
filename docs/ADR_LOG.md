@@ -5,9 +5,9 @@ Dokumen ini menyimpan keputusan awal. Template keputusan baru ada di docs/TEMPLA
 ## ADR-0001 — Android sebagai platform awal
 **Status:** ACCEPTED · **Tanggal:** 16 Desember 2026  
 **Konteks:** MVP untuk pengguna Android umum yang ingin membaca Al-Qur'an sebelum membuka app hiburan.  
-**Keputusan:** Platform awal Android, bahasa Kotlin.  
+**Keputusan:** Platform awal Android. Kotlin adalah rekomendasi teknis awal karena integrasi native Tilawa yang direncanakan; bahasa implementasi belum dikunci dan memerlukan persetujuan pemilik.  
 **Alternatif:** iOS dulu, multi-platform serentak, cross-platform tidak dipilih untuk MVP.  
-**Konsekuensi:** Android lifecycle, AccessibilityService, Audio Focus, microphone permission dan OEM behavior jadi fokus. Kotlin tidak menentukan Compose/Views/arsitektur.  
+**Konsekuensi:** Android lifecycle, AccessibilityService, Audio Focus, microphone permission dan OEM behavior jadi fokus. Jika Kotlin disetujui, UI framework dan pola arsitektur tetap merupakan keputusan terpisah.  
 **Tinjau ulang:** Jika validasi produk atau batas Android menuntut platform lain.
 
 ## ADR-0002 — Tilawa v3 Full sebagai engine Technical POC
