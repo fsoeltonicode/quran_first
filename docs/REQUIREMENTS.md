@@ -8,7 +8,7 @@
 |---|---|---|---|
 | FR-001 | Pengguna memilih app target. | Tambah/hapus app; pilihan lokal. | ACCEPTED |
 | FR-002 | Atur jumlah ayat. | Dapat diubah/divalidasi; rentang OPEN. | ACCEPTED |
-| FR-003 | Atur durasi akses. | Pengguna dapat memilih preset 15, 30, 60, atau 120 menit, atau memasukkan durasi custom (menit/jam); batas min/maks custom masih OPEN. | ACCEPTED; VALIDATION RULE OPEN |
+| FR-003 | Atur durasi akses. | Pengguna dapat memilih preset 15, 30, 60, atau 120 menit, atau memasukkan durasi custom 1–30 menit. Batas custom tidak menghapus preset 60/120 menit. | ACCEPTED; INPUT VALIDATION REQUIRED |
 | FR-004 | Deteksi app target foreground. | Package target memicu satu gate tanpa loop. | POC REQUIRED |
 | FR-005 | Full-screen gate. | Menutup interaksi target pada skenario yang didukung. | POC REQUIRED |
 | FR-006 | Sesi tilawah dimulai secara sadar. | Mic off sebelum aksi pengguna; status mic terlihat. | ACCEPTED |
@@ -69,7 +69,7 @@
 3. Compose atau Views; state management/DI/database/navigation; desain visual final belum ditentukan.
 4. Cara teknis pencarian aplikasi lain, kebutuhan package visibility/izin luas, dan kelayakan kebijakan Google Play.
 5. Daftar final aplikasi rekomendasi (contoh awal sudah disetujui: TikTok, Instagram, Facebook, YouTube).
-6. Batas minimum/maksimum dan validasi input durasi custom.\n7. Bagaimana jatah waktu bersama dipulihkan saat HP restart, jam sistem berubah, atau Quran First dihentikan paksa.
+6. Bagaimana jatah waktu bersama dipulihkan saat HP restart, jam sistem berubah, atau Quran First dihentikan paksa.
 8. Recovery saat force-stop/reboot/perubahan jam.
 9. Sesi terputus, panggilan, Bluetooth, layar mati, permission dicabut.
 10. Completion rules: confidence, self-correction, repeat, wrong/skipped/added words, noise.
