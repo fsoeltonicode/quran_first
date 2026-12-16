@@ -229,10 +229,10 @@ Setiap POC menghasilkan kode minimal, test IDs, perintah yang dijalankan, device
 
 **Keputusan:**
 - Pengaturan jumlah ayat menyediakan input angka bebas.
-- Sediakan pilihan cepat/preset jumlah ayat yang dapat dipilih sekali sentuh.
+- Sediakan pilihan cepat/preset jumlah ayat 3, 5, dan 10 yang dapat dipilih sekali sentuh.
 - Jumlah ayat yang dipilih menjadi target sesi; cursor tetap berurutan dan hanya ayat yang dinyatakan selesai oleh Ayah Completion Validator yang memajukan progress.
 - Sesi parsial tidak boleh melewati ayat yang belum selesai.
 
-**Belum diputuskan:** Nilai preset cepat, batas minimum/maksimum input, nilai default, dan perilaku ketika jumlah yang diminta melewati batas akhir surah/mushaf.
+**Belum diputuskan:** Batas minimum/maksimum input, nilai default, dan perilaku ketika jumlah yang diminta melewati batas akhir surah/mushaf.
 
 **Konsekuensi:** Settings perlu menyimpan jumlah ayat target; validasi input dan passage builder harus diuji. Nilai preset tidak boleh diasumsikan sebelum dikonfirmasi pemilik.
