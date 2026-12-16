@@ -1,0 +1,461 @@
+# AI Handoff & Project Tracker — Quran First
+
+> **Dokumen operasional utama untuk AI/kontributor berikutnya. Baca dokumen ini sebelum melanjutkan pekerjaan.**
+>
+> Dokumen ini mencatat posisi proyek yang terakhir diverifikasi, keputusan pemilik, seluruh tahapan, checklist beserta alasan/hasil yang diharapkan, dan urutan tindakan selanjutnya. Tujuannya agar pergantian AI tidak mengulang riset, mengubah keputusan yang sudah disepakati, atau mengklaim pekerjaan yang belum dilakukan.
+
+**Snapshot terakhir diverifikasi:** 16 Desember 2026  
+**Repository:** `fsoeltonicode/quran_first`  
+**Branch utama:** `main`  
+**Commit merge PR #1:** `092fbc4016ca550f8e0f535e8e27d689cdfce206`  
+**PR fondasi:** [#1 — merged](https://github.com/fsoeltonicode/quran_first/pull/1)  
+**Status proyek:** Fondasi dokumentasi selesai; implementasi Android belum dimulai.
+
+---
+
+## 1. Mulai di sini — instruksi untuk AI berikutnya
+
+Sebelum mengubah repository atau memberi saran teknis:
+
+- [ ] Baca `AGENTS.md`. Dokumen itu berisi aturan wajib coding agent, keamanan, privasi, Git, dan standar klaim.
+  - **Keterangan:** Aturan di dalamnya berlaku untuk seluruh repository. Jangan mengabaikan aturan hanya karena konteks percakapan sebelumnya tidak tersedia.
+- [ ] Baca dokumen ini sampai bagian “Pekerjaan berikutnya”.
+  - **Keterangan:** Gunakan status di bawah sebagai baseline, lalu periksa GitHub lagi. Snapshot bisa menjadi usang setelah ada commit/PR baru.
+- [ ] Baca `README.md`, `docs/PROJECT_BRIEF.md`, `docs/DECISION_REGISTER.md`, dan ADR terkait sebelum merancang fitur.
+  - **Keterangan:** README adalah indeks; Project Brief menjelaskan produk; Decision Register membedakan keputusan final dari eksperimen dan hal terbuka; ADR menjelaskan alasan serta konsekuensi.
+- [ ] Periksa kondisi repository aktual: branch `main`, commit terbaru, PR aktif, file Android/Gradle, workflow, test, dan artifact.
+  - **Keterangan:** Jangan mengandalkan tulisan status di dokumen tanpa memverifikasi keadaan GitHub saat mulai bekerja. Jangan menyatakan build, test, atau APK tersedia jika belum benar-benar ada.
+- [ ] Lanjutkan dari task pertama yang berstatus **NEXT**, bukan mengulang Fase 1–2.
+  - **Keterangan:** Audit awal dan dokumentasi sudah dikerjakan serta digabungkan melalui PR #1.
+- [ ] Setelah menyelesaikan task, perbarui checklist, status, commit/PR, test, dan risiko di dokumen ini.
+  - **Keterangan:** Dokumen ini adalah catatan hidup. Perubahan status harus didukung bukti, bukan perkiraan.
+
+### Cara berbicara dan bekerja dengan pemilik proyek
+
+- Pemilik bukan programmer. Jelaskan hasil, risiko, dan keputusan dengan bahasa Indonesia yang sederhana; boleh gunakan gaya percakapan “gue/lu” bila sesuai.
+- Jangan menyuruh pemilik membaca kode, diff, log teknis, atau mengerjakan GitHub secara manual sebagai cara utama. AI yang bertugas harus memeriksa dan merangkum hasilnya.
+- Pemilik meminta AI melakukan riset perilaku pengguna dan riset teknis sebelum memberi rekomendasi. Jangan melempar pertanyaan UX/teknis kecil kepada pemilik bila dapat dijawab melalui riset yang layak.
+- Jangan menanyakan ulang keputusan yang sudah tercatat sebagai ACCEPTED. Tanyakan hanya keputusan penting yang memang membutuhkan persetujuan pemilik, misalnya perubahan tujuan produk, privasi/permission, biaya, atau identitas aplikasi.
+- Jangan menjanjikan pekerjaan di belakang layar atau menyuruh pemilik menunggu hasil nanti. Kerjakan yang dapat diselesaikan dalam giliran saat ini dan laporkan keterbatasannya.
+- Jangan menggabungkan PR ke `main` tanpa persetujuan eksplisit pemilik. Persetujuan pada isi dokumen atau rekomendasi **bukan** otomatis izin merge.
+
+---
+
+## 2. Posisi proyek terakhir yang benar-benar diketahui
+
+### Yang sudah dilakukan
+
+- [x] **Audit baseline repository.**
+  - **Hasil:** Pada awal proyek repository belum memiliki implementasi Android. Status awal kode, build, test, CI, dan APK dicatat di fondasi dokumentasi.
+- [x] **Menyusun fondasi dokumentasi dan keputusan.**
+  - **Hasil:** PR #1 menambahkan/memperbarui 15 file dokumentasi, termasuk brief, aturan AI, requirements, architecture, decision register, ADR, technical evidence, research audit, roadmap, test strategy, quality gates, device matrix, dan workflow.
+- [x] **Meninjau dan menyetujui PR #1.**
+  - **Hasil:** Pemilik menyatakan setuju pada percakapan 16 Desember 2026.
+- [x] **Menggabungkan PR #1 ke `main`.**
+  - **Hasil terverifikasi:** GitHub mengonfirmasi `merged=true`, PR ditutup sebagai merged, metode squash, commit `092fbc4016ca550f8e0f535e8e27d689cdfce206`.
+
+### Yang belum dilakukan — jangan diklaim selesai
+
+- [ ] Belum ada kode aplikasi Android/Kotlin.
+  - **Keterangan:** Persetujuan Kotlin adalah keputusan bahasa, bukan bukti bahwa aplikasinya sudah dibuat.
+- [ ] Belum ada konfigurasi proyek Gradle atau Gradle Wrapper.
+  - **Keterangan:** Belum ada proyek yang bisa dibangun menjadi APK.
+- [ ] Belum ada automated unit/instrumented test.
+  - **Keterangan:** Dokumen strategi test sudah tersedia, tetapi test belum diimplementasikan atau dijalankan.
+- [ ] Belum ada GitHub Actions CI/CD.
+  - **Keterangan:** Belum ada bukti workflow build, lint, test, atau publikasi artifact berjalan.
+- [ ] Belum ada APK QA yang dapat diunduh.
+  - **Keterangan:** APK baru boleh dibagikan setelah workflow/build benar-benar menghasilkan file dan metadata commit cocok.
+- [ ] Belum ada pengujian pada HP fisik.
+  - **Keterangan:** API minimum, intersepsi app, audio, mikrofon, Tilawa, dan lifecycle belum berstatus VERIFIED.
+- [ ] Belum ada persetujuan kelayakan Google Play untuk AccessibilityService atau pencarian aplikasi terpasang yang luas.
+  - **Keterangan:** Ini risiko kebijakan yang harus diuji; jangan menjanjikan aplikasi pasti diterima Play Store.
+
+**Kesimpulan posisi:** Fase 1 dan Fase 2 selesai. Pekerjaan berikutnya adalah Fase 3: membuat fondasi proyek Android Kotlin yang minimal, bisa dibangun, dan dapat diuji. Fase 4 (CI) perlu dibangun bersama/menyusul dengan cepat agar tiap perubahan berikutnya punya bukti build dan APK QA.
+
+---
+
+## 3. Keputusan pemilik yang sudah disepakati — jangan ditanyakan ulang
+
+### Produk dan platform
+
+- [x] **Android saja untuk MVP; Kotlin untuk implementasi.**
+  - **Keterangan:** Jangan membuat versi iOS, web, atau desktop pada tahap ini. Kotlin sudah disetujui. Bahasa pemrograman tidak sama dengan keputusan framework UI.
+- [x] **Pengguna umum yang ingin mengendalikan kebiasaan membuka aplikasi hiburan.**
+  - **Keterangan:** Ini bukan parental control, enterprise device management, atau perangkat yang dikelola administrator.
+- [x] **Pengguna tetap memiliki kendali atas perangkat.**
+  - **Keterangan:** Pengguna harus dapat keluar, mencabut izin, menonaktifkan perlindungan, dan menghapus aplikasi. Tidak boleh ada anti-uninstall, anti-disable, root, Device Owner/Profile Owner, atau teknik tersembunyi untuk mengambil alih perangkat.
+
+### Pemilihan aplikasi target
+
+- [x] **Gabungan daftar rekomendasi dan pencarian aplikasi terpasang.**
+  - **Keterangan:** Daftar rekomendasi wajib mencakup kategori media sosial/video (contoh TikTok, Instagram, Facebook, YouTube), game, dan streaming film/drama. Pengguna dapat memilih/membatalkan rekomendasi serta menambahkan aplikasi lain melalui pencarian.
+- [x] **Daftar target disimpan lokal.**
+  - **Keterangan:** Jangan mengirim inventaris aplikasi atau pilihan target ke server, iklan, maupun analytics. Implementasi pencarian tetap harus menghormati package visibility Android dan kebijakan Google Play; keputusan produk ini bukan izin untuk meminta `QUERY_ALL_PACKAGES` secara otomatis.
+
+### Tilawah, ayat, dan progres
+
+- [x] **Default awal adalah 3 ayat; pilihan cepat 3, 5, dan 10; tersedia input manual.**
+  - **Keterangan:** Simpan pilihan terakhir pengguna dan jangan reset setiap sesi. Default 3 adalah hipotesis onboarding yang dapat diubah, bukan jumlah yang terbukti paling efektif. Panjang ayat bervariasi sehingga jumlah ayat bukan jaminan durasi.
+- [x] **Progres bacaan berurutan dari ayat terakhir yang berhasil diselesaikan.**
+  - **Keterangan:** Sesi parsial tidak boleh melompati ayat. Event posisi dari engine tidak otomatis berarti satu ayat sudah selesai.
+- [x] **Quran First memiliki Ayah Completion Validator sendiri.**
+  - **Keterangan:** Engine memberikan sinyal/prediksi; validator aplikasi menentukan completion berdasarkan aturan yang eksplisit dan dapat diuji. Jangan mengklaim menilai kesahihan agama atau tajwid secara komprehensif.
+- [x] **Tilawa v3 Full dipilih sebagai Technical POC utama.**
+  - **Keterangan:** Ini pilihan eksperimen, bukan keputusan bahwa SDK paling baik atau siap produksi. SDK Android upstream ditandai experimental. Gunakan versi yang dipin, verifikasi runtime benar-benar Full, dan jangan diam-diam memakai Lite/auto-selection.
+- [x] **Mode memorization; Pronunciation Mode OFF untuk MVP; input awal mono 16 kHz.**
+  - **Keterangan:** Ikuti keputusan dan batas SDK di ADR/Technical Evidence. Ini bukan penilaian tajwid. Performa dan lifecycle harus diuji dengan data uji yang sah.
+- [x] **Telemetry Tilawa harus OFF secara eksplisit; pemrosesan lokal.**
+  - **Keterangan:** Jangan upload audio, transkrip, posisi ayat, atau identitas pengguna. Model/reference mungkin perlu download pertama kali dan harus diuji cache/offline.
+
+### Gate, suara, dan jatah waktu
+
+- [x] **Satu sesi tilawah yang berhasil membuka seluruh aplikasi target sekaligus.**
+  - **Keterangan:** Tidak perlu mengulang tilawah untuk setiap aplikasi. Semua target memakai satu grant unlock bersama.
+- [x] **Timer dimulai langsung ketika tilawah berhasil selesai.**
+  - **Keterangan:** Timer terus berkurang meskipun pengguna belum membuka aplikasi target, sedang memakai aplikasi lain, layar mati, atau HP tidak digunakan. Setelah habis, semua target kembali terlindungi.
+- [x] **Durasi gabungan preset + custom.**
+  - **Keterangan:** Preset: 15, 30, 60, 120 menit. Input custom: 1–30 menit. Batas custom tidak menghapus preset 60/120 menit.
+- [x] **Audio aplikasi target harus berhenti sebelum mikrofon tilawah aktif.**
+  - **Keterangan:** Audio Focus bukan mute universal. Bila Quran First belum dapat memastikan audio berhenti, mic wajib tetap OFF dan UI meminta pengguna menghentikan audio secara manual lalu konfirmasi/retry. Jangan mengorbankan keselamatan privasi mikrofon demi membuka gate.
+- [x] **Core flow lokal tanpa akun/backend wajib.**
+  - **Keterangan:** Jangan menambah layanan cloud, login, analytics, atau sinkronisasi tanpa keputusan privasi baru.
+
+### Aturan desain dan distribusi
+
+- [x] **Desain visual belum diputuskan.**
+  - **Keterangan:** UI POC boleh sederhana dan sementara. Jangan mengunci warna, aset, branding, layout final, atau menganggap screenshot POC sebagai desain final.
+- [x] **Tidak mengklaim gate sebagai penguncian OS absolut.**
+  - **Keterangan:** Intervensi berbasis AccessibilityService/overlay bisa memiliki batas OS, OEM, dan kebijakan. Jelaskan batas dukungan secara jujur.
+
+---
+
+## 4. Keputusan POC dan hal OPEN — jangan ubah menjadi keputusan produksi
+
+| Topik | Status saat snapshot | Apa yang harus dilakukan |
+|---|---|---|
+| Tilawa Android SDK `2.4.0`, Tilawa v3 Full | POC-ONLY | Audit API dan dependency tepat pada tag versi; bukti runtime Full, telemetry OFF, cache/offline, stabilitas, lisensi, performa. |
+| minSdk API 24 / Android 7.0 | POC-ONLY | Ini batas awal dependency, bukan jaminan kompatibilitas. Uji API 24 dan 25; naikkan minimum bila fitur inti tidak lulus dengan fallback aman. |
+| AccessibilityService + overlay | POC-ONLY | Uji deteksi, reliability OEM, disclosure, consent, declaration/review Play; jangan mengklaim pasti disetujui. |
+| Package visibility dan pencarian seluruh app | OPEN / policy gate | Mulai dari curated list dan `<queries>` paling terbatas. Teliti apakah pencarian arbitrer butuh cakupan lebih luas dan apakah dapat didistribusikan melalui Play. |
+| Audio Focus / dedicated PAUSE / Notification Listener | POC comparison | Bandingkan opsi pada perangkat nyata. Notification Listener membawa izin sensitif; jangan menambahnya tanpa bukti kebutuhan dan review privasi/policy. |
+| Compose atau Views | OPEN | Jangan meminta pemilik memilih tanpa riset. Bandingkan berdasarkan kebutuhan POC, lifecycle, testability, dan maintenance; gunakan solusi sementara terkecil dan catat keputusan. |
+| Application ID / package name | OPEN | Riset nama yang stabil dan sarankan satu pilihan sebelum APK yang akan dipakai jangka panjang. Jangan menganggap nama sementara sebagai identitas final. |
+| targetSdk | OPEN | Tentukan dengan memeriksa aturan Android/Google Play terkini ketika membuat proyek dan saat release. Jangan menebak angka dari memori. |
+| Batas min/max input ayat manual | OPEN | Ajukan rekomendasi berdasar UX dan batas data/engine; jangan menolak input sah tanpa definisi. |
+| Aturan completion validator | OPEN / design required | Definisikan confidence, partial, missed/wrong/repeated words, koreksi diri, noise, timeout, dan retry; buat unit tests sebelum unlock nyata. |
+| Passage lintas surah dan akhir mushaf | OPEN / design required | Tentukan sumber indeks Quran/reference yang tervalidasi dan berlisensi; uji batas surah dan akhir mushaf. |
+| Arti “memorization mode” pada UX | OPEN | Pastikan apakah pengguna membaca teks yang tampil di Quran First, menggunakan mushaf fisik, atau menghafal. Jangan mengasumsikan tanpa uji dan spesifikasi. |
+| Timer saat reboot, force-stop, perubahan jam | OPEN | Rancang strategi tahan perubahan wall clock dan process death; uji lifecycle sebelum produksi. |
+| UI final, navigation, state/DI, persistence | OPEN | Jangan over-engineer atau memutuskan lintas modul tanpa bukti/ADR. |
+| Lisensi SDK/model/reference/aset Quran | RELEASE GATE | Audit lisensi tiap komponen yang dipakai; jangan menganggap lisensi model otomatis mencakup teks Quran/reference/audio/aset lain. |
+
+---
+
+## 5. Roadmap lengkap dan checklist dengan keterangan
+
+Status yang digunakan:
+- **DONE** — selesai dan ada bukti.
+- **NEXT** — langkah aktif berikutnya.
+- **PENDING** — belum dikerjakan, menunggu fase sebelumnya.
+- **GATED** — tidak boleh lanjut sebelum prasyarat/gerbang tertentu lulus.
+- **OPEN** — keputusan/eksperimen belum diselesaikan.
+
+### Fase 1 — Baseline audit
+**Status: DONE**
+
+- [x] Periksa repository, branch, commit, struktur file, dan akses GitHub.
+  - **Keterangan:** Audit awal memastikan kondisi repository sebelum implementasi agar AI tidak menganggap ada kode yang sebenarnya belum ada.
+- [x] Catat kondisi awal build, test, CI, dan APK.
+  - **Keterangan:** Kondisi awal tidak mempunyai proyek Android/Gradle, automated test, workflow, atau APK. Catatan ini mencegah klaim palsu bahwa fitur telah diuji.
+
+### Fase 2 — Fondasi dokumentasi dan keputusan
+**Status: DONE — PR #1 sudah merged ke `main`**
+
+- [x] Buat Project Brief, Requirements, Architecture, Decision Register, ADR, Technical Evidence, dan Product Research Audit.
+  - **Keterangan:** Semua keputusan produk, asumsi, risiko, bukti teknis, dan hal terbuka memiliki tempat rujukan.
+- [x] Buat aturan AI, Development Workflow, Quality Gates, Test Strategy, Manual Device Test Matrix, Roadmap, dan Templates.
+  - **Keterangan:** Ini mengatur bagaimana AI bekerja, menguji, melaporkan, membuat PR, menyediakan APK QA, dan mencatat feedback.
+- [x] Review dan merge PR #1.
+  - **Keterangan:** Merge terverifikasi pada 16 Desember 2026. Commit merge/squash: `092fbc4016ca550f8e0f535e8e27d689cdfce206`. Ini hanya merge dokumen, bukan aplikasi.
+
+### Fase 3 — Android project foundation
+**Status: NEXT — pekerjaan aktif berikutnya**
+
+- [ ] Periksa ulang versi Android Gradle Plugin, Gradle, Kotlin plugin, JDK, dan Android SDK yang kompatibel dari dokumentasi resmi saat implementasi.
+  - **Keterangan:** Versi toolchain berubah dari waktu ke waktu. Pilih kombinasi yang saling kompatibel, pin versinya, dan catat sumber/tanggal di `docs/TECHNICAL_EVIDENCE.md`; jangan menebak dari contoh lama.
+- [ ] Buat proyek native Android Kotlin minimal di branch fitur tersendiri.
+  - **Keterangan:** Struktur harus benar-benar dapat di-sync/build. Jangan menambahkan fitur blocker, engine, atau permission besar ke shell awal.
+- [ ] Tentukan proposal sementara untuk application ID, minSdk, targetSdk, dan struktur modul.
+  - **Keterangan:** minSdk API 24 hanya kandidat POC; targetSdk dan application ID masih OPEN. Berikan rekomendasi berbasis riset dan minta persetujuan pemilik bila keputusan itu akan mengikat instalasi/identitas jangka panjang.
+- [ ] Buat layar sementara paling sederhana yang menandakan aplikasi dapat dibuka.
+  - **Keterangan:** Fokus pada startup dan navigasi dasar. Tidak ada persetujuan untuk desain final atau pilihan Compose/Views hanya karena satu toolkit dipakai sementara.
+- [ ] Pastikan proyek dapat dibangun bersih dan dipasang pada emulator/perangkat baseline.
+  - **Keterangan:** Catat command build, versi toolchain, device/API, dan hasil sebenarnya. Jika belum bisa diuji pada HP, tulis jelas.
+- [ ] Tambahkan pemeriksaan awal permission dan security baseline.
+  - **Keterangan:** Jangan minta Accessibility, Notification Listener, microphone, atau package visibility luas pada shell kosong. Permission harus ditambahkan hanya ketika ada fitur dan disclosure yang sesuai.
+- [ ] Tambahkan README developer setup dan pembaruan dokumentasi teknis.
+  - **Keterangan:** AI baru harus dapat membangun proyek tanpa menebak langkah setup.
+
+**Deliverable fase:** Proyek Android Kotlin minimal yang bisa dibangun dan dijalankan. Belum perlu memiliki fungsi pemblokiran.
+
+### Fase 4 — CI/CD foundation
+**Status: PENDING — kerjakan bersama atau tepat setelah Fase 3**
+
+- [ ] Buat GitHub Actions untuk build debug, unit test yang tersedia, lint/static checks.
+  - **Keterangan:** Setiap PR harus mendapat bukti build otomatis, bukan hanya klaim dari AI.
+- [ ] Publikasikan APK QA sebagai workflow artifact hanya bila build sukses.
+  - **Keterangan:** APK harus berasal dari commit PR yang sama dan dapat diunduh pemilik untuk uji HP.
+- [ ] Sertakan commit SHA, workflow run, version/build metadata, dan SHA-256 APK.
+  - **Keterangan:** Ini memastikan APK yang diuji dapat ditelusuri ke source code yang tepat.
+- [ ] Pastikan secret/signing key tidak masuk repository.
+  - **Keterangan:** Simpan secret pada GitHub Actions Secrets/Variables hanya bila benar-benar diperlukan; jangan commit keystore/password/token.
+- [ ] Uji workflow pada branch/PR dan perbaiki kegagalan yang nyata.
+  - **Keterangan:** Workflow file yang ada tetapi belum pernah berjalan bukan CI yang terbukti berfungsi.
+
+**Deliverable fase:** PR checks berjalan dan APK QA bisa diunduh dari run yang berhasil.
+
+### Fase 5 — Baseline APK
+**Status: PENDING — setelah Fase 3–4**
+
+- [ ] Hasilkan baseline QA APK dari proyek shell.
+  - **Keterangan:** APK ini hanya membuktikan instalasi dan startup, bukan blocker atau tilawah.
+- [ ] Uji install, launch, close, relaunch, dan basic navigation pada emulator serta minimal satu HP fisik bila tersedia.
+  - **Keterangan:** Catat merek/model, versi Android/API, dan semua hasil. Jangan menyebut “kompatibel semua Android”.
+- [ ] Kirim APK dan instruksi uji sederhana kepada pemilik.
+  - **Keterangan:** Pengguna cukup memasang dan memberi feedback yang mudah dipahami; AI mengurus build dan diagnosis.
+- [ ] Rekam feedback dan buat perbaikan melalui branch/PR.
+  - **Keterangan:** Jangan menggabungkan perubahan ke main tanpa persetujuan.
+
+**Deliverable fase:** APK dasar yang dapat dipasang dan konfirmasi bahwa shell berjalan.
+
+### Fase 6 — Blocker, app detection, dan app picker POC
+**Status: GATED — risiko kebijakan/OS harus diperiksa sebelum implementasi penuh**
+
+- [ ] Audit kebijakan Google Play terbaru untuk AccessibilityService pada aplikasi self-control non-disability.
+  - **Keterangan:** Harus ada prominent disclosure dan affirmative consent serta deklarasi/review yang diperlukan. Jangan set `isAccessibilityTool=true`. Kelayakan Play tidak dijamin; siapkan alternatif distribusi/arsitektur jika tidak layak.
+- [ ] Audit Android Package Visibility dan kebutuhan pencarian aplikasi terpasang.
+  - **Keterangan:** Mulai dari daftar rekomendasi yang diketahui dan deklarasi `<queries>` paling sempit. Jangan langsung memakai `QUERY_ALL_PACKAGES`; dokumentasikan manfaat, privasi, dan kemungkinan penolakan Play.
+- [ ] Buat POC daftar rekomendasi: media sosial/video, game, streaming film/drama.
+  - **Keterangan:** Kategori game dan film/drama wajib ada karena sudah disetujui pemilik, bukan backlog opsional.
+- [ ] Uji pencarian aplikasi yang dapat dilihat tanpa cakupan permission berlebihan.
+  - **Keterangan:** Jika pencarian semua aplikasi tidak mungkin tanpa akses luas, jelaskan batasan dan rekomendasi ke pemilik sebelum mengubah komitmen privasi atau kebijakan produk.
+- [ ] Uji AccessibilityService untuk mendeteksi package target dan menghindari event berulang.
+  - **Keterangan:** Catat event-to-gate latency, duplicate event, dan perilaku saat service dimatikan/dicabut.
+- [ ] Uji overlay, system navigation, dan transisi ke Recitation Activity.
+  - **Keterangan:** Android membatasi background activity launch. Pastikan pengguna melakukan aksi sadar dan Home/Settings/emergency flow tetap dapat dipakai.
+- [ ] Uji API 24/25 serta beberapa versi Android/OEM yang tersedia.
+  - **Keterangan:** API 24 adalah kandidat dependency floor, bukan janji dukungan. Bila gagal, tentukan minimum paling rendah yang lulus dan catat melalui ADR.
+- [ ] Susun disclosure dan consent yang jelas dalam bahasa pengguna.
+  - **Keterangan:** Jelaskan kenapa Accessibility dibutuhkan, data apa yang diakses, dan bagaimana menonaktifkannya.
+
+**Exit gate:** Ada jalur implementasi yang layak dari sisi Android dan kebijakan distribusi, serta device report yang dapat direproduksi. Jangan lanjut membangun blocker lengkap bila gerbang ini gagal.
+
+### Fase 7 — Audio pause dan microphone POC
+**Status: GATED — harus aman sebelum tilawah mic dijalankan**
+
+- [ ] Uji Audio Focus dari Activity yang terlihat/foreground.
+  - **Keterangan:** Catat request result dan callback. Audio Focus bukan bukti universal bahwa suara sumber telah berhenti.
+- [ ] Bandingkan metode PAUSE yang aman untuk media target.
+  - **Keterangan:** Jangan gunakan toggle yang dapat memulai playback. Jangan menjeda media lain yang tidak terkait. Notification Listener/MediaController hanya dipertimbangkan bila benar-benar diperlukan dan izin sensitifnya dibenarkan.
+- [ ] Uji TikTok, Instagram, dan variasi pemutaran/PiP sesuai perangkat yang tersedia.
+  - **Keterangan:** Catat app, versi app, Android/API, OEM, speaker/headset/Bluetooth, dan apakah suara masih terdengar.
+- [ ] Implementasikan fallback manual stop + retry/confirmation.
+  - **Keterangan:** Saat suara belum dapat dipastikan berhenti, mikrofon tidak boleh aktif. Ini requirement wajib, bukan sekadar kenyamanan UI.
+- [ ] Uji izin mikrofon, lifecycle, interruption, call, focus loss, dan stop/dispose.
+  - **Keterangan:** Mic hanya aktif selama sesi yang dimulai pengguna dan terlihat. Pastikan mic benar-benar berhenti saat sesi dibatalkan/selesai.
+- [ ] Audit log, penyimpanan, dan network agar tidak ada rekaman/audio yang bocor.
+  - **Keterangan:** Audio tidak disimpan atau dikirim ke server pada core flow.
+
+**Exit gate:** Penghentian audio/fallback dan mic lifecycle aman pada kombinasi app/device/OS yang dicatat. Jangan mengklaim semua aplikasi dapat dihentikan.
+
+### Fase 8 — Integrasi Tilawa v3 Full POC
+**Status: GATED — gunakan versi pin, bukan latest**
+
+- [ ] Integrasikan SDK `dev.tilawa:tilawa-android:2.4.0` sesuai tag/source yang diaudit.
+  - **Keterangan:** Jangan mengandalkan README versi lain atau API yang tidak diverifikasi. SDK disebut experimental.
+- [ ] Minta/konfigurasi Full tier secara eksplisit dan periksa model ID saat runtime.
+  - **Keterangan:** Quickstart dapat memakai Lite sebagai default. Jangan menyamakan “SDK berhasil init” dengan “Full berhasil digunakan”.
+- [ ] Set telemetry OFF secara eksplisit dan buktikan melalui konfigurasi/network test.
+  - **Keterangan:** Jangan mengandalkan default SDK. Pastikan tidak ada pengiriman telemetry, audio, transcript, atau posisi ayat.
+- [ ] Verifikasi model/reference version, checksum, license, storage, first download, cache, dan offline reload.
+  - **Keterangan:** Download pertama mungkin perlu internet; sesi berikutnya harus diuji setelah cache tersedia. Catat ukuran dan kebutuhan ruang.
+- [ ] Uji input mono 16 kHz, mic session lifecycle, inference latency, memory/CPU/thermal, dan error recovery.
+  - **Keterangan:** Mulai dengan konfigurasi POC yang sudah dicatat; perubahan harus berdasarkan pengukuran.
+- [ ] Uji ketahanan pengenalan pada noise/echo/kecepatan bicara dan variasi pengguna dengan consent.
+  - **Keterangan:** Model memiliki batasan bahasa/riwayat evaluasi; jangan menganggap hasil uji terbatas berlaku untuk semua pembaca.
+
+**Exit gate:** Full teridentifikasi runtime, telemetry OFF terbukti, model/cache/offline dan performa terdokumentasi, dan lisensi ditinjau.
+
+### Fase 9 — Quran logic, validator, cursor, passage, dan unlock
+**Status: PENDING — spesifikasi logic harus ditulis sebelum unlock produksi**
+
+- [ ] Definisikan data passage dan sumber indeks Quran/reference berlisensi.
+  - **Keterangan:** Ayat harus berurutan dan konsisten sampai batas surah/akhir mushaf. Simpan sumber dan versi.
+- [ ] Definisikan aturan Ayah Completion Validator.
+  - **Keterangan:** Buat aturan yang dapat diuji untuk ayat lengkap, parsial, salah/terlewat, kata berulang, koreksi diri, ketidakpastian, dan kondisi audio buruk. Jangan membuka akses dari event posisi saja.
+- [ ] Implementasikan cursor yang hanya maju setelah ayat diterima validator.
+  - **Keterangan:** Sesi dihentikan di tengah tidak boleh melompati ayat; sesi berikut berlanjut dari ayat terakhir yang sukses.
+- [ ] Implementasikan passage builder termasuk lintas surah dan akhir mushaf.
+  - **Keterangan:** Jangan mengasumsikan SDK bisa menerima passage lintas batas tanpa memeriksa API dan batasannya.
+- [ ] Implementasikan validasi jumlah ayat: preset 3/5/10, manual input, default 3, ingat pilihan terakhir.
+  - **Keterangan:** Batas min/max manual masih harus direkomendasikan dan diputuskan. Jangan mengubah default 3 tanpa persetujuan/ADR.
+- [ ] Implementasikan Unlock Manager untuk satu grant seluruh aplikasi target.
+  - **Keterangan:** Grant dimulai tepat ketika validator menyatakan sesi selesai dan berlaku bersama untuk semua aplikasi.
+- [ ] Implementasikan preset durasi 15/30/60/120 dan custom 1–30 menit.
+  - **Keterangan:** Validasi input custom tidak boleh menghapus pilihan preset 60/120 menit.
+- [ ] Definisikan reboot, force-stop, process death, perubahan jam/timezone, dan pemulihan timer.
+  - **Keterangan:** Timer harus terus berjalan saat idle. Buat strategi yang tidak mudah diperpanjang secara tidak sengaja oleh perubahan jam dan uji lifecycle sebelum dianggap siap produksi.
+- [ ] Tambahkan unit test untuk semua batas/edge cases.
+  - **Keterangan:** Sertakan timer expiry, idle time, shared unlock/expiry, partial recitation, repeated/missed events, boundary surah, dan invalid settings.
+
+**Exit gate:** Aturan validator dan passage dapat dijelaskan, logic deterministic mempunyai unit tests, dan aturan pemulihan waktu disetujui/teruji.
+
+### Fase 10 — Integrasi end-to-end
+**Status: PENDING — setelah masing-masing POC lulus**
+
+- [ ] Sambungkan app detection → gate → Recitation Activity → audio pause/fallback → mic → Tilawa → validator → cursor → shared unlock.
+  - **Keterangan:** Setiap modul harus punya kontrak dan error state. Jangan menaruh seluruh logika di AccessibilityService.
+- [ ] Pastikan satu sesi yang berhasil membuka semua aplikasi target.
+  - **Keterangan:** Uji dengan app pemicu pertama dan app target lain; tidak boleh meminta tilawah kedua dalam jatah waktu yang sama.
+- [ ] Pastikan timer mulai tepat setelah tilawah selesai dan terus berjalan saat idle.
+  - **Keterangan:** Uji dengan sengaja tidak membuka aplikasi target setelah unlock.
+- [ ] Pastikan semua target kembali terlindungi ketika grant bersama kedaluwarsa.
+  - **Keterangan:** Uji seluruh aplikasi target, bukan hanya yang memicu gate pertama.
+- [ ] Uji semua jalan keluar/error/interruption tanpa false unlock.
+  - **Keterangan:** Home, Back, permission revoked, mic unavailable, model failure, Activity transition failure, dan process death tidak boleh memberi akses palsu.
+- [ ] Buat APK QA end-to-end untuk pemilik.
+  - **Keterangan:** Berikan langkah uji yang jelas dan minta feedback dari pengalaman nyata, bukan meminta pemilik membaca log.
+
+### Fase 11 — Device QA, stabilitas, dan privasi
+**Status: PENDING**
+
+- [ ] Uji pada API 24/25 (jika kandidat minimum dipertahankan), API 26+, Android 11+, Android 12+, Android 15+, serta Android versi baru yang relevan.
+  - **Keterangan:** Catat setiap model HP dan Android/API. Jangan mengklaim cakupan berdasarkan emulator saja.
+- [ ] Cakup Samsung, Xiaomi/Redmi, OPPO/realme, Vivo, atau OEM yang tersedia.
+  - **Keterangan:** Perilaku battery saver, Accessibility, overlay, dan lifecycle dapat berbeda antar OEM.
+- [ ] Jalankan matrix audio, Bluetooth, PiP, notification, call, mic, permission, reboot, force-stop, dan battery saver.
+  - **Keterangan:** Kumpulan pengujian terperinci berada di `docs/MANUAL_DEVICE_TEST_MATRIX.md`.
+- [ ] Audit privacy/security: permission, network, local storage, logs, telemetry, crash reporting, dan data deletion.
+  - **Keterangan:** Pastikan prinsip local-first tetap benar setelah semua SDK dan dependency diintegrasikan.
+- [ ] Ukur performance, crash/stability, false completion/rejection, battery, thermal, dan latency.
+  - **Keterangan:** Gunakan hasil pengukuran, bukan asumsi bahwa model “ringan” atau fitur “cepat”.
+- [ ] Perbarui compatibility statement dan daftar known limitations.
+  - **Keterangan:** Klaim dukungan harus sesuai perangkat/OS yang benar-benar diuji.
+
+### Fase 12 — Release candidate
+**Status: PENDING / RELEASE GATE**
+
+- [ ] Review kelayakan Google Play dan seluruh deklarasi/consent Accessibility serta package visibility.
+  - **Keterangan:** Jangan menganggap lulus POC lokal berarti app diterima Play Store.
+- [ ] Review lisensi seluruh SDK, model, Quran reference/text, font, ikon, gambar, dan dependency.
+  - **Keterangan:** Lisensi tiap aset berdiri sendiri; simpan attribution/notice yang diwajibkan.
+- [ ] Review privacy policy, permission rationale, data safety, security, dan retention.
+  - **Keterangan:** Pernyataan privasi harus cocok dengan perilaku aplikasi dan network audit.
+- [ ] Konfigurasikan signing/release secrets dengan aman.
+  - **Keterangan:** Private key tidak boleh masuk repository atau artifact publik tanpa kontrol.
+- [ ] Jalankan regression test dan build release candidate yang dapat direproduksi.
+  - **Keterangan:** Catat commit, version code/name, artifact hash, test report, dan batas kompatibilitas.
+- [ ] Minta persetujuan pemilik untuk release candidate.
+  - **Keterangan:** Approval diperlukan sebelum distribusi luas atau perubahan produk besar.
+
+### Fase 13 — Rilis
+**Status: PENDING**
+
+- [ ] Siapkan paket distribusi sesuai kanal yang disetujui pemilik.
+  - **Keterangan:** Play Store hanya bila kebijakan dan proses review benar-benar memungkinkan; jangan janjikan sebelum keputusan Google.
+- [ ] Terbitkan release notes, known limitations, privacy disclosures, dan instruksi dukungan.
+  - **Keterangan:** Pengguna harus mengetahui izin yang diperlukan, cara mematikan perlindungan, dan batas perangkat yang didukung.
+- [ ] Simpan artifact release dan bukti commit/build.
+  - **Keterangan:** Setiap versi harus bisa dilacak dan direproduksi.
+- [ ] Buat rencana feedback, bug triage, dan pembaruan keamanan.
+  - **Keterangan:** Rilis bukan akhir pemeliharaan.
+
+---
+
+## 6. Pekerjaan berikutnya — instruksi task aktif
+
+**Task berikutnya: Fase 3 — Android project foundation.**
+
+AI berikutnya harus:
+
+1. Memverifikasi ulang `main` dan memastikan PR #1 masih menjadi commit fondasi yang sudah tergabung; periksa apakah ada perubahan baru sejak snapshot.
+2. Membaca aturan resmi terkini untuk Android Gradle Plugin, Gradle, Kotlin, JDK, Android SDK, dan kompatibilitas minSdk.
+3. Membuat branch fitur khusus untuk Android shell. Jangan coding di `main`.
+4. Membuat proyek Kotlin paling minimal yang bisa sync/build dan menjalankan satu Activity sederhana. Jangan membangun blocker atau meminta permission sensitif dulu.
+5. Menentukan application ID/targetSdk sebagai proposal dengan alasan. Jangan mengunci identitas permanen atau mengubah minSdk kandidat menjadi klaim dukungan tanpa bukti.
+6. Menambahkan dokumentasi setup, versi toolchain, dan command build yang benar-benar bisa dijalankan.
+7. Menambahkan CI build/lint/test minimal sedini mungkin sehingga PR foundation menghasilkan APK QA.
+8. Menjalankan build dan test; jika environment tidak memungkinkan, laporkan sebagai NOT RUN/BLOCKED dengan alasan, jangan menyebut lulus.
+9. Membuat PR dengan ringkasan, file berubah, command/test dan hasil, risiko, APK QA/SHA-256 bila ada, serta manual test yang perlu dilakukan pemilik.
+10. **Berhenti sebelum merge.** Minta persetujuan pemilik dengan ringkasan bahasa sederhana.
+
+**Jangan mulai blocker/AccessibilityService, audio pause, integrasi Tilawa, atau validator pada task shell pertama.** Kerjakan sesuai urutan POC supaya risiko yang mahal diketahui sebelum seluruh aplikasi dibangun.
+
+---
+
+## 7. Aturan alur kerja setiap fitur/PR
+
+- [ ] Satu branch untuk satu fitur atau satu perbaikan yang terfokus.
+  - **Keterangan:** Branch memudahkan review dan rollback; jangan menggabungkan banyak perubahan yang tidak berhubungan.
+- [ ] Tulis task ID, requirement ID, scope, non-goals, acceptance criteria, risiko, dan rencana test sebelum implementasi.
+  - **Keterangan:** Perubahan harus punya alasan dan definisi selesai yang bisa diperiksa.
+- [ ] Periksa versi dokumentasi resmi/source tag sebelum menggunakan library/API.
+  - **Keterangan:** Simpan URL, versi, tanggal cek, dan hasil di `docs/TECHNICAL_EVIDENCE.md`.
+- [ ] Tambah atau perbarui automated test untuk logic yang dapat diuji.
+  - **Keterangan:** UI/platform behavior yang tidak dapat diuji otomatis harus punya instrumented atau manual test.
+- [ ] Jalankan semua pemeriksaan yang tersedia dan catat command serta hasil asli.
+  - **Keterangan:** Yang tidak dijalankan harus ditulis NOT RUN; kegagalan harus ditulis FAIL/BLOCKED.
+- [ ] Tinjau diff untuk scope, secrets, permission, privasi, data, dan regresi.
+  - **Keterangan:** Jangan commit audio, data pribadi, token, password, keystore, build output, atau file sementara.
+- [ ] Buat PR dengan penjelasan mudah dimengerti dan bukti.
+  - **Keterangan:** Pemilik tidak diwajibkan membaca diff; AI harus menjelaskan apa yang berubah dan apa yang perlu dicoba.
+- [ ] Lampirkan APK QA setiap fitur yang mengubah aplikasi apabila build berhasil.
+  - **Keterangan:** APK harus cocok dengan commit PR dan disertai SHA-256, workflow run, versi, serta instruksi pemasangan/uji.
+- [ ] Catat feedback pemilik, bug, keputusan baru, dan status checklist.
+  - **Keterangan:** Feedback menjadi sumber kebenaran untuk revisi. Keputusan baru harus masuk Decision Register/ADR.
+- [ ] Jangan merge tanpa persetujuan eksplisit.
+  - **Keterangan:** Approval terhadap rekomendasi atau konten dokumen tidak boleh ditafsirkan sebagai perintah merge.
+
+### Format wajib laporan setelah pekerjaan
+
+Setiap laporan kemajuan/PR harus menyebut:
+
+1. Apa yang selesai, apa yang belum, dan kenapa.
+2. Branch, commit SHA, PR URL, dan status merge.
+3. File yang berubah.
+4. Command build/test/lint yang benar-benar dijalankan dan hasilnya.
+5. APK QA link + SHA-256 + workflow run, bila berhasil dibuat.
+6. Apa yang masih harus diuji pada HP fisik.
+7. Risiko, batasan, dan keputusan pemilik yang benar-benar dibutuhkan.
+8. Bagian mana dari dokumen ini yang diperbarui.
+
+---
+
+## 8. Dokumen rujukan berdasarkan kebutuhan
+
+- `AGENTS.md` — aturan wajib AI/coding agent.
+- `docs/PROJECT_BRIEF.md` — masalah, sasaran, pengalaman inti, scope MVP.
+- `docs/REQUIREMENTS.md` — requirement dan acceptance criteria.
+- `docs/DECISION_REGISTER.md` — keputusan accepted, POC-only, open.
+- `docs/ADR_LOG.md` — alasan dan konsekuensi keputusan.
+- `docs/ARCHITECTURE.md` — tanggung jawab komponen dan alur runtime.
+- `docs/TECHNICAL_EVIDENCE.md` — dokumentasi teknis, versi, sumber, batasan.
+- `docs/PRODUCT_RESEARCH_AUDIT.md` — riset perilaku, keputusan yang ditinjau, kekuatan/batas bukti.
+- `docs/ROADMAP.md` — daftar fase dan exit criteria.
+- `docs/QUALITY_GATES.md` — gerbang task, POC, implementasi, test, dan QA APK.
+- `docs/TEST_STRATEGY.md` — test unit, instrumented, integrasi, dan skenario inti.
+- `docs/MANUAL_DEVICE_TEST_MATRIX.md` — matriks HP/Android/OEM yang harus diuji.
+- `docs/DEVELOPMENT_WORKFLOW.md` — branch, PR, CI/CD, APK, dan siklus feedback.
+- `docs/TEMPLATES.md` — template spec, ADR, implementation plan, dan bug report.
+
+---
+
+## 9. Riwayat perubahan tracker
+
+| Tanggal | Perubahan | Bukti |
+|---|---|---|
+| 16 Desember 2026 | Fondasi dokumentasi PR #1 digabungkan ke `main`. | Merge commit `092fbc4016ca550f8e0f535e8e27d689cdfce206`; [PR #1](https://github.com/fsoeltonicode/quran_first/pull/1). |
+| 16 Desember 2026 | Dokumen AI Handoff & Project Tracker dibuat untuk menjaga kesinambungan pekerjaan antar-AI. | Branch/PR tracker akan dicatat setelah dibuat. |
+
+**Aturan pemeliharaan:** Setiap kali PR di-merge, fase berubah, APK dibuat, uji perangkat dijalankan, atau keputusan owner berubah, update bagian status dan riwayat di dokumen ini. Jangan menghapus sejarah; tambahkan entri baru dan tandai keputusan lama SUPERSEDED bila diganti.
