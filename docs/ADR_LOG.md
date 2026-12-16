@@ -258,3 +258,25 @@ Setiap POC menghasilkan kode minimal, test IDs, perintah yang dijalankan, device
 **Alasan pemilihan 3:** dari preset yang disepakati pemilik (3/5/10), 3 adalah pilihan awal dengan komitmen terendah. Karena pengguna baru mungkin berbeda tingkat rutinitas dan aplikasi muncul pada momen ingin membuka hiburan, pilihan awal yang ringan diperkirakan mengurangi friksi onboarding. Pengguna tetap dapat memilih 5/10 atau jumlah custom sesuai kebiasaannya.
 
 **Keterbatasan:** Tidak ditemukan studi representatif yang membandingkan 3 vs 5 vs 10 ayat sebagai default untuk pengguna aplikasi self-control. Oleh karena itu, jangan menyebut 3 sebagai angka yang terbukti paling efektif. Ukur melalui uji kegunaan: apakah pengguna menyelesaikan sesi pertama, memahami cara mengganti target, dan tetap mengaktifkan perlindungan. Pengumpulan data harus mengikuti prinsip local-first dan persetujuan; jangan mengirim data ayat/aktivitas ibadah ke server secara default.
+
+
+## ADR-0017 — Default awal jumlah ayat adalah 3
+**Status:** ACCEPTED PRODUCT DEFAULT; VALIDATION THROUGH POC/USABILITY TEST · **Tanggal:** 16 Desember 2026
+
+**Konteks:** Quran First ditujukan kepada pengguna umum dengan kebiasaan membaca Al-Qur'an yang beragam. Tilawah menjadi langkah sebelum aplikasi hiburan yang dipilih terbuka. Target awal yang terlalu berat berisiko menambah friksi; target terlalu ringan mungkin tidak cocok bagi pengguna yang sudah rutin membaca.
+
+**Keputusan:**
+- Pada instalasi/pengaturan awal, pilihan jumlah ayat terisi default **3 ayat**.
+- Pilihan cepat tetap 3, 5, dan 10 ayat; pengguna dapat mengetik jumlah sendiri.
+- Setelah pengguna mengubah target, Quran First mengingat pilihan terakhir dan tidak mengembalikannya ke 3 setiap sesi.
+- Default ini tidak mengunci pengguna, tidak otomatis menaikkan target, dan tidak memberi penilaian moral/agama.
+- Nilai ini adalah hipotesis desain awal yang akan dievaluasi lewat usability test dan feedback pengguna, bukan angka universal.
+
+**Dasar riset dan batas bukti:**
+1. Meta-analisis 58 studi (n=73.675) menemukan efek default rata-rata yang cukup besar (d=0,68), tetapi bervariasi antar konteks. Ini mendukung pemikiran hati-hati tentang default yang mudah diubah, bukan angka 3 ayat. Jachimowicz et al. (2019): https://www.cambridge.org/core/journals/behavioural-public-policy/article/when-and-why-defaults-influence-decisions/67AF6972CFB52698A60B6BD94B70C2C0
+2. Tinjauan sistematis 41 studi intervensi perubahan perilaku digital menyoroti goal setting, self-monitoring, dan prompts/cues. Konteksnya terutama aktivitas fisik, sehingga bukti ini bersifat berdekatan, bukan bukti langsung untuk tilawah. Zhu et al. (2024): https://www.jmir.org/2024/1/e54375/
+3. Studi aplikasi Al-Qur'an pada mahasiswa FPTK UPI (54 responden) menunjukkan frekuensi penggunaan yang beragam. Studi ini tidak mengukur jumlah ayat ideal. Maulana et al. (2024): https://journal.uinsgd.ac.id/index.php/atthulab/issue/download/1204/pdf_3
+
+**Alasan pemilihan 3:** dari preset yang disepakati pemilik (3/5/10), 3 adalah pilihan awal dengan komitmen terendah. Karena aplikasi muncul pada momen pengguna ingin membuka hiburan, pilihan awal ringan diperkirakan mengurangi hambatan memulai. Pengguna tetap dapat memilih 5/10 atau jumlah custom.
+
+**Keterbatasan:** Tidak ditemukan studi representatif yang membandingkan 3 vs 5 vs 10 ayat sebagai default untuk aplikasi self-control. Jangan menyebut 3 sebagai angka yang terbukti paling efektif. Uji apakah pengguna menyelesaikan sesi pertama, memahami cara mengganti target, dan tetap mengaktifkan perlindungan. Pengumpulan data harus mengikuti prinsip local-first dan consent; jangan mengirim data aktivitas ibadah ke server secara default.
