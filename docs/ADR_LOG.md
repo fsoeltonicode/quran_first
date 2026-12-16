@@ -5,9 +5,9 @@ Dokumen ini menyimpan keputusan awal. Template keputusan baru ada di docs/TEMPLA
 ## ADR-0001 — Android sebagai platform awal
 **Status:** ACCEPTED · **Tanggal:** 16 Desember 2026  
 **Konteks:** MVP untuk pengguna Android umum yang ingin membaca Al-Qur'an sebelum membuka app hiburan.  
-**Keputusan:** Platform awal Android. Kotlin adalah rekomendasi teknis awal karena integrasi native Tilawa yang direncanakan; bahasa implementasi belum dikunci dan memerlukan persetujuan pemilik.  
+**Keputusan:** Platform awal Android. Persetujuan Kotlin dicatat sebagai keputusan lanjutan pada ADR-0009.  
 **Alternatif:** iOS dulu, multi-platform serentak, cross-platform tidak dipilih untuk MVP.  
-**Konsekuensi:** Android lifecycle, AccessibilityService, Audio Focus, microphone permission dan OEM behavior jadi fokus. Jika Kotlin disetujui, UI framework dan pola arsitektur tetap merupakan keputusan terpisah.  
+**Konsekuensi:** Android lifecycle, AccessibilityService, Audio Focus, microphone permission dan OEM behavior jadi fokus. UI framework, pola arsitektur, dan desain visual tetap merupakan keputusan terpisah.  
 **Tinjau ulang:** Jika validasi produk atau batas Android menuntut platform lain.
 
 ## ADR-0002 — Tilawa v3 Full sebagai engine Technical POC
@@ -83,3 +83,62 @@ Dokumen ini menyimpan keputusan awal. Template keputusan baru ada di docs/TEMPLA
 - https://developer.android.com/about/versions/17/changes/bg-audio
 - https://dev.to/tryreclaim/making-a-video-stop-under-a-block-screen-on-android-audio-focus-a-media-key-and-a-1be0
 
+
+
+## ADR-0009 — Kotlin disetujui; desain visual tetap terbuka
+**Status:** ACCEPTED FOR IMPLEMENTATION LANGUAGE; UI DESIGN OPEN · **Tanggal:** 16 Desember 2026
+
+**Konteks:** Pemilik menyetujui Kotlin. Desain visual aplikasi belum diputuskan.
+
+**Keputusan:**
+- Gunakan Kotlin untuk aplikasi Android native.
+- POC boleh memakai layar sementara yang sederhana dan fungsional agar risiko teknis dapat diuji lebih dahulu.
+- Jangan mengunci Compose vs Views, tema, warna, ikon, ilustrasi, atau layout final sebelum ada keputusan desain terpisah.
+- Jangan menganggap UI sementara POC sebagai desain produk final.
+
+**Konsekuensi:** Bahasa implementasi sudah jelas; UI toolkit dan desain visual tetap OPEN. Hindari pekerjaan polish visual sebelum alur teknis inti terbukti.
+
+**Tinjau ulang:** Setelah POC dasar, buat opsi UI toolkit berdasarkan kebutuhan, biaya, aksesibilitas, dan pemeliharaan lalu minta persetujuan pemilik.
+
+## ADR-0010 — Batas minimum Android kandidat API 24
+**Status:** POC-ONLY; NOT YET VERIFIED · **Tanggal:** 16 Desember 2026
+
+**Konteks:** Pemilik meminta versi Android paling rendah yang masih dapat menjalankan semua fitur. SDK Tilawa Android yang dipin adalah `dev.tilawa:tilawa-android:2.4.0`.
+
+**Evidence awal:** Pada tag upstream v2.4.0, `packages/tilawa-android/tilawa/build.gradle.kts` menetapkan `minSdk = 24` dengan komentar bahwa ini adalah batas ONNX Runtime Android. Contoh aplikasi upstream juga memakai `minSdk = 24`. API 24 adalah Android 7.0; API 25 adalah Android 7.1. Dokumentasi Android menjelaskan minSdk sebagai batas instalasi, bukan jaminan semua perilaku perangkat.
+
+**Keputusan sementara:**
+- Gunakan API 24 (Android 7.0) sebagai kandidat minimum untuk POC.
+- Uji API 24 dan 25 secara khusus untuk dependency/model Full, mic, AccessibilityService/overlay, perpindahan Activity, audio stop/fallback manual, dan unlock.
+- AudioFocusRequest modern tersedia mulai API 26; jalur API 24–25 harus memakai kompatibilitas API yang sesuai dan diuji. Jangan menganggap hasilnya setara.
+- Jika dependency tambahan atau hasil uji menunjukkan ada fitur inti yang tidak dapat didukung dengan aman pada API 24/25, naikkan minSdk ke API terendah berikutnya yang benar-benar lulus.
+- targetSdk adalah keputusan berbeda dan mengikuti kewajiban Android/Google Play saat rilis; jangan disamakan dengan minSdk.
+
+**Bukan keputusan:** Belum menyatakan Android 7.0/7.1 DEVICE VERIFIED atau berjanji seluruh perangkat Android kompatibel.
+
+**Konsekuensi dan bukti wajib:** Catat model HP, API/build, dependency graph, hasil instalasi, model Full, audio, mic, blocker, lifecycle, dan hasil end-to-end. Emulator boleh membantu, tetapi tidak menggantikan uji fisik untuk suara, mic, dan perilaku OEM.
+
+**Sumber:**
+- https://github.com/yazinsai/tilawa/blob/v2.4.0/packages/tilawa-android/tilawa/build.gradle.kts
+- https://github.com/yazinsai/tilawa/blob/v2.4.0/packages/tilawa-android/example/build.gradle.kts
+- https://developer.android.com/studio/publish/versioning
+- https://developer.android.com/media/optimize/audio-focus
+
+## ADR-0011 — POC teknis bertahap adalah gerbang sebelum build penuh
+**Status:** ACCEPTED · **Tanggal:** 16 Desember 2026
+
+**Konteks:** Sejumlah kemampuan bergantung pada perilaku OS, app pihak ketiga, SDK eksperimental, dan modifikasi OEM. Build sukses tidak membuktikan semuanya.
+
+**Keputusan:** Lakukan POC kecil per risiko sebelum membangun integrasi penuh:
+1. Minimum Android dan dependency Tilawa Full.
+2. Deteksi app target, AccessibilityService, overlay, dan transisi ke Activity.
+3. Audio Focus, perintah pause yang aman, PiP, dan fallback manual stop; mic tidak boleh aktif jika audio belum terkonfirmasi berhenti.
+4. Tilawa Full di perangkat nyata, cache/offline, lifecycle mic, dan penggunaan resource.
+5. Validator ayat, urutan cursor, dan unlock dengan unit tests.
+6. Integrasi end-to-end dan APK QA.
+
+Setiap POC menghasilkan kode minimal, test IDs, perintah yang dijalankan, device/OS yang diuji, PASS/FAIL/BLOCKED/NOT RUN, bukti yang aman, dan keputusan lanjut/perbaiki/naikkan minimum OS.
+
+**Konsekuensi:** Kegagalan POC menghentikan implementasi bagian terkait; jangan menutupi keterbatasan dengan klaim bahwa fitur sudah selesai.
+
+**Tinjau ulang:** Saat semua gerbang POC inti sudah memiliki bukti dan pemilik menerima batas dukungannya.
