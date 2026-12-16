@@ -1,0 +1,29 @@
+# Roadmap and Phase Plan
+
+Fase selesai bila exit criteria dibuktikan dan deliverable diterima pemilik.
+
+| Fase | Lingkup | Exit criteria |
+|---|---|---|
+| 1. Baseline audit | Akses, repo, files, branches, commits, build/test/CI state. | Selesai 16 Des 2026: repo kosong. |
+| 2. Documentation foundation | Brief, agent rules, requirements, architecture, keputusan, technical evidence, product research audit, workflow, QA, templates. | Dokumentasi dan audit riset tersedia; keputusan owner, hipotesis, risiko policy, serta gerbang POC terpisah jelas. |
+| 3. Android project foundation | Minimal Kotlin app, build config, proposal package ID, conventions; UI sementara sederhana. | Build/install pada baseline device; test runnable; tidak mengunci desain visual final. |
+| 4. CI/CD foundation | GitHub Actions build/lint/unit tests/artifact; PR workflow dan repository protection. | PR checks jalan; APK QA dapat diunduh/ditelusuri. |
+| 5. Baseline APK | Build/test app shell minimal. | Pemilik konfirmasi startup/basic navigation. |
+| 6. Blocker spike | Policy/visibility feasibility first, then Accessibility event, package detection, overlay, Activity transition. | Ada jalur policy yang layak; device report; disclosure/consent dirancang; API 24/25 diuji bila kandidat minimum dipertahankan. |
+| 7. Audio spike | Audio Focus, mic lifecycle, manual fallback. | TikTok/Instagram pada HP fisik diuji. |
+| 8. Tilawa integration | Pin SDK/model, Full tier, telemetry OFF, download/cache, event bridge. | Integration tests dan device performance test. |
+| 9. Quran logic & unlock | Cursor, passage builder, completion validator, timer. | Unit edge tests dan semantics disetujui. |
+| 10. Full integration | Blocker, Activity, audio, Tilawa, cursor, validator, unlock. | End-to-end lulus; owner test alur penuh. |
+| 11. Device QA | OEM matrix, lifecycle, privacy, battery, performance, stability. | Compatibility/limitations jelas; blockers ditutup. |
+| 12. Release candidate | Policy, privacy, license, security, signing, release build. | Checklist disetujui. |
+| 13. Final release | Versioned artifact dan paket distribusi. | Owner approval/distribution readiness. |
+
+## POC minimum OS dan urutan pembuktian
+POC dilakukan sebelum integrasi penuh. Mulai dari API 24/25 karena SDK Tilawa 2.4.0 menetapkan minSdk 24. Uji dependency dan Tilawa Full, lalu blocker/overlay/activity, audio + mic fallback, validator/cursor/unlock, dan akhirnya alur end-to-end. Gunakan UI sementara tanpa keputusan desain visual. Jika API 24/25 tidak lulus untuk fitur inti dengan fallback aman, naikkan minSdk dan catat alasannya dalam ADR.
+
+## Dependency rules
+- Jangan membangun blocker lengkap sebelum intersepsi/overlay terbukti pada HP nyata.
+- Jangan klaim audio mute sebelum diamati pada app/device/OS bernama.
+- Verifikasi exact Tilawa API dan Full tier sebelum UX final.
+- Jangan finalisasi unlock sebelum semantik produk disetujui.
+- Jangan rilis sebelum Accessibility policy, disclosure, consent, permission, licenses, dan privacy review selesai.

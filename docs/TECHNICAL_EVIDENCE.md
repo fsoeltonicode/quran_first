@@ -1,0 +1,180 @@
+# Technical Evidence Register
+
+**Terakhir ditinjau:** 16 Desember 2026. Link sumber bukan bukti fitur Quran First sudah dibangun atau lulus test.
+
+## 1. Tilawa v3 — Android SDK
+
+Sumber:
+- Proyek: https://github.com/yazinsai/tilawa
+- Android README: https://github.com/yazinsai/tilawa/blob/main/packages/tilawa-android/README.md
+- Core changelog: https://github.com/yazinsai/tilawa/blob/main/packages/tilawa-core/CHANGELOG.md
+
+SDK artifact yang didokumentasikan: dev.tilawa:tilawa-android:2.4.0. Upstream menyebut native Android SDK **Experimental**. Pada README tag v2.4.0, Quickstart menggunakan Lite secara default; pilihan Full harus diberikan eksplisit melalui opsi tier dan dibuktikan dari identitas model runtime. Telemetry juga aktif secara default; Quran First harus mengatur telemetry OFF secara eksplisit dan memverifikasi trafik jaringan.
+
+Poin yang terdokumentasi:
+- Engine berjalan melalui QuickJS dan ONNX Runtime.
+- minSdk SDK pada tag v2.4.0 adalah 24; `packages/tilawa-android/tilawa/build.gradle.kts` menyebut `minSdk = 24 // onnxruntime-android's floor`. Contoh aplikasi upstream juga memakai minSdk 24. Ini menetapkan batas dependency kandidat, bukan bukti Quran First sudah kompatibel pada semua HP API 24.
+- API mencakup Tilawa.create, startMemorization, session.events, session.listen, pushAudio, end/dispose.
+- Input mono 16 kHz direkomendasikan; rate lain diproses melalui JS resampler yang dapat lebih lambat.
+- RECORD_AUDIO perlu dideklarasikan/diminta aplikasi bila memakai microphone listener bawaan.
+- Model dan Quran reference diunduh/dicache di noBackupFilesDir/tilawa; dokumentasi menyebut SHA-256 saat download.
+- Quickstart memakai Lite 24.7 MB dan reference 8.5 MB secara default. Changelog v3 mencantumkan Full 68 MB dan Lite sekitar 25 MB. Quran First wajib memilih Full secara eksplisit dan memverifikasi model runtime; jangan menganggap default Full.
+- Telemetry aktif secara default. README mendokumentasikan TilawaOptions(telemetry = false). Quran First harus mematikannya dan menguji tidak ada request telemetry.
+- Event Flow menyediakan capability, position, checker. API/schema harus dicek pada versi yang dipin.
+- Full adalah pilihan POC berorientasi kualitas, bukan jaminan unggul pada semua metrik/device. Model-card v3 pada branch utama memiliki hasil evaluasi spesifik dataset; jangan menganggap hasil tersebut identik dengan model yang terpasang pada artifact Android 2.4.0 sebelum model ID dan SHA-256 dipastikan sama.
+- Penggunaan pertama dapat perlu download model/reference; offline-after-download harus diuji.
+- ONNX Runtime native libs menambah ukuran APK; upstream menyarankan ABI-specific APK atau App Bundle daripada universal APK.
+
+Wajib diverifikasi saat implementasi:
+1. Artifact 2.4.0 dan source/tag yang dipakai.
+2. Tipe Kotlin/sintaks opsi tier Full serta models v3 dari source versi tepat.
+3. Runtime model info membuktikan Full; POC gagal jika Lite terpilih.
+4. Pin model/reference dan SHA-256.
+5. First download, cached load, offline run, cache corruption/missing recovery.
+6. Telemetry OFF pada semua init paths.
+7. Lisensi SDK/model/data/reference dan attribution obligations.
+8. Benchmark HP fisik; emulator bukan bukti performa device.
+
+### Minimum OS candidate
+
+- Pinned source: https://github.com/yazinsai/tilawa/blob/v2.4.0/packages/tilawa-android/tilawa/build.gradle.kts
+- Upstream example: https://github.com/yazinsai/tilawa/blob/v2.4.0/packages/tilawa-android/example/build.gradle.kts
+- SDK module sets `minSdk = 24` because of ONNX Runtime Android's floor; the example also sets 24. API 24 is Android 7.0; API 25 is Android 7.1.
+- Official Android build documentation explains that minSdk restricts which devices can install but does not verify actual behavior. https://developer.android.com/studio/publish/versioning
+- `AudioFocusRequest` is available from API 26; Audio Focus behavior and fallback must therefore be checked separately on API 24/25. https://developer.android.com/reference/android/media/AudioFocusRequest
+- Status: API 24 is only a candidate minSdk until Quran First's complete core flow is tested on real API 24/25 hardware. Do not lower the dependency's floor or declare device support based on compilation alone.
+
+## 2. Android AccessibilityService dan overlay
+
+### Package visibility and app selection
+
+Official references:
+- https://developer.android.com/training/package-visibility
+- https://developer.android.com/training/package-visibility/declaring
+- https://developer.android.com/training/package-visibility/automatic
+- https://support.google.com/googleplay/android-developer/answer/10158779?hl=en
+
+Findings:
+- Untuk aplikasi yang menarget Android 11/API 30 atau lebih tinggi, Android menyaring informasi aplikasi lain secara default. Sebagian aplikasi terlihat otomatis; untuk aplikasi lain, gunakan deklarasi `<queries>` yang sesuai.
+- `QUERY_ALL_PACKAGES` dapat memberi visibilitas luas ke aplikasi terpasang. Android menyebutnya pilihan untuk kasus langka; Google Play menganggap inventaris aplikasi sebagai data pribadi/sensitif dan hanya mengizinkan core use case tertentu (contoh: device search, antivirus, file manager, browser). App-blocker tidak secara eksplisit termasuk contoh yang diizinkan. Metode alternatif yang meniru visibilitas luas juga dapat dibatasi; jangan mencoba menghindari policy dengan intent query luas.
+- Quran First membutuhkan pemilihan aplikasi sebagai fitur inti, tetapi belum ada keputusan bahwa penggunaan `QUERY_ALL_PACKAGES` akan disetujui Play. Tidak boleh mengasumsikan kelayakan hanya karena AccessibilityService juga digunakan.
+- POC harus membuktikan desain app picker dengan cakupan paling kecil, mengevaluasi kebutuhan pencarian aplikasi arbitrer, mendokumentasikan izin/consent, dan membuat keputusan Play policy sebelum rilis.
+- Simpan daftar pilihan target lokal saja; jangan mengunggah inventaris atau pilihan pengguna ke server/ads/analytics.
+
+Evidence status: Android behavior documented; Google Play permission eligibility for Quran First broad discovery is HIGH RISK / NOT ESTABLISHED. Use a curated list and narrow package queries first; policy review required before arbitrary installed-app search.
+
+
+
+- https://developer.android.com/guide/topics/ui/accessibility/service
+- https://developer.android.com/reference/android/accessibilityservice/AccessibilityService
+- https://developer.android.com/reference/android/view/accessibility/AccessibilityWindowInfo
+- https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent
+
+Dokumentasi menyatakan AccessibilityService menerima callback event sesuai konfigurasi; config menentukan event/capability. TYPE_ACCESSIBILITY_OVERLAY adalah window type untuk overlay oleh AccessibilityService. Service diaktifkan user melalui Android Settings dan lifecycle dikendalikan Android. AccessibilityService bukan API umum untuk suspend package.
+
+Batas proyek: scope event/capability sekecil mungkin; deteksi via package identity; jangan membaca konten target bila tidak perlu; jangan mencegah disable/uninstall. Uji Home, Settings, notification shade, PiP, split-screen, lock screen, app switcher, permission screens, dan OEM. Overlay tap ke Recitation Activity wajib diuji terhadap background activity launch restrictions.
+
+## 3. Google Play Accessibility policy
+
+Sumber: https://support.google.com/googleplay/android-developer/answer/10964491?hl=en
+
+- Quran First bukan untuk membantu penyandang disabilitas; jangan set isAccessibilityTool=true.
+- App non-aksesibilitas memakai AccessibilityService memerlukan prominent in-app disclosure dan affirmative consent, serta deklarasi Play Console dan materi review sesuai aturan saat submit.
+- Policy membatasi penggunaan API untuk mencegah disable/uninstall atau menghindari kontrol keamanan/privacy Android.
+- Kelayakan use case Quran First TIDAK dijamin di dokumen ini. Play Store distribution adalah release gate.
+- Siapkan disclosure, consent, privacy explanation, dan demo penggunaan aktual. Jangan kumpulkan/kirim konten app lain.
+- Review ulang policy dan Play Console declaration pada fase release.
+
+## 4. Audio Focus and pausing third-party playback
+
+Official Android references:
+- https://developer.android.com/media/optimize/audio-focus
+- https://developer.android.com/reference/android/media/AudioFocusRequest
+- https://developer.android.com/about/versions/15/behavior-changes-15
+- https://developer.android.com/about/versions/17/changes/bg-audio
+- https://developer.android.com/reference/android/media/AudioManager
+- https://developer.android.com/reference/android/accessibilityservice/AccessibilityService
+- https://developer.android.com/reference/android/media/session/MediaSessionManager
+- https://developer.android.com/reference/android/media/session/MediaController
+- https://developer.android.com/reference/android/media/session/MediaController.TransportControls
+- https://developer.android.com/reference/android/service/notification/NotificationListenerService
+
+### What Android actually guarantees
+
+- Android mixes simultaneous audio streams. Audio Focus is a coordination mechanism; it is not an app-independent master mute command.
+- On Android 12/API 31+, the system fades the current media/game player only under documented conditions: that source used USAGE_MEDIA or USAGE_GAME, successfully requested AUDIOFOCUS_GAIN, is not marked CONTENT_TYPE_SPEECH, and another app successfully requests AUDIOFOCUS_GAIN. The source is notified of focus loss and remains muted until it requests focus again.
+- Apps before Android 12 may ignore focus loss; the system cannot force them to stop. Therefore Audio Focus alone cannot satisfy a universal “all audio stops” guarantee.
+- AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK explicitly allows another app to continue quietly. It is not the desired choice for Quran First's stop-audio objective.
+- AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE expresses that other apps/system components should not play during a short recording/speech-recognition-like session. It is still a focus request and must be treated as POC behavior, not a universal guarantee.
+- Android 15/API 35: apps targeting API 35+ must be the top app or run an eligible foreground service to request audio focus. Quran First therefore requests focus from its visible Recitation Activity after the user starts the session; do not assume a background AccessibilityService can acquire it.
+- Android 17 adds further background-audio interaction restrictions. Re-check the current official behavior-change page against the actual targetSdk before release.
+- Always inspect the request result/callback and release focus on every finish, cancellation, permission failure and error path.
+
+### Candidate ways to stop a playing app
+
+1. **Request exclusive Audio Focus from the visible Quran First Activity.** First strategy to test. On supported source apps/OS combinations this asks the current player to yield focus and can cause system fade-out. Verify request was granted and observe actual source audio; a granted result is not a universal proof of silence.
+2. **Send a media PAUSE command as a second attempt.** Android exposes media-key actions, including AccessibilityService's GLOBAL_ACTION_MEDIA_PLAY_PAUSE. AudioManager.dispatchMediaKeyEvent sends a media-button event to the current media-key consumer and requires a proper key-down/key-up pair. Prefer a dedicated PAUSE event (KEYCODE_MEDIA_PAUSE) rather than a toggle (KEYCODE_MEDIA_PLAY_PAUSE), because a toggle can start playback if nothing was playing. The command is routed to the current media-key session, not guaranteed to the package that triggered the blocker; it may pause an unrelated active player. It must be guarded, attempted only in the target-app gate context, logged as an attempt, and physically tested.
+3. **Use MediaSessionManager + MediaController for a more targeted pause attempt.** Android can expose active media sessions and MediaController.TransportControls.pause() requests that session's player to pause. For third-party apps, reading active sessions generally requires the user to enable a NotificationListenerService; MEDIA_CONTENT_CONTROL is privileged and not available as an ordinary third-party permission. This adds a sensitive notification-access permission. Apps must publish an active controllable media session and honor pause; availability and reliability vary. Treat this as a separate experiment, not an MVP dependency until privacy/value is proven.
+4. **Handle picture-in-picture (PiP) separately.** Bringing Quran First to foreground may leave video playback alive or in a PiP window. Window detection/dismissal by AccessibilityService is device/app dependent and should be best-effort only. Do not manipulate unrelated PiP sessions; scope any experiment to the package that triggered the gate and a short-lived state.
+
+### Blocker-method comparison
+
+| Method | What it is good at | Trade-off for Quran First |
+|---|---|---|
+| AccessibilityService + accessibility overlay | Event-driven foreground package detection and immediate gate. Can be configured for minimal event/package scope without reading target content. | Sensitive Play policy path; prominent disclosure + affirmative consent + declaration/review; OEM service lifecycle needs testing. POC-only pending policy review. |
+| UsageStatsManager | Less intrusive alternative to detect foreground app from usage events. | Requires user-granted Usage Access; polling creates delay and can miss/late-deliver events. Better for stats or an alternative blocker spike than immediate gate unless proven adequate. |
+| Local VPN | Network/domain filtering. | Not a reliable way to pause audio already buffered or media rendered locally; only one active VPN at a time on Android. Not selected for this requirement. |
+| Device Owner/Profile Owner/lock-task | Managed-device/kiosk restrictions. | Not appropriate for ordinary consumer self-control onboarding; conflicts with accepted product boundary. Not selected. |
+| Notification listener + MediaController | May identify and send pause to a particular published media session. | Extra sensitive notification access and app-session dependency; POC comparison only. |
+
+### External implementation reference (not a platform guarantee)
+
+- ReClaim engineering walkthrough (8 Dec 2026): https://dev.to/tryreclaim/making-a-video-stop-under-a-block-screen-on-android-audio-focus-a-media-key-and-a-1be0
+  - Describes a layered blocker: exclusive audio focus from takeover Activity, KEYCODE_MEDIA_PAUSE down/up, then scoped best-effort PiP dismissal.
+  - The author explicitly notes focus-request uncertainty on Android 15+, broad media-key routing to whichever app owns the media session, and device-dependent PiP behavior.
+  - It is an implementation write-up, not a device compatibility test or official Android guarantee. Its code is evidence for an experiment only.
+- Minimal Accessibility blocker example: https://github.com/karos555/focusforceplus/blob/main/app/src/main/java/com/focusforceplus/app/service/AppBlockerAccessibilityService.kt
+  - Shows package-only event detection, TYPE_WINDOW_STATE_CHANGED, no window-content retrieval, and event scope limited to packages selected for blocking. Reference pattern only; audit code and Play policy before reuse.
+- Foreground detection comparison: https://dev.to/focsy/detecting-the-foreground-app-on-android-usagestatsmanager-vs-accessibilityservice-1i4p
+  - Explains UsageStatsManager polling versus AccessibilityService event callbacks. Secondary engineering article; validate against Android API and device tests.
+
+### Quran First direction and POC gates
+
+- Product requirement: distracting audio from the selected app must be stopped before or during tilawah; merely covering the display is not enough.
+- Candidate POC sequence: show Recitation Activity in foreground → acquire the appropriate exclusive Audio Focus and inspect result → make a narrowly-scoped PAUSE attempt for the active media session where safe → verify pause state where an accessible session reports it → only then start microphone capture/recitation.
+- A system focus grant or successful dispatch call is not by itself proof the room/device is silent. Test source playback state and actual audible output separately. Do not claim a universal mute guarantee.
+- If Quran First cannot establish that the target playback has stopped, do not silently proceed as though the audio requirement passed. Show a clear manual-stop instruction and require user confirmation/retry before microphone capture. Preserve the ability to cancel/exit.
+- Do not use private/system APIs, root, Device Owner, process killing, global volume-zero hacks, or hidden capture of target app audio. Never pause an unrelated app when the active media session cannot be matched safely.
+- Do not add NotificationListenerService in the MVP without a separate privacy/permission review and a POC showing material improvement over focus + PAUSE.
+- Test target apps, Android versions, and OEM devices; record request result, current media package/session when available, pause result/state, audible result, PiP behavior, and failures.
+
+Evidence status: DOCUMENTED = Android/SDK documents the API behavior; POC REQUIRED = Quran First implementation and device test not yet done; DEVICE VERIFIED = only after a reproducible physical-device test report; POLICY REVIEW REQUIRED = Google Play approval not guaranteed.
+
+## 5. Microphone dan foreground service
+
+- https://developer.android.com/develop/background-work/services/fgs/service-types
+- https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start
+- https://developer.android.com/about/versions/15/changes/foreground-service-types
+
+Mikrofon adalah while-in-use permission. Android 14+ memvalidasi tipe FGS/permission dan membatasi start dari background; microphone FGS tidak boleh dimulai dari BOOT_COMPLETED. Jangan menambahkan FGS otomatis. Uji apakah Recitation Activity yang terlihat cukup; jika perlu FGS, buat ADR dan verifikasi service type, start timing, notification, permission, dan Play policy.
+
+## 6. GitHub Actions dan artifact
+
+- https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+- https://github.com/actions/upload-artifact
+- https://github.com/actions/download-artifact
+- https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches
+
+CI harus menjalankan PR checks dan menghasilkan QA APK hanya setelah build/test wajib berhasil. Upload APK/test reports; catat commit SHA, workflow run, artifact ID/URL, versi APK, SHA-256. Artifact memerlukan akses repo dan punya retention. Gunakan workflow permissions minimal dan pin Actions ke versi/commit yang direview. Require PR review/status checks setelah repository rules benar-benar disetel; jangan klaim aktif sebelum diverifikasi.
+
+## 7. AI coding references
+
+- https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide (Using agents.md section)
+- https://github.com/openai/codex/blob/main/codex-rs/protocol/src/prompts/base_instructions/default.md
+- https://github.github.com/spec-kit/
+- https://github.github.com/spec-kit/quickstart
+
+Aturan jangka panjang ada di AGENTS.md; feature specs/plans/tasks mengatur lingkup task. Jangan menaruh seluruh spesifikasi produk di AGENTS.md.
+
+## Evidence status
+DOCUMENTED = upstream menyatakan; POC REQUIRED = butuh eksperimen; DEVICE VERIFIED = diamati pada device fisik dengan model/OS/build/steps; POLICY REVIEW REQUIRED = peninjauan policy belum selesai; NOT SUPPORTED = tidak disediakan API/desain. Jangan ubah DOCUMENTED menjadi DEVICE VERIFIED tanpa test report.
