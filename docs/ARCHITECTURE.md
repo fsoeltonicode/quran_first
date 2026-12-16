@@ -1,6 +1,12 @@
 # Architecture Baseline — Quran First
 
-**Status:** Logical architecture; implementation choices intentionally open. Dokumen ini menetapkan tanggung jawab, bukan memaksakan framework UI, DI, database, atau pola tertentu.
+**Status:** Logical architecture. Kotlin ACCEPTED; UI toolkit dan desain visual tetap OPEN. Dokumen ini menetapkan tanggung jawab, bukan memaksakan framework UI, DI, database, atau pola tertentu.
+
+## Baseline implementasi yang disetujui
+- Bahasa: Kotlin.
+- UI POC: layar sementara paling sederhana yang cukup untuk membuktikan alur; bukan desain final.
+- UI toolkit (Compose/Views), tema, aset, dan layout final: belum diputuskan.
+- Batas OS kandidat: minSdk API 24 (Android 7.0), POC-ONLY berdasarkan batas SDK Tilawa 2.4.0; belum VERIFIED.
 
 ## Komponen logis
 1. **Settings & App Selection:** menyimpan package target, jumlah ayat, durasi.
@@ -54,7 +60,7 @@ Rancang dan uji service dicabut, event berulang, overlay gagal, process death, H
 Fail-safe: jangan unlock dari hasil tidak diketahui; perangkat tetap dapat digunakan dan pengguna dapat keluar/menonaktifkan perlindungan.
 
 ## Masih terbuka
-Compose/Views; MVVM/MVI; DI; persistence; navigation; package/module layout; app picker/Package Visibility; mekanisme membuka Activity dari overlay; kebutuhan foreground service; minSdk/targetSdk; process-death/reboot semantics.
+Compose/Views; pola state; DI; persistence; navigation; package/module layout; app picker/Package Visibility; mekanisme membuka Activity dari overlay; kebutuhan foreground service; targetSdk; verifikasi minSdk API 24 melalui POC; desain visual; process-death/reboot semantics.
 
 Jangan pilih otomatis. Buat technical spike dan ADR untuk keputusan lintas modul.
 
