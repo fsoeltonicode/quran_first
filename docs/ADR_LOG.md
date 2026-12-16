@@ -150,7 +150,8 @@ Setiap POC menghasilkan kode minimal, test IDs, perintah yang dijalankan, device
 **Konteks:** Pemilik memilih gabungan daftar rekomendasi dan kemampuan memilih aplikasi lain sendiri.
 
 **Keputusan produk:**
-- Pada pengaturan awal, tampilkan daftar rekomendasi aplikasi yang umum dipilih untuk dibatasi. Contoh awal: TikTok, Instagram, Facebook, dan YouTube.
+- Pada pengaturan awal, tampilkan daftar rekomendasi dalam kategori: media sosial/video (contoh TikTok, Instagram, Facebook, YouTube), game, dan streaming film/drama.
+- Kategori game dan streaming film/drama adalah bagian inti daftar rekomendasi, bukan tambahan opsional di kemudian hari.
 - Pengguna dapat mencentang atau membatalkan pilihan rekomendasi tersebut.
 - Sediakan pencarian untuk menemukan dan menambahkan aplikasi lain yang terpasang di HP.
 - Pengguna dapat melihat, menambah, dan menghapus pilihan aplikasi target kapan saja.
@@ -160,7 +161,7 @@ Setiap POC menghasilkan kode minimal, test IDs, perintah yang dijalankan, device
 
 **Bukan keputusan:** Belum diputuskan cara implementasi package picker, apakah izin `QUERY_ALL_PACKAGES` akan diminta, daftar rekomendasi final, dan apakah distribusi Play Store akan menerima kebutuhan visibilitasnya.
 
-**Acceptance criteria POC:** Daftar rekomendasi tampil; aplikasi terpasang yang relevan dapat ditemukan; aplikasi yang dipilih tersimpan lokal; aplikasi yang tidak dipilih tidak memunculkan gate; pencarian tidak mengirim inventory ke internet; hasil diuji pada Android 7.0 sampai Android baru, terutama Android 11+.
+**Acceptance criteria POC:** Daftar rekomendasi menampilkan kategori media sosial/video, game, dan streaming film/drama; aplikasi terpasang yang relevan dapat ditemukan; aplikasi yang dipilih tersimpan lokal; aplikasi yang tidak dipilih tidak memunculkan gate; pencarian tidak mengirim inventory ke internet; hasil diuji pada Android 7.0 sampai Android baru, terutama Android 11+.
 
 **Sumber:**
 - https://developer.android.com/training/package-visibility
