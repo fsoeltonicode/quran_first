@@ -11,7 +11,7 @@ Prioritas pertama adalah satu HP fisik yang menjalankan Android API 24/25 untuk 
 |---|---|---|
 | Minimum OS | Install dan jalankan semua fitur inti pada Android API 24/25 | Model HP fisik, API/build, hasil tiap requirement, log aman |
 | Engine minimum OS | Download/cache/init Tilawa Full, recite, stop, offline reload pada API 24/25 | Runtime model identity, latency, memory, mic state, offline result |
-| Setup | Install, first launch, permission education | Screenshot/consent path || App picker | Rekomendasi tampil, pilih/batalkan TikTok/Instagram/Facebook/YouTube, cari app lain, tambah/hapus pilihan | Screenshot, package identity, pilihan tetap setelah restart, tidak ada pengiriman inventory |
+| Setup | Install, first launch, permission education | Screenshot/consent path || App picker | Rekomendasi kategori media sosial/video, game, streaming film/drama tampil; pilih/batalkan app; cari app lain; tambah/hapus pilihan | Screenshot, package identity, pilihan tetap setelah restart, tidak ada pengiriman inventory |
 | Package visibility | Android 11/API 30+ dengan queries minimal; uji skenario paket tidak terlihat dan tanpa QUERY_ALL_PACKAGES | Daftar yang tampil, fallback/limitasi, policy decision |
 | Setup | Install, first launch, permission education | Screenshot/consent path |
 | Accessibility | Enable/disable di Settings | Service state/event log |
