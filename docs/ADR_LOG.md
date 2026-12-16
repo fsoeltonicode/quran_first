@@ -185,3 +185,22 @@ Setiap POC menghasilkan kode minimal, test IDs, perintah yang dijalankan, device
 **Konsekuensi teknis:** Unlock Manager menyimpan satu grant global untuk kumpulan target yang aktif. Perubahan daftar aplikasi selama masa unlock dan perilaku saat HP restart masih perlu ditentukan.
 
 **Acceptance criteria:** Selesaikan tilawah saat mencoba membuka satu app target; pastikan app target lain juga dapat dibuka tanpa tilawah tambahan; pastikan semua kembali terkunci setelah grant bersama habis.
+
+
+## ADR-0014 — Timer bebas mulai segera setelah tilawah selesai
+**Status:** ACCEPTED PRODUCT BEHAVIOR; RESTART/TIME-CHANGE HANDLING OPEN · **Tanggal:** 16 Desember 2026
+
+**Konteks:** Setelah pemilik memilih satu sesi tilawah membuka semua aplikasi target, pemilik memilih agar jatah waktu bebas langsung dihitung sejak tilawah berhasil selesai.
+
+**Keputusan produk:**
+- Saat Ayah Completion Validator menyatakan sesi selesai dengan sah, Quran First langsung memulai satu timer bersama untuk seluruh aplikasi target.
+- Timer tetap berjalan ketika pengguna belum membuka aplikasi target, sedang memakai aplikasi lain, layar mati, atau HP tidak digunakan.
+- Membuka satu atau beberapa aplikasi target tidak menghentikan, mengulang, atau memperpanjang timer.
+- Saat waktu habis, semua aplikasi target kembali terlindungi.
+- Sesi tilawah berikutnya yang berhasil akan membuat periode bebas baru sesuai durasi yang dipilih pengguna.
+
+**Belum diputuskan:** Perilaku timer ketika perangkat restart, jam sistem berubah, waktu otomatis dinonaktifkan, atau proses aplikasi dihentikan paksa. Jangan memakai perubahan jam yang dapat memperpanjang periode secara tidak sengaja; definisikan strategi teknis setelah POC dan uji lifecycle.
+
+**Acceptance criteria:** Jika durasi 30 menit diset, waktu mulai tercatat tepat setelah tilawah selesai; setelah 10 menit idle, sisa sekitar 20 menit; setelah waktu habis, semua aplikasi target kembali menampilkan gate.
+
+**Konsekuensi:** Unlock Manager harus menyimpan waktu mulai/kedaluwarsa yang dapat diaudit dan memeriksa kedaluwarsa sebelum mengizinkan aplikasi target. Perubahan clock/reboot harus mempunyai aturan pemulihan eksplisit sebelum produksi.
