@@ -204,3 +204,19 @@ Setiap POC menghasilkan kode minimal, test IDs, perintah yang dijalankan, device
 **Acceptance criteria:** Jika durasi 30 menit diset, waktu mulai tercatat tepat setelah tilawah selesai; setelah 10 menit idle, sisa sekitar 20 menit; setelah waktu habis, semua aplikasi target kembali menampilkan gate.
 
 **Konsekuensi:** Unlock Manager harus menyimpan waktu mulai/kedaluwarsa yang dapat diaudit dan memeriksa kedaluwarsa sebelum mengizinkan aplikasi target. Perubahan clock/reboot harus mempunyai aturan pemulihan eksplisit sebelum produksi.
+
+
+## ADR-0015 — Pilihan durasi preset dan custom
+**Status:** ACCEPTED PRODUCT BEHAVIOR · **Tanggal:** 16 Desember 2026
+
+**Konteks:** Pemilik memilih gabungan pilihan durasi cepat dan durasi yang dapat diatur sendiri.
+
+**Keputusan:**
+- Sediakan preset cepat: 15, 30, 60, dan 120 menit.
+- Sediakan input durasi custom, sehingga pengguna dapat menentukan waktu seperti 7 menit, 45 menit, atau 2 jam 15 menit.
+- Durasi yang dipilih menjadi satu jatah unlock bersama untuk seluruh aplikasi target.
+- Timer mulai tepat ketika sesi tilawah berhasil diverifikasi dan tetap berjalan saat pengguna idle atau belum membuka aplikasi target.
+
+**Belum diputuskan:** Batas minimum/maksimum custom, validasi input, serta pemulihan timer setelah reboot, force-stop, atau perubahan jam sistem.
+
+**Konsekuensi:** Settings menyimpan pilihan durasi; Unlock Manager menerima durasi final tervalidasi. UI POC boleh sederhana dan tidak menetapkan desain visual final.
