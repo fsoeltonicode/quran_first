@@ -18,7 +18,7 @@ Prioritas pertama adalah satu HP fisik yang menjalankan Android API 24/25 untuk 
 | Accessibility | Enable/disable di Settings | Service state/event log |
 | App detection | Buka tiap target dari launcher | Latency/package |
 | Shared unlock | Satu sesi tilawah berhasil saat gate muncul dari satu app; lalu buka semua app target lain | Semua target terbuka bersama tanpa tilawah tambahan |
-| Timer start | Catat waktu ketika tilawah selesai, jangan buka app target selama beberapa menit, lalu cek sisa waktu | Timer sudah berjalan sejak tilawah selesai; waktu idle terhitung |
+| Durasi unlock | Pilih masing-masing preset 15/30/60/120 menit dan masukkan contoh custom (7 menit, 45 menit, 2 jam 15 menit) | Nilai tersimpan, validasi, durasi grant bersama sesuai pilihan |\n| Timer start | Catat waktu ketika tilawah selesai, jangan buka app target selama beberapa menit, lalu cek sisa waktu | Timer sudah berjalan sejak tilawah selesai; waktu idle terhitung |
 | Shared expiry | Grant bersama berakhir; buka semua app target satu per satu | Semua target kembali memunculkan gate |
 | Timer recovery | Reboot/force-stop/ubah jam ketika grant aktif | Hasil dicatat; aturan recovery belum final sampai keputusan pemilik dan POC lifecycle |
 | Non-target | Buka app bukan target | Tidak ada gate |
