@@ -15,7 +15,7 @@ Indeks status keputusan. Alasan, alternatif, konsekuensi, dan trigger peninjauan
 |---|---|---|---|
 | D-001 | Android sebagai platform awal. | ACCEPTED | Platform lain di luar MVP. |
 | D-002 | Target pengguna umum/self-control. | ACCEPTED | Bukan parental/enterprise. |
-| D-003 | Kotlin sebagai bahasa implementasi. | PROPOSED | Rekomendasi teknis; perlu persetujuan pemilik. |
+| D-003 | Kotlin sebagai bahasa implementasi. | ACCEPTED | Pemilik menyetujui Kotlin; UI toolkit dan desain visual tetap keputusan terpisah. |
 | D-004 | Tilawa v3 Full engine utama Technical POC. | POC-ONLY | Bukan klaim terbaik untuk semua metrik/device. |
 | D-005 | SDK Android Tilawa 2.4.0 kandidat awal. | POC-ONLY | Upstream menyebut experimental; pin/audit API. |
 | D-006 | Memorization mode; Pronunciation Mode OFF. | ACCEPTED FOR MVP | Bukan penilaian tajwid. |
@@ -28,6 +28,9 @@ Indeks status keputusan. Alasan, alternatif, konsekuensi, dan trigger peninjauan
 | D-021 | Dedicated media PAUSE sebagai lapisan kedua. | POC-ONLY | Tidak package-scoped; risiko mem-pause sesi yang salah. |
 | D-022 | MediaController melalui NotificationListenerService. | OPEN / POC COMPARISON | Izin notifikasi sensitif; hanya sesi yang dipublikasikan dan dikontrol. |
 | D-023 | Jika audio target belum terkonfirmasi berhenti, mic tetap OFF dan pengguna diminta manual stop + retry. | ACCEPTED SAFETY BEHAVIOR | Jangan anggap UI gate atau request grant sebagai bukti audio hening. |
+| D-024 | Desain visual final belum ditentukan. | OPEN | POC boleh memakai UI sementara yang sederhana; jangan mengunci warna, aset, atau layout final. |
+| D-025 | minSdk API 24 (Android 7.0) sebagai batas minimum kandidat. | POC-ONLY | Tilawa Android 2.4.0 menetapkan minSdk 24 karena batas ONNX Runtime; wajib buktikan alur inti pada device API 24/25 sebelum final. |
+| D-026 | POC teknis bertahap wajib sebelum implementasi penuh. | ACCEPTED | POC membuktikan blocker, audio, engine Full, validator, dan unlock; hasil harus punya test report dan batas dukungan yang jelas. |
 | D-013 | Pengguna menentukan jumlah ayat dan durasi. | ACCEPTED | Rentang/default OPEN. |
 | D-014 | Bacaan berurutan dari posisi terakhir sukses. | ACCEPTED | Edge case/passage lintas surah perlu spec. |
 | D-015 | Ayah Completion Validator milik Quran First. | ACCEPTED DESIGN PRINCIPLE | Event posisi bukan completion. |
@@ -38,7 +41,7 @@ Indeks status keputusan. Alasan, alternatif, konsekuensi, dan trigger peninjauan
 | D-020 | Tiap fitur punya test evidence dan APK QA bila build berhasil. | ACCEPTED WORKFLOW | APK ditautkan ke commit/run SHA. |
 
 ## OPEN — jangan diasumsikan
-Application ID; minSdk/targetSdk; UI/state/DI/persistence/navigation; app picker/Package Visibility; default app list; unlock scope/timer semantics; reboot/force-stop/time-change; interruption recovery; completion thresholds/self-correction; Audio Focus fallback UX; statistics/retention; minimum device/RAM; lisensi SDK/model/reference/Quran assets; eligibility AccessibilityService untuk Play Store.
+Application ID; targetSdk; UI toolkit (Compose/Views), state/DI/persistence/navigation; desain visual final; app picker/Package Visibility; default app list; unlock scope/timer semantics; reboot/force-stop/time-change; interruption recovery; completion thresholds/self-correction; Audio Focus fallback UX; statistics/retention; kebutuhan RAM/perangkat minimum. minSdk API 24 masih POC-ONLY sampai lolos uji; lisensi SDK/model/reference/Quran assets; eligibility AccessibilityService untuk Play Store.
 
 ## Mengubah keputusan
 Ajukan opsi, evidence, biaya migrasi, risiko, dan dampak pengguna. Buat ADR baru yang mengganti keputusan lama. Tandai keputusan lama SUPERSEDED. Persetujuan pemilik wajib untuk perubahan produk, permission, privasi, atau arsitektur lintas modul.
