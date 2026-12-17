@@ -1,6 +1,6 @@
 # Phase 3 Technical Proposal — Android Project Foundation
 
-**Status:** PROPOSED — awaiting owner review  
+**Status:** OWNER-APPROVED FOR PHASE 3 PLANNING — implementation and compatibility verification pending  
 **Prepared:** 17 December 2026  
 **Scope:** Phase 3 only. This change prepares documentation; it does not implement the Android application.
 
@@ -8,29 +8,29 @@
 
 This proposal defines a small, reproducible, buildable, and testable native Android foundation for Quran First. It deliberately excludes app blocking, AccessibilityService, overlays, microphone capture, Audio Focus coordination, Tilawa runtime integration, Quran completion logic, and release signing. Those areas remain in their later POC phases.
 
-### Recommended baseline (proposal, not yet approved)
+### Phase 3 baseline (owner-approved direction; verification pending)
 
 | Area | Proposed value | Status |
 |---|---|---|
 | Language | Kotlin | ACCEPTED by owner |
-| Android Gradle Plugin | 8.13.2 | PROPOSED; sync/build required |
-| Gradle Wrapper | 8.13 | PROPOSED; compatible with AGP 8.13 |
-| Kotlin Gradle Plugin | 2.3.10 | PROPOSED; compatibility table covers Gradle 8.13 and AGP 8.13 |
-| Compose compiler plugin | 2.3.10 | PROPOSED; align with Kotlin plugin |
-| Runtime/build JDK | 17 | Documented requirement for AGP 8.13 |
+| Android Gradle Plugin | 8.13.2 | ACCEPTED FOR SMOKE TEST; sync/build still required |
+| Gradle Wrapper | 8.13 | ACCEPTED FOR SMOKE TEST; compatible with AGP 8.13 |
+| Kotlin Gradle Plugin | 2.3.10 | ACCEPTED FOR SMOKE TEST; documented compatibility covers Gradle 8.13 and AGP 8.13 |
+| Compose compiler plugin | 2.3.10 | ACCEPTED FOR SMOKE TEST; align with Kotlin plugin |
+| Runtime/build JDK | 17 | ACCEPTED; local JDK version still must be checked |
 | Android Studio | Rabbit 3 stable or a newer stable release supporting the selected AGP | PROPOSED |
-| compileSdk | 36 | PROPOSED; matches AGP 8.13 capability and Tilawa's pinned example |
-| targetSdk | 36 | PROPOSED; current Google Play minimum for new apps/updates as of 17 Dec 2026 |
-| minSdk | 24 | POC-ONLY candidate; Tilawa Android 2.4.0 dependency floor, not device-verified |
-| UI toolkit | Jetpack Compose for a temporary project shell | PROPOSED; final visual design remains OPEN |
-| Modules | One Android application module, named app | PROPOSED |
-| Architecture | Small layered structure; UI/data separation; UDF | PROPOSED |
-| Dependency injection | Manual constructor injection initially | PROPOSED; avoid a framework until complexity requires it |
-| Persistence | No persistence dependency in an empty shell; evaluate DataStore when settings are implemented | PROPOSED |
+| compileSdk | 36 | ACCEPTED FOR PHASE 3 BASELINE; SDK installation and build still required |
+| targetSdk | 36 | ACCEPTED FOR CURRENT BASELINE; recheck Google Play policy before release |
+| minSdk | 24 | ACCEPTED AS POC CANDIDATE ONLY; API 24/25 device support is not verified |
+| UI toolkit | Jetpack Compose for a temporary project shell | ACCEPTED BY OWNER for the temporary shell only; final visual design remains OPEN |
+| Modules | One Android application module, named app | ACCEPTED for the initial foundation |
+| Architecture | Small layered structure; UI/data separation; UDF | ACCEPTED as the initial architecture direction |
+| Dependency injection | Manual constructor injection initially | ACCEPTED as the initial simple approach; reassess only if complexity requires it |
+| Persistence | No persistence dependency in an empty shell; evaluate DataStore when settings are implemented | ACCEPTED; defer until a real feature needs it |
 | App identity | `com.agasmus.quranfirst` for applicationId and namespace | ACCEPTED — selected by owner on 17 Dec 2026 |
 | Tilawa dependency | Do not add to the Phase 3 shell | Later POC/integration phase |
 
-The version set is deliberately conservative. It is closer to the Android build generation used by the pinned Tilawa Android 2.4.0 example than adopting the newest AGP immediately. The exact combination must pass a real Gradle sync/build smoke test before any version is marked VERIFIED.
+The owner has accepted this baseline as the direction for Phase 3. The exact combination must still pass a real Gradle sync/build smoke test before any version is marked VERIFIED or used as a proven working setup.
 
 ## 2. Goals and non-goals
 
@@ -63,19 +63,19 @@ AGP 9.6.0 is still a preview candidate as of this proposal date: the Android Gra
 | Component / constraint | Proposed Phase 3 value | Evidence / compatibility | Verification state |
 |---|---|---|---|
 | Android Studio | Rabbit 3 stable (or newer stable when checked) | Android Studio compatibility table lists Rabbit 3 (2026.2.3) for AGP 7.1–9.5; AGP 8.13 is within range | DOCUMENTED; local IDE not checked |
-| AGP | 8.13.2 | AGP 8.13 release notes show Gradle 8.13, JDK 17, and maximum API 36.1; 8.13.2 includes R8 Kotlin 2.3 support | DOCUMENTED; sync/build required |
-| Gradle | 8.13 | Minimum/default for AGP 8.13 | DOCUMENTED; wrapper not created |
-| Kotlin Gradle Plugin | 2.3.10 | Kotlin compatibility table lists KGP 2.3.10 as fully compatible with Gradle 7.6.3–9.0 and AGP 8.2.2–9.0, covering proposed 8.13 / 8.13.2 | DOCUMENTED; sync/build required |
-| Compose compiler plugin | 2.3.10 | Use the Kotlin Compose compiler Gradle plugin aligned with the Kotlin version; verify in build | PROPOSED; not tested |
+| AGP | 8.13.2 | AGP 8.13 release notes show Gradle 8.13, JDK 17, and maximum API 36.1; 8.13.2 includes R8 Kotlin 2.3 support | OWNER-APPROVED CANDIDATE; smoke build required |
+| Gradle | 8.13 | Minimum/default for AGP 8.13 | OWNER-APPROVED CANDIDATE; wrapper not created and smoke build required |
+| Kotlin Gradle Plugin | 2.3.10 | Kotlin compatibility table lists KGP 2.3.10 as fully compatible with Gradle 7.6.3–9.0 and AGP 8.2.2–9.0, covering proposed 8.13 / 8.13.2 | OWNER-APPROVED CANDIDATE; smoke build required |
+| Compose compiler plugin | 2.3.10 | Use the Kotlin Compose compiler Gradle plugin aligned with the Kotlin version; verify in build | OWNER-APPROVED CANDIDATE; not tested |
 | JDK | 17 | AGP 8.13 compatibility table requires/defaults to JDK 17 | DOCUMENTED; local JDK not checked |
-| compileSdk | 36 | AGP 8.13 supports API 36.1; Tilawa v2.4.0 example compiles with API 36 | PROPOSED; SDK installation required |
-| targetSdk | 36 | Google Play requires API 36 or higher for new apps and updates submitted from 31 Aug 2026 (ordinary phone apps) | CURRENT POLICY CHECK; revisit before release |
+| compileSdk | 36 | AGP 8.13 supports API 36.1; Tilawa v2.4.0 example compiles with API 36 | OWNER-APPROVED BASELINE; SDK installation/build required |
+| targetSdk | 36 | Google Play requires API 36 or higher for new apps and updates submitted from 31 Aug 2026 (ordinary phone apps) | OWNER-APPROVED CURRENT BASELINE; recheck before release |
 | minSdk | 24 | Tilawa Android SDK v2.4.0 sets minSdk 24 due to ONNX Runtime Android floor; API 24/25 still require device validation | POC-ONLY |
 | Java source/target | 17 | Matches pinned Tilawa Android SDK/example and AGP requirement | PROPOSED |
 | Tilawa Android SDK | 2.4.0 | Upstream labels native Android SDK Experimental; v2.4.0 module has compileSdk 36, minSdk 24, Java 17 | Later POC; not included in shell |
 | Application ID / namespace | `com.agasmus.quranfirst` | Selected by owner; use consistently for applicationId and namespace. Changing applicationId after publication means a different Play app | ACCEPTED; implementation must apply consistently |
 
-### Why AGP 8.13.2 is proposed over AGP 9.6.0
+### Why AGP 8.13.2 was selected for the first smoke test instead of AGP 9.6.0
 
 - The pinned Tilawa v2.4.0 Android library build and its example use the AGP 8.13 generation and compileSdk 36.
 - AGP 8.13 requires Gradle 8.13 and JDK 17, and supports API 36.1.
@@ -127,7 +127,7 @@ Use one application module initially. Separate responsibilities by Kotlin packag
 
 ### Architecture rules for the shell
 
-- One visible Activity; use Compose for the temporary shell only if the owner accepts this proposal.
+- One visible Activity; use Compose for the temporary shell, as approved by the owner. This does not approve the final visual design.
 - Keep UI state in screen-level state holders/ViewModels only where needed. Expose immutable StateFlow UI state and collect it lifecycle-aware (for Compose, collectAsStateWithLifecycle).
 - Follow unidirectional data flow: UI actions go to state holders; state flows back to UI.
 - Keep platform APIs and Android Context out of reusable business logic/ViewModels.
@@ -135,7 +135,7 @@ Use one application module initially. Separate responsibilities by Kotlin packag
 - Add a domain/use-case layer only when logic is reused or complexity justifies it.
 - Use constructor injection/manual wiring initially. Evaluate Hilt only if screen/navigation/WorkManager/dependency graph complexity justifies the additional build surface.
 - Add DataStore when settings are implemented; do not add a database or persistence layer to an otherwise empty shell.
-- Keep app architecture separate from product visual design. Compose is a proposed implementation toolkit, not approval of a visual style.
+- Keep app architecture separate from product visual design. Compose is approved as the temporary implementation toolkit only, not as approval of colors, branding, layout, or final visual style.
 
 ## 6. Gradle and repository conventions
 
@@ -157,13 +157,13 @@ Exact AndroidX stable versions must be rechecked when the implementation PR is p
 | Purpose | Proposed dependency family | Phase 3 use |
 |---|---|---|
 | Kotlin/Android/Compose plugins | AGP 8.13.2, KGP + Compose plugin 2.3.10 | Required |
-| Compose UI | Compose BOM + foundation/material3/ui | Required only if Compose proposal is approved |
+| Compose UI | Compose BOM + foundation/material3/ui | Required for the approved Compose temporary shell |
 | Activity integration | androidx.activity:activity-compose | Required for Compose Activity |
 | Lifecycle state collection | androidx.lifecycle:lifecycle-runtime-compose | Required if collecting StateFlow in Compose |
 | ViewModel | androidx.lifecycle:lifecycle-viewmodel-compose | Add only if shell uses a ViewModel |
 | Local unit test | JUnit 4 or current Android-recommended test baseline | Required |
 | Android instrumented test | AndroidX Test runner/rules | Required |
-| Compose UI test | Compose UI test JUnit artifact + debug test manifest | Required if Compose used |
+| Compose UI test | Compose UI test JUnit artifact + debug test manifest | Required for the approved Compose shell |
 | Persistence | DataStore Preferences | Defer until settings need persistence |
 | Dependency injection | Hilt/Koin | Defer; manual constructor injection first |
 | Tilawa | dev.tilawa:tilawa-android:2.4.0 | Not included in Phase 3 shell |
@@ -199,7 +199,7 @@ Never set isAccessibilityTool=true for Quran First. The app is a self-control to
 | P3-T03 | Unit tests | :app:testDebugUnitTest completes; at least one meaningful test exists |
 | P3-T04 | Android lint | :app:lintDebug completes without unresolved errors; warnings are reviewed/documented |
 | P3-T05 | Instrumented smoke test | :app:connectedDebugAndroidTest launches an app test on an available emulator/device |
-| P3-T06 | Compose UI test (if selected) | Basic screen content and a user action are asserted through Compose semantics |
+| P3-T06 | Compose UI test | Basic screen content and a user action are asserted through Compose semantics |
 | P3-T07 | Manifest permission review | No sensitive/special permission is present in the Phase 3 shell |
 | P3-T08 | Dependency/version audit | No dynamic versions, unexpected repositories, or unreviewed dependencies |
 | P3-T09 | Clean build from documented setup | A clean checkout can build using the Wrapper and documented JDK/SDK prerequisites |
@@ -223,7 +223,7 @@ For every command report PASS / FAIL / BLOCKED / NOT RUN. Attach logs or test re
 Phase 3 can be proposed as complete only when all applicable criteria are evidenced:
 
 - [x] Owner-approved application ID and namespace `com.agasmus.quranfirst` are recorded; implementation must use this exact value consistently.
-- [ ] Owner accepts or rejects the proposed Compose temporary-shell toolkit; no visual design is implied.
+- [x] Owner approved Compose for the temporary shell; final visual design remains OPEN.
 - [ ] Android Studio/AGP/Gradle/Kotlin/JDK/SDK combination is pinned and a clean Gradle sync/build succeeds.
 - [ ] The project contains one minimal native Android application module and a launchable Activity.
 - [ ] Temporary UI launches and basic navigation/state is testable.
@@ -239,10 +239,10 @@ Phase 3 can be proposed as complete only when all applicable criteria are eviden
 ## 11. Decisions and approvals still required
 
 1. Application ID / namespace: ACCEPTED — `com.agasmus.quranfirst`, selected by the owner on 17 December 2026. Use this exact value for applicationId and namespace. Android cautions that changing applicationId after publication creates a different Play app.
-2. Temporary UI toolkit: Compose is proposed for the shell based on current Android guidance; the decision register leaves UI toolkit open. Owner review is needed before implementation.
-3. Toolchain candidate: approve the conservative AGP 8.13.2 / Gradle 8.13 / KGP 2.3.10 / JDK 17 proposal after a smoke build. Exact versions must not be marked VERIFIED until the build executes.
-4. minSdk: keep API 24 as POC-ONLY; no promise of API 24 device compatibility.
-5. targetSdk: propose API 36 for the current Play submission baseline; recheck policy before release and do not freeze target SDK indefinitely.
+2. Temporary UI toolkit: ACCEPTED — Compose is approved for the temporary shell only. Final visual design, branding, colors, and layout remain OPEN.
+3. Toolchain candidate: ACCEPTED for the first compatibility smoke test — AGP 8.13.2 / Gradle 8.13 / KGP + Compose plugin 2.3.10 / JDK 17. This is approval to test the combination, not proof that it works; mark VERIFIED only after a clean build.
+4. minSdk: ACCEPTED as API 24 POC candidate only; no promise of API 24/25 device compatibility until the complete POC passes.
+5. targetSdk: ACCEPTED as API 36 for the current Phase 3 baseline; recheck Play policy before each release.
 6. Visual design: remains OPEN and explicitly outside this phase.
 
 ## 12. Risks and mitigations
@@ -254,7 +254,7 @@ Phase 3 can be proposed as complete only when all applicable criteria are eviden
 | Treating minSdk as compatibility proof | Older devices may fail at runtime | Keep POC-only; test API 24/25 and raise minimum if required |
 | Excessive architecture/dependencies | More maintenance and build risk | Single module, package separation, minimal plugins and libraries |
 | Premature sensitive permissions | Privacy, policy and user-trust risk | Empty shell requests no sensitive/special permissions |
-| Compose interpreted as final design | Unapproved product design | Label as temporary shell toolkit only; owner review |
+| Compose interpreted as final design | Unapproved product design | Compose is approved only for the temporary shell; final visual design remains OPEN |
 | Google Play policy restrictions | Distribution path may be blocked | Separate later policy gate; no claim of acceptance |
 
 ## 13. Primary sources
@@ -300,4 +300,4 @@ Checked on 17 December 2026 unless otherwise stated. These sources establish doc
 
 ---
 
-**Proposal status:** PROPOSED. Implementation starts only after owner review of the open decisions and creation of a separate implementation branch/plan based on the approved baseline.
+**Proposal status:** OWNER-APPROVED FOR PHASE 3 PLANNING. Implementation may proceed in a separate feature branch under the approved scope. Toolchain smoke build and all implementation tests remain pending; no build/device compatibility is claimed.
