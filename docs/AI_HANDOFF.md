@@ -7,11 +7,13 @@
 **Snapshot terakhir diverifikasi:** 17 Desember 2026  
 **Repository:** `fsoeltonicode/quran_first`  
 **Branch utama:** `main`  
-**Commit merge PR #1:** `092fbc4016ca550f8e0f535e8e27d689cdfce206`  
+**Commit main (merge PR #3):** `40c139b9b5dc64f234d23f22aa66c47032312dab`  
 **PR fondasi:** [#1 — merged](https://github.com/fsoeltonicode/quran_first/pull/1)  
-**Branch dokumentasi Fase 3:** `docs/phase-3-project-foundation-plan`  
-**PR dokumentasi Fase 3:** [#3 — draft, menunggu review](https://github.com/fsoeltonicode/quran_first/pull/3)  
-**Status proyek:** Fondasi dokumentasi Fase 1–2 selesai. Proposal dan implementation plan Fase 3 telah direview dan arah fondasinya disetujui pemilik pada 17 Desember 2026; PR #3 masih draft dan implementasi Android belum dimulai.
+**PR tracker administrasi:** [#2 — merged](https://github.com/fsoeltonicode/quran_first/pull/2)  
+**PR dokumentasi Fase 3:** [#3 — merged](https://github.com/fsoeltonicode/quran_first/pull/3)  
+**Branch dokumentasi Fase 3 (historis):** `docs/phase-3-project-foundation-plan`  
+**Branch implementasi aktif:** `feat/android-project-foundation` — dibuat dari `main` setelah PR #3 digabung; kode Android belum ditulis.  
+**Status proyek:** Fondasi dokumentasi Fase 1–3 telah disetujui dan PR #3 sudah merged. Implementasi Fase 3 sekarang dimulai pada branch fitur; toolchain smoke test masih harus dilakukan sebelum konfigurasi versi dinyatakan terbukti.
 
 ---
 
@@ -55,6 +57,12 @@ Sebelum mengubah repository atau memberi saran teknis:
   - **Hasil:** Pemilik menyatakan setuju pada percakapan 16 Desember 2026.
 - [x] **Menggabungkan PR #1 ke `main`.**
   - **Hasil terverifikasi:** GitHub mengonfirmasi `merged=true`, PR ditutup sebagai merged, metode squash, commit `092fbc4016ca550f8e0f535e8e27d689cdfce206`.
+- [x] **Menggabungkan PR #2 (AI Handoff & Project Tracker) ke `main`.**
+  - **Hasil terverifikasi:** PR #2 merged pada 16 Desember 2026; merge commit `8c10e12250c67a1fcc5a90a6693a955f6f74fa3d`.
+- [x] **Mereview dan menggabungkan PR #3 (proposal dan implementation plan Fase 3).**
+  - **Hasil terverifikasi:** Pemilik menyetujui rencana; PR #3 merged pada 17 Desember 2026 melalui squash, merge commit `40c139b9b5dc64f234d23f22aa66c47032312dab`.
+- [x] **Membuat branch implementasi Fase 3.**
+  - **Hasil terverifikasi:** `feat/android-project-foundation` dibuat dari `main` pada commit `40c139b9b5dc64f234d23f22aa66c47032312dab`. Branch ini belum berisi kode aplikasi; tidak ada perubahan langsung ke `main`.
 
 ### Yang belum dilakukan — jangan diklaim selesai
 
@@ -73,7 +81,7 @@ Sebelum mengubah repository atau memberi saran teknis:
 - [ ] Belum ada persetujuan kelayakan Google Play untuk AccessibilityService atau pencarian aplikasi terpasang yang luas.
   - **Keterangan:** Ini risiko kebijakan yang harus diuji; jangan menjanjikan aplikasi pasti diterima Play Store.
 
-**Kesimpulan posisi:** Fase 1 dan Fase 2 selesai. Pekerjaan berikutnya adalah Fase 3: membuat fondasi proyek Android Kotlin yang minimal, bisa dibangun, dan dapat diuji. Fase 4 (CI) perlu dibangun bersama/menyusul dengan cepat agar tiap perubahan berikutnya punya bukti build dan APK QA.
+**Kesimpulan posisi:** Fase 1 dan Fase 2 selesai; rencana Fase 3 sudah disetujui dan digabung melalui PR #3. Branch implementasi Fase 3 sudah tersedia. Langkah aktif adalah membuktikan toolchain melalui smoke test, lalu membangun shell Android Kotlin minimal. Fase 4 (CI) menyusul setelah fondasi proyek siap.
 
 ---
 
@@ -183,7 +191,7 @@ Status yang digunakan:
   - **Keterangan:** Merge terverifikasi pada 16 Desember 2026. Commit merge/squash: `092fbc4016ca550f8e0f535e8e27d689cdfce206`. Ini hanya merge dokumen, bukan aplikasi.
 
 ### Fase 3 — Android project foundation
-**Status: RENCANA DISETUJUI PEMILIK — implementasi Android belum dimulai**
+**Status: IMPLEMENTASI DIMULAI — branch fitur tersedia; toolchain smoke test dan kode aplikasi belum diverifikasi**
 
 - [x] Riset ulang versi Android Gradle Plugin, Gradle, Kotlin plugin, JDK, Android SDK, Android Studio, dan policy target API dari sumber resmi.
   - **Keterangan:** Riset dicatat di `docs/TECHNICAL_EVIDENCE.md`. Baseline yang disetujui pemilik untuk smoke test adalah AGP 8.13.2, Gradle 8.13, KGP/Compose plugin 2.3.10, JDK 17, compileSdk 36, targetSdk 36, dan minSdk 24 POC-only. Kombinasi belum VERIFIED sampai smoke build berhasil.
@@ -191,6 +199,8 @@ Status yang digunakan:
   - **Keterangan:** Mencakup matriks kompatibilitas, arsitektur, struktur project, permission baseline, sumber primer, acceptance criteria, risiko, dan keputusan yang menunggu pemilik.
 - [x] Siapkan implementation plan Fase 3 di `docs/PHASE_3_IMPLEMENTATION_PLAN.md`.
   - **Keterangan:** Mencakup owner gates, work breakdown, cakupan file, test plan, manual checks, dan format laporan penyelesaian. Dokumen ini bukan bukti implementasi.
+- [x] Buat branch implementasi terpisah `feat/android-project-foundation` dari `main`.
+  - **Keterangan:** Branch dibuat setelah PR #3 merged. Saat catatan ini diperbarui, branch belum berisi source code Android dan belum ada perubahan pada `main`.
 - [ ] Buat proyek native Android Kotlin minimal di branch fitur tersendiri.
   - **Keterangan:** Struktur harus benar-benar dapat di-sync/build. Jangan menambahkan fitur blocker, engine, atau permission besar ke shell awal.
 - [x] Susun proposal sementara minSdk, targetSdk, struktur modul, dan arsitektur shell.
@@ -384,23 +394,18 @@ Status yang digunakan:
 
 ## 6. Pekerjaan berikutnya — instruksi task aktif
 
-**Task aktif: review proposal Fase 3, lalu implementasi Android project foundation setelah keputusan blocker disetujui.**
+**Task aktif: P3-01 — buktikan toolchain Android yang sudah disetujui, lalu lanjutkan shell minimal pada branch `feat/android-project-foundation`.** Rencana Fase 3 sudah disetujui dan PR #3 sudah merged; jangan mengulang review atau meminta persetujuan untuk keputusan yang sudah tercatat.
 
-Dokumen rencana:
-- [PHASE_3_TECHNICAL_PROPOSAL.md](./PHASE_3_TECHNICAL_PROPOSAL.md)
-- [PHASE_3_IMPLEMENTATION_PLAN.md](./PHASE_3_IMPLEMENTATION_PLAN.md)
+Urutan kerja:
+1. Periksa lingkungan build yang benar-benar tersedia (JDK, Gradle/Wrapper, Android SDK, Android Studio bila ada). Jangan menyatakan toolchain lolos hanya dari tabel kompatibilitas.
+2. Jalankan smoke test untuk AGP 8.13.2 / Gradle 8.13 / KGP + Compose plugin 2.3.10 / JDK 17. Catat command dan output aktual. Bila lingkungan tidak memiliki Android SDK/IDE yang diperlukan, tandai bagian terkait BLOCKED/NOT RUN; jangan mengganti hasil dengan asumsi.
+3. Bila smoke test lulus, kunci konfigurasi minimal untuk satu modul `app` dengan applicationId dan namespace `com.agasmus.quranfirst`, compileSdk/targetSdk 36, serta minSdk 24 sebagai kandidat POC saja.
+4. Buat layar Compose sementara yang sangat sederhana. Tidak ada desain visual final dan tidak ada fitur blocker/tilawah pada tahap ini.
+5. Tambahkan unit test yang bermakna, instrumented launch smoke test, Compose UI test, dan pemeriksaan manifest/permission sesuai plan.
+6. Tambahkan README developer setup dan catat versi serta hasil aktual di `docs/TECHNICAL_EVIDENCE.md`, `docs/TEST_STRATEGY.md`, `docs/ROADMAP.md`, dan dokumen ini.
+7. Tinjau seluruh perubahan, lalu buat PR menuju `main`. Berhenti sebelum merge; persetujuan merge tetap milik pemilik.
 
-Sebelum coding:
-1. Review bersama pemilik proposal teknis dan implementation plan pada PR dokumentasi ini.
-2. Gunakan applicationId/namespace yang telah disetujui pemilik: `com.agasmus.quranfirst`. Jangan mengganti identifier tersebut.
-3. Gunakan Compose hanya untuk shell sementara sesuai keputusan pemilik; desain visual final tetap OPEN.
-4. Lakukan smoke build toolchain usulan AGP 8.13.2 / Gradle 8.13 / KGP + Compose plugin 2.3.10 / JDK 17. Jika gagal, perbaiki berdasarkan dokumentasi resmi dan catat bukti sebelum membekukan versi. AGP 9.6.0-rc01 adalah preview pada 17 Desember 2026 dan jangan dianggap stable.
-5. Buat branch implementasi terpisah, misalnya feat/android-project-foundation. Jangan memakai branch dokumentasi untuk coding.
-6. Bangun satu modul app dan layar sementara paling sederhana. Jangan menambahkan Tilawa, blocker, AccessibilityService, overlay, microphone, app picker, atau permission sensitif.
-7. Tambahkan unit test, instrumented smoke test, Compose UI test, lint, dan README developer setup.
-8. Jalankan build/test dan catat status PASS/FAIL/BLOCKED/NOT RUN dengan output aktual. APK hanya boleh dilaporkan jika benar-benar dihasilkan dan SHA-256 diverifikasi.
-9. Perbarui docs/TECHNICAL_EVIDENCE.md, TEST_STRATEGY.md, ROADMAP.md, dan handoff dengan hasil aktual.
-10. Buat PR terhadap main dan berhenti sebelum merge; pemilik harus menyetujui.
+Jangan tambahkan AccessibilityService, overlay, microphone, Audio Focus, app picker, Tilawa runtime, Quran logic, unlock manager, database, DataStore, atau framework DI ke shell kosong. CI/CD penuh dan artifact APK QA mengikuti urutan Fase 4; jangan klaim APK tersedia bila belum dibuat dan diverifikasi.
 
 **Hal yang belum boleh dianggap terbukti:** toolchain sebelum smoke build dan dukungan nyata API 24/25. Keputusan pemilik yang sudah tercatat: application ID `com.agasmus.quranfirst`, Compose untuk shell sementara, satu modul app, pembatasan izin, dependency minimal, dan kewajiban bukti pengujian. Desain visual final tetap OPEN.
 
@@ -470,6 +475,8 @@ Setiap laporan kemajuan/PR harus menyebut:
 | Tanggal | Perubahan | Bukti |
 |---|---|---|
 | 16 Desember 2026 | Fondasi dokumentasi PR #1 digabungkan ke `main`. | Merge commit `092fbc4016ca550f8e0f535e8e27d689cdfce206`; [PR #1](https://github.com/fsoeltonicode/quran_first/pull/1). |
-| 16 Desember 2026 | Dokumen AI Handoff & Project Tracker dibuat; README dan AGENTS diarahkan untuk selalu membacanya. | [PR #2](https://github.com/fsoeltonicode/quran_first/pull/2), branch `docs/ai-handoff-project-tracker`; status OPEN, belum merge. |
+| 16 Desember 2026 | Dokumen AI Handoff & Project Tracker dibuat dan digabung. | [PR #2](https://github.com/fsoeltonicode/quran_first/pull/2), branch `docs/ai-handoff-project-tracker`; merged, commit `8c10e12250c67a1fcc5a90a6693a955f6f74fa3d`. |
+| 17 Desember 2026 | Proposal dan implementation plan Fase 3 disetujui dan digabung ke `main`. | [PR #3](https://github.com/fsoeltonicode/quran_first/pull/3); merged, commit `40c139b9b5dc64f234d23f22aa66c47032312dab`. |
+| 17 Desember 2026 | Branch implementasi Fase 3 dibuat dari `main`; task aktif beralih ke P3-01 toolchain smoke test. | `feat/android-project-foundation`, base `40c139b9b5dc64f234d23f22aa66c47032312dab`; belum ada source code aplikasi.
 
 **Aturan pemeliharaan:** Setiap kali PR di-merge, fase berubah, APK dibuat, uji perangkat dijalankan, atau keputusan owner berubah, update bagian status dan riwayat di dokumen ini. Jangan menghapus sejarah; tambahkan entri baru dan tandai keputusan lama SUPERSEDED bila diganti.
