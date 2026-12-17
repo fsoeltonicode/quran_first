@@ -15,13 +15,13 @@ Turn the documentation-only repository into a minimal Android Kotlin project tha
 | Gate | Required input / evidence | State |
 |---|---|---|
 | G0.1 — Review technical proposal | Owner reviews toolchain, module, architecture and scope proposal | WAITING OWNER REVIEW |
-| G0.2 — Application identity | Owner supplies/approves stable application ID and namespace | OPEN / BLOCKING |
+| G0.2 — Application identity | Use `com.agasmus.quranfirst` for applicationId and namespace | ACCEPTED BY OWNER; implementation must apply consistently |
 | G0.3 — Temporary UI toolkit | Owner accepts Compose for shell, or asks for an alternative | OPEN / BLOCKING IF COMPOSE IS USED |
 | G0.4 — Toolchain compatibility | AGP 8.13.2 + Gradle 8.13 + KGP/Compose plugin 2.3.10 + JDK17 smoke build succeeds | NOT RUN |
 | G0.5 — min/target SDK acknowledgement | API24 remains POC-ONLY; targetSdk36 is a current distribution proposal to recheck on release | PROPOSED |
 | G0.6 — Scope freeze | No sensitive permissions or later-phase features enter shell PR | REQUIRED |
 
-Do not silently fill the application ID with an invented business domain or arbitrary permanent identifier. If the owner has not supplied one, stop before committing an identity intended to persist across releases and ask for the missing value.
+The owner has selected `com.agasmus.quranfirst`. Use this exact value for applicationId and namespace. Do not substitute or invent another identifier. Changing applicationId after publication creates a different Play app.
 
 ## 3. Planned work breakdown
 
@@ -49,7 +49,7 @@ Tasks:
 - [ ] Add Gradle Wrapper with pinned distribution URL and official SHA-256 checksum.
 - [ ] Add gradle/libs.versions.toml to centralize pinned plugins/dependencies.
 - [ ] Create a single app module.
-- [ ] Set approved applicationId/namespace, compileSdk 36, proposed minSdk 24, targetSdk 36, Java/Kotlin target 17.
+- [ ] Set applicationId/namespace to `com.agasmus.quranfirst`, compileSdk 36, proposed minSdk 24, targetSdk 36, Java/Kotlin target 17.
 - [ ] Configure debug/release build types and AndroidJUnitRunner.
 - [ ] Add local machine ignores; ensure local.properties is not committed.
 - [ ] Confirm no signing secrets or generated output enters Git.
@@ -118,7 +118,7 @@ Expected output: contributor can reproduce a local debug build from a clean chec
 
 ## 4. Planned file scope
 
-Exact package path depends on the owner-approved application ID.
+Use the owner-approved package path `com/agasmus/quranfirst`.
 
 | Path | Planned change | Notes |
 |---|---|---|
@@ -137,7 +137,7 @@ Exact package path depends on the owner-approved application ID.
 | docs/TECHNICAL_EVIDENCE.md | Pin build versions and actual test evidence | Only after verified |
 | docs/AI_HANDOFF.md | Update status and handoff | Do not mark complete without evidence |
 
-Do not add an application ID candidate to source until the owner approves it.
+Use `com.agasmus.quranfirst` in source; do not replace it with a different identifier.
 
 ## 5. Acceptance criteria
 
@@ -210,7 +210,7 @@ The shell test does not establish API24/25 support for Tilawa, Accessibility, Au
 
 ## 8. Review checklist before opening implementation PR
 
-- [ ] Owner approves applicationId/namespace.
+- [x] Owner has approved applicationId/namespace `com.agasmus.quranfirst`; verify the exact value is applied consistently in project configuration.
 - [ ] Owner approves Compose as temporary shell UI toolkit or decides an alternative.
 - [ ] Toolchain spike has a recorded result.
 - [ ] Scope matches Phase 3 and no later-phase feature has slipped in.
@@ -227,7 +227,7 @@ The shell test does not establish API24/25 support for Tilawa, Accessibility, Au
 - PR:
 - Base commit:
 - Implementation commit:
-- Application ID / namespace:
+- Application ID / namespace: `com.agasmus.quranfirst`
 - Android Studio:
 - JDK:
 - AGP / Gradle / Kotlin / Compose plugin:
