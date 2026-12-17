@@ -28,7 +28,73 @@ Quran First adalah aplikasi Android untuk membantu pengguna mendahulukan tilawah
 - docs/TEMPLATES.md — template feature spec, implementation plan, ADR, bug.
 
 ## Status repository
-Snapshot 17 Desember 2026: fondasi dokumentasi PR #1, tracker PR #2, serta proposal dan implementation plan Fase 3 PR #3 sudah merged. Branch implementasi aktif adalah `feat/android-project-foundation`; belum ada kode Android, konfigurasi Gradle, automated tests, GitHub Actions workflow, atau APK yang diverifikasi. **Gunakan docs/AI_HANDOFF.md sebagai sumber status operasional dan periksa GitHub untuk kondisi terbaru sebelum bekerja.**
+Fondasi dokumentasi PR #1, tracker PR #2, serta proposal dan implementation plan Fase 3 PR #3 sudah merged ke `main`. Implementasi Android Fase 3 sedang dikerjakan pada branch `feat/android-project-foundation`; belum ada perubahan implementasi yang digabung ke `main`. Status build, tes, emulator, dan APK harus dibaca dari GitHub Actions run terbaru dan `docs/AI_HANDOFF.md`, bukan disimpulkan dari keberadaan source code saja.
+
+## Android developer setup
+
+### Toolchain yang dipin
+| Komponen | Versi |
+|---|---|
+| JDK | 17 |
+| Android Gradle Plugin | 8.13.2 |
+| Gradle Wrapper | 8.13 |
+| Kotlin Gradle Plugin | 2.3.10 |
+| Kotlin Compose compiler plugin | 2.3.10 |
+| compileSdk | 36 |
+| targetSdk | 36 |
+| minSdk | 24 (kandidat POC; kompatibilitas perangkat belum boleh diasumsikan) |
+| Compose BOM | 2026.04.01 |
+
+Gunakan Android Studio stable yang mendukung AGP 8.13.2 dan pasang Android SDK Platform 36. Build pertama memerlukan akses internet untuk mengunduh Gradle dan dependency Maven. Jalankan Gradle dengan JDK 17.
+
+### Windows PowerShell
+Dari direktori utama repository:
+
+```powershell
+java -version
+.\gradlew.bat --version
+.\gradlew.bat projects
+.\gradlew.bat :app:assembleDebug
+.\gradlew.bat :app:testDebugUnitTest
+.\gradlew.bat :app:lintDebug
+.\gradlew.bat :app:connectedDebugAndroidTest
+```
+
+### macOS / Linux
+Dari direktori utama repository:
+
+```bash
+java -version
+./gradlew --version
+./gradlew projects
+./gradlew :app:assembleDebug
+./gradlew :app:testDebugUnitTest
+./gradlew :app:lintDebug
+./gradlew :app:connectedDebugAndroidTest
+```
+
+Perintah `connectedDebugAndroidTest` memerlukan emulator Android atau perangkat fisik yang terhubung. Unit test JVM dan lint dapat dijalankan tanpa emulator.
+
+### Memasang APK debug
+Setelah `:app:assembleDebug` berhasil, file APK berada di:
+
+- Windows: `app\build\outputs\apk\debug\app-debug.apk`
+- macOS / Linux: `app/build/outputs/apk/debug/app-debug.apk`
+
+Dengan perangkat/emulator terhubung dan USB debugging aktif:
+
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+APK debug adalah build QA, bukan release yang ditandatangani untuk distribusi publik. Artifact GitHub Actions hanya boleh dianggap tersedia setelah workflow terkait selesai sukses; cocokkan commit SHA dan SHA-256 sebelum menguji APK.
+
+### Catatan repository
+- Gunakan Gradle Wrapper dari repository; jangan mengandalkan Gradle system-wide.
+- Jangan commit `local.properties`, file konfigurasi mesin lokal, signing keystore, token, password, atau hasil build.
+- Compose hanya dipakai untuk shell sementara. Desain visual final belum diputuskan.
+- Shell Fase 3 tidak memerlukan AccessibilityService, overlay, microphone, Notification Listener, `QUERY_ALL_PACKAGES`, foreground service, Tilawa SDK, database, atau backend.
+- minSdk 24 adalah batas kandidat POC, bukan jaminan bahwa semua fitur/HP Android 7.0+ kompatibel.
 
 ## Aturan perubahan
 Perubahan dilakukan pada branch terfokus dan diajukan melalui pull request. Setiap PR melaporkan file yang berubah, perintah/test yang benar-benar dijalankan, keterbatasan, dan APK QA jika build berhasil. Penggabungan ke branch utama menunggu persetujuan pemilik.
