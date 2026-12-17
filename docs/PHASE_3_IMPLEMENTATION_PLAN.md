@@ -1,9 +1,9 @@
 # Phase 3 Implementation Plan — Android Project Foundation
 
-**Status:** OWNER-APPROVED PLAN — no application code has been written yet  
+**Status:** OWNER-APPROVED PLAN — implementation branch created; no application code has been committed yet  
 **Prepared:** 17 December 2026  
 **Technical proposal:** [PHASE_3_TECHNICAL_PROPOSAL.md](./PHASE_3_TECHNICAL_PROPOSAL.md)  
-**Planned implementation branch:** feat/android-project-foundation (create only after proposal review)  
+**Active implementation branch:** `feat/android-project-foundation` (created from `main` at `40c139b9b5dc64f234d23f22aa66c47032312dab`; source implementation pending)  
 **Documentation review branch:** docs/phase-3-project-foundation-plan
 
 ## 1. Objective
@@ -245,4 +245,4 @@ The shell test does not establish API24/25 support for Tilawa, Accessibility, Au
 
 ---
 
-**Plan status:** OWNER-APPROVED. Implementation may start in a separate feature branch within the agreed scope. Toolchain smoke build, actual app build, automated tests, and device checks remain to be performed; no completion is claimed.
+**Plan status:** OWNER-APPROVED. Implementation branch `feat/android-project-foundation` has been created from the latest `main`. Toolchain smoke build, actual app build, automated tests, and device checks remain to be performed; no completion is claimed.
