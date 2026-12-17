@@ -87,7 +87,7 @@ Dengan perangkat/emulator terhubung dan USB debugging aktif:
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-APK debug adalah build QA, bukan release yang ditandatangani untuk distribusi publik. Artifact GitHub Actions hanya boleh dianggap tersedia setelah workflow terkait selesai sukses; cocokkan commit SHA dan SHA-256 sebelum menguji APK.
+APK debug adalah build QA, bukan release yang ditandatangani untuk distribusi publik. Artifact APK debug akan tersedia setelah langkah upload selesai (sesudah build, unit test, lint, dan merged-manifest audit lulus). Instrumented UI test emulator berjalan sebagai gerbang terpisah sesudah upload; artifact build-verified bukan klaim bahwa seluruh UI test atau uji HP fisik sudah lulus. Cocokkan commit SHA dan SHA-256 sebelum memasang APK.
 
 ### Catatan repository
 - Gunakan Gradle Wrapper dari repository; jangan mengandalkan Gradle system-wide.
