@@ -78,7 +78,7 @@ These test IDs apply only to the initial launchable app shell. They do not verif
 | P3-T03 | Unit | Run local unit tests | At least one meaningful shell/state test passes |
 | P3-T04 | Static analysis | Run Android lint | No unresolved errors; warnings reviewed |
 | P3-T05 | Instrumented | Launch app on emulator/device | Smoke test confirms app launch |
-| P3-T06 | Compose UI (if approved) | Assert temporary content and trigger a basic interaction | Semantics-based UI test passes |
+| P3-T06 | Compose UI | Assert temporary content and trigger a basic interaction | Semantics-based UI test passes |
 | P3-T07 | Privacy | Inspect merged manifest | No unnecessary sensitive/special permissions |
 | P3-T08 | Reproducibility | Build using documented Wrapper/JDK/SDK prerequisites | Clean checkout reproduces build |
 
