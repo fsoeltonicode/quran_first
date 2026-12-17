@@ -364,3 +364,24 @@ The workflow now parses the merged XML structurally. Its allowlist accepts only 
 - Artifact contains debug APK, SHA256SUMS, JVM unit-test HTML report, and lint HTML report.
 
 This is a build-verified debug QA APK. The emulator instrumented UI test was still running when this evidence snapshot was written; manual physical-device test was not performed. No release signing is included and no production-feature behavior is claimed.
+
+
+## 8. Phase 3 emulator UI test result — 17 December 2026
+
+**Status: PASS.** Latest full app validation: [GitHub Actions run #50062895423](https://github.com/fsoeltonicode/quran_first/actions/runs/50062895423), PR branch commit 51ede08a35a7f00f1e42c9fa35603f485919d4f0.
+
+The first attempts failed before tests could execute because the hosted Linux runner did not expose a hardware CPU accelerator to the Android emulator. The emulator log stated: “Software CPU emulation (-accel off) is not supported”, followed by ADB reporting “emulator-5554 not found” and “Timeout waiting for emulator to boot”. This was a CI emulator provisioning failure, not an app test assertion failure.
+
+The workflow was corrected to set ANDROID_I_WANT_MY_TCG=yes for the emulator step, which allows the Android emulator's TCG software CPU fallback, and the boot timeout was increased. On the successful run:
+
+- Android 36 / Google APIs / x86_64 emulator booted successfully (runner reported boot completed in 717785 ms).
+- :app:connectedDebugAndroidTest: **2 tests started; 2/2 completed; 0 skipped; 0 failed**.
+- Gradle reported **BUILD SUCCESSFUL** for instrumented UI tests.
+- Build, JVM unit tests, lint, merged manifest audit, checksum generation, APK upload, and instrumented-result upload all passed.
+- Toolchain smoke check: [run #50062895460](https://github.com/fsoeltonicode/quran_first/actions/runs/50062895460) — SUCCESS.
+
+Artifacts from the successful validation run:
+- QA APK artifact ID: 17121511550.
+- Instrumented test result artifact ID: 17123425860.
+
+This verifies the two temporary Compose shell UI tests on the API36 emulator. It does **not** replace a manual physical handset test, prove API24/25 support, or validate future blocker/audio/Tilawa functionality.
