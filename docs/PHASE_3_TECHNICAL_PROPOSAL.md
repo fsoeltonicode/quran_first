@@ -56,7 +56,7 @@ The version set is deliberately conservative. It is closer to the Android build 
 
 ## 3. Toolchain compatibility assessment
 
-AGP 9.6.0 is published as of this proposal date, but it introduces a newer Gradle/Kotlin generation. The currently published Android Studio stable compatibility table lists Rabbit 3 as supporting AGP up to 9.5. The AGP 9.6 release notes specify Gradle 9.9.3 and a default built-in KGP 2.5.0. Kotlin's own fully-supported compatibility table must be evaluated alongside that AGP default; AGP's minimum/default KGP declaration alone is not proof that every IDE/Gradle/plugin combination is fully tested.
+AGP 9.6.0 is still a preview candidate as of this proposal date: the Android Gradle plugin API reference lists 9.5.3 as Current Release and 9.6.0-rc01 as Preview. The currently published Android Studio stable compatibility table lists Rabbit 3 as supporting AGP up to 9.5. The AGP 9.6 release notes specify Gradle 9.9.3 and default built-in KGP 2.5.0. Kotlin's fully-supported compatibility table lists KGP 2.5.0 only through Gradle 9.8.1 and AGP 9.4.1, so that exact AGP 9.6 / default KGP / Gradle combination is not established by the Kotlin table as fully supported. Treat 9.6 as a pre-release compatibility experiment, not a stable baseline.
 
 ### Compatibility matrix
 
@@ -263,7 +263,8 @@ Checked on 17 December 2026 unless otherwise stated. These sources establish doc
 
 ### Android / AGP / Android Studio
 - AGP 8.13 release notes and compatibility: https://developer.android.com/build/releases/agp-8-13-0-release-notes
-- AGP 9.6 release notes (newer alternative, not selected): https://developer.android.com/build/releases/agp-9-6-0-release-notes
+- AGP API reference (current stable 9.5.3; preview 9.6.0-rc01): https://developer.android.com/reference/tools/gradle-api
+- AGP 9.6 release notes (preview candidate, not selected): https://developer.android.com/build/releases/agp-9-6-0-release-notes
 - Android Studio / AGP compatibility matrix: https://developer.android.com/build/releases/about-agp
 - Android Studio releases: https://developer.android.com/studio/releases
 - Android build structure: https://developer.android.com/build/android-build-structure
