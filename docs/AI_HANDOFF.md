@@ -405,6 +405,8 @@ Urutan kerja:
 6. Tambahkan README developer setup dan catat versi serta hasil aktual di `docs/TECHNICAL_EVIDENCE.md`, `docs/TEST_STRATEGY.md`, `docs/ROADMAP.md`, dan dokumen ini.
 7. Tinjau seluruh perubahan, lalu buat PR menuju `main`. Berhenti sebelum merge; persetujuan merge tetap milik pemilik.
 
+**Hasil pemeriksaan lingkungan P3-01 pada 17 Desember 2026:** BLOCKED / NOT RUN. Runtime yang tersedia memakai Java 21 dan tidak menyediakan JDK 17, Gradle, Android SDK, atau Android Studio; host unduhan Gradle/JDK/SDK juga tidak dapat dijangkau. Rincian dicatat di `docs/TECHNICAL_EVIDENCE.md` dan `docs/PHASE_3_IMPLEMENTATION_PLAN.md`. Jangan mengklaim toolchain gagal atau lulus; ulangi smoke test saat tersedia lingkungan Android yang terkonfigurasi.
+
 Jangan tambahkan AccessibilityService, overlay, microphone, Audio Focus, app picker, Tilawa runtime, Quran logic, unlock manager, database, DataStore, atau framework DI ke shell kosong. CI/CD penuh dan artifact APK QA mengikuti urutan Fase 4; jangan klaim APK tersedia bila belum dibuat dan diverifikasi.
 
 **Hal yang belum boleh dianggap terbukti:** toolchain sebelum smoke build dan dukungan nyata API 24/25. Keputusan pemilik yang sudah tercatat: application ID `com.agasmus.quranfirst`, Compose untuk shell sementara, satu modul app, pembatasan izin, dependency minimal, dan kewajiban bukti pengujian. Desain visual final tetap OPEN.
@@ -478,5 +480,6 @@ Setiap laporan kemajuan/PR harus menyebut:
 | 16 Desember 2026 | Dokumen AI Handoff & Project Tracker dibuat dan digabung. | [PR #2](https://github.com/fsoeltonicode/quran_first/pull/2), branch `docs/ai-handoff-project-tracker`; merged, commit `8c10e12250c67a1fcc5a90a6693a955f6f74fa3d`. |
 | 17 Desember 2026 | Proposal dan implementation plan Fase 3 disetujui dan digabung ke `main`. | [PR #3](https://github.com/fsoeltonicode/quran_first/pull/3); merged, commit `40c139b9b5dc64f234d23f22aa66c47032312dab`. |
 | 17 Desember 2026 | Branch implementasi Fase 3 dibuat dari `main`; task aktif beralih ke P3-01 toolchain smoke test. | `feat/android-project-foundation`, base `40c139b9b5dc64f234d23f22aa66c47032312dab`; belum ada source code aplikasi.
+| 17 Desember 2026 | Catatan administrasi PR #2/#3 diselaraskan; keputusan Compose dikoreksi; riset toolchain diperbarui berdasarkan rilis stabil terbaru dan smoke test ditandai BLOCKED / NOT RUN karena runtime tidak memiliki JDK17/Gradle/Android SDK/Android Studio. | Commit branch implementasi `feat/android-project-foundation`; rincian sumber dan pemeriksaan lingkungan di `docs/TECHNICAL_EVIDENCE.md` serta `docs/PHASE_3_IMPLEMENTATION_PLAN.md`. |
 
 **Aturan pemeliharaan:** Setiap kali PR di-merge, fase berubah, APK dibuat, uji perangkat dijalankan, atau keputusan owner berubah, update bagian status dan riwayat di dokumen ini. Jangan menghapus sejarah; tambahkan entri baru dan tandai keputusan lama SUPERSEDED bila diganti.
