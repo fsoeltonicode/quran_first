@@ -65,3 +65,37 @@ Produk: gate-to-tilawah start, target completion, unlock success, repeat use/ret
 
 ## Test report
 Catat test ID/requirement, commit/APK, device/API, steps/data, expected/actual, PASS/FAIL/BLOCKED/NOT RUN, logs/screenshots yang aman, issue link.
+
+
+## Phase 3 — Android project shell
+
+These test IDs apply only to the initial launchable app shell. They do not verify AccessibilityService, microphone, Audio Focus, Tilawa, or app-blocking behavior.
+
+| ID | Type | Scenario | Expected result |
+|---|---|---|---|
+| P3-T01 | Build/configuration | Clean checkout and Gradle sync | Pinned Wrapper/plugins resolve |
+| P3-T02 | Build | Assemble debug | Debug APK created successfully |
+| P3-T03 | Unit | Run local unit tests | At least one meaningful shell/state test passes |
+| P3-T04 | Static analysis | Run Android lint | No unresolved errors; warnings reviewed |
+| P3-T05 | Instrumented | Launch app on emulator/device | Smoke test confirms app launch |
+| P3-T06 | Compose UI (if approved) | Assert temporary content and trigger a basic interaction | Semantics-based UI test passes |
+| P3-T07 | Privacy | Inspect merged manifest | No unnecessary sensitive/special permissions |
+| P3-T08 | Reproducibility | Build using documented Wrapper/JDK/SDK prerequisites | Clean checkout reproduces build |
+
+### Planned commands
+
+Windows PowerShell:
+- .\gradlew.bat --version
+- .\gradlew.bat :app:assembleDebug
+- .\gradlew.bat :app:testDebugUnitTest
+- .\gradlew.bat :app:lintDebug
+- .\gradlew.bat :app:connectedDebugAndroidTest
+
+macOS/Linux:
+- ./gradlew --version
+- ./gradlew :app:assembleDebug
+- ./gradlew :app:testDebugUnitTest
+- ./gradlew :app:lintDebug
+- ./gradlew :app:connectedDebugAndroidTest
+
+Commands are planned only. Mark them NOT RUN until executed. connectedDebugAndroidTest requires a connected device or running emulator; if none is available, mark BLOCKED / NOT RUN instead of claiming instrumented coverage.
