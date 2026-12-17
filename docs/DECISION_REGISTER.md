@@ -28,7 +28,7 @@ Indeks status keputusan. Alasan, alternatif, konsekuensi, dan trigger peninjauan
 | D-021 | Dedicated media PAUSE sebagai lapisan kedua. | POC-ONLY | Tidak package-scoped; risiko mem-pause sesi yang salah. |
 | D-022 | MediaController melalui NotificationListenerService. | OPEN / POC COMPARISON | Izin notifikasi sensitif; hanya sesi yang dipublikasikan dan dikontrol. |
 | D-023 | Jika audio target belum terkonfirmasi berhenti, mic tetap OFF dan pengguna diminta manual stop + retry. | ACCEPTED SAFETY BEHAVIOR | Jangan anggap UI gate atau request grant sebagai bukti audio hening. |
-| D-024 | Desain visual final belum ditentukan. | OPEN | POC boleh memakai UI sementara yang sederhana; jangan mengunci warna, aset, atau layout final. Compose diusulkan hanya untuk shell sementara dalam proposal Fase 3; belum ACCEPTED. |
+| D-024 | Desain visual final belum ditentukan. | OPEN | POC boleh memakai UI sementara yang sederhana; jangan mengunci warna, aset, atau layout final. Toolkit Compose untuk shell sementara sudah ACCEPTED terpisah melalui D-032. |
 | D-025 | minSdk API 24 (Android 7.0) sebagai batas minimum kandidat. | POC-ONLY | Tilawa Android 2.4.0 menetapkan minSdk 24 karena batas ONNX Runtime; wajib buktikan alur inti pada device API 24/25 sebelum final. |
 | D-026 | POC teknis bertahap wajib sebelum implementasi penuh. | ACCEPTED | POC membuktikan blocker, audio, engine Full, validator, dan unlock; hasil harus punya test report dan batas dukungan yang jelas. |
 | D-027 | Pemilihan aplikasi target memakai daftar rekomendasi dan pencarian aplikasi lain di HP. | ACCEPTED PRODUCT FLOW; IMPLEMENTATION POC REQUIRED | Contoh awal mencakup media sosial/video (TikTok, Instagram, Facebook, YouTube), game, dan streaming film/drama; pengguna dapat mencari serta menambahkan aplikasi terpasang lain. Visibilitas paket dan kebijakan Play harus diuji; jangan langsung meminta izin melihat semua aplikasi. |
@@ -58,6 +58,6 @@ state/DI/persistence/navigation; desain visual final; cara teknis pencarian apli
 Ajukan opsi, evidence, biaya migrasi, risiko, dan dampak pengguna. Buat ADR baru yang mengganti keputusan lama. Tandai keputusan lama SUPERSEDED. Persetujuan pemilik wajib untuk perubahan produk, permission, privasi, atau arsitektur lintas modul.
 
 
-## Proposal Fase 3 — belum menjadi keputusan ACCEPTED
+## Status keputusan Fase 3
 
-Pemilik telah menyetujui arah Fase 3: Compose hanya untuk shell sementara; satu modul app dengan pemisahan tanggung jawab; izin sensitif tidak diminta oleh shell kosong; dependency awal tetap minimal; dan rencana pengujian wajib dibuktikan. Toolchain AGP 8.13.2 / Gradle 8.13 / KGP + Compose plugin 2.3.10 / JDK 17 disetujui untuk smoke test, belum VERIFIED. compileSdk/targetSdk 36 menjadi baseline saat ini; minSdk 24 tetap POC-ONLY. Application ID/namespace `com.agasmus.quranfirst` sudah ACCEPTED. AGP 9.6.0 dicatat sebagai alternatif preview, bukan baseline.
+Arah fondasi Fase 3 telah disetujui pemilik dan rencana telah digabung melalui PR #3. Compose hanya untuk shell sementara; satu modul app dengan pemisahan tanggung jawab; izin sensitif tidak diminta oleh shell kosong; dependency awal tetap minimal; dan rencana pengujian wajib dibuktikan. Toolchain AGP 8.13.2 / Gradle 8.13 / KGP + Compose plugin 2.3.10 / JDK 17 disetujui untuk smoke test, belum VERIFIED. compileSdk/targetSdk 36 menjadi baseline saat ini; minSdk 24 tetap POC-ONLY. Application ID/namespace `com.agasmus.quranfirst` sudah ACCEPTED. AGP 9.6.0 dicatat sebagai alternatif preview, bukan baseline.
