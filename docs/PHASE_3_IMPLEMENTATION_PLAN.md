@@ -1,9 +1,9 @@
 # Phase 3 Implementation Plan — Android Project Foundation
 
-**Status:** OWNER-APPROVED PLAN — implementation branch created; no application code has been committed yet  
+**Status:** IMPLEMENTATION IN PROGRESS — Android shell, tests, and CI validation workflow committed; emulator UI verification and QA artifact pending  
 **Prepared:** 17 December 2026  
 **Technical proposal:** [PHASE_3_TECHNICAL_PROPOSAL.md](./PHASE_3_TECHNICAL_PROPOSAL.md)  
-**Active implementation branch:** `feat/android-project-foundation` (created from `main` at `40c139b9b5dc64f234d23f22aa66c47032312dab`; source implementation pending)  
+**Active implementation branch:** `feat/android-project-foundation` (based on `main` at `40c139b9b5dc64f234d23f22aa66c47032312dab`; Android shell committed, CI validation in progress)  
 **Documentation review branch:** docs/phase-3-project-foundation-plan
 
 ## 1. Objective
@@ -40,7 +40,7 @@ Tasks:
 
 Expected output: a tested toolchain decision. This spike does not add Tilawa as an application dependency.
 
-**Execution status on 17 December 2026:** the available task runtime has Java 21 but no JDK 17, Gradle, Android SDK, or Android Studio, and cannot reach the download hosts to provision them. P3-01 is therefore **BLOCKED / NOT RUN** in this runtime; this does not count as a compatibility failure. See `docs/TECHNICAL_EVIDENCE.md` for the environment inspection. Resume only in a configured Android development environment.
+**Execution status on 17 December 2026:** Superseded by GitHub Actions run #50054654865. On a clean Ubuntu 24.04 runner, JDK17, Android SDK API36, Gradle Wrapper validation, and `:app:assembleDebug` of the isolated Compose fixture all passed using AGP8.13.2 / Gradle8.13 / KGP+Compose2.3.10. Compose BOM `2026.04.01` is used with compileSdk36. See `docs/TECHNICAL_EVIDENCE.md` for rejected BOM attempts and exact evidence.
 
 ### P3-02 — Android project skeleton
 
@@ -248,3 +248,35 @@ The shell test does not establish API24/25 support for Tilawa, Accessibility, Au
 ---
 
 **Plan status:** OWNER-APPROVED. Implementation branch `feat/android-project-foundation` has been created from the latest `main`. Toolchain smoke build, actual app build, automated tests, and device checks remain to be performed; no completion is claimed.
+
+
+---
+
+## 10. Implementation status and evidence — 17 December 2026
+
+The following status supersedes the original planned-task checkboxes above where the source implementation has now been committed.
+
+| Work item | Status | Evidence |
+|---|---|---|
+| P3-01 toolchain smoke | PASS | GitHub Actions run #50054654865 built the isolated Compose APK. |
+| P3-02 one-module Android project | IMPLEMENTED | Gradle Kotlin DSL, pinned Version Catalog, Gradle 8.13 Wrapper and one `:app` module. |
+| P3-03 launchable Compose shell | IMPLEMENTED | MainActivity, resource strings, single local counter interaction. |
+| P3-04 minimal architecture | IMPLEMENTED | No unused DI, database, repositories or ViewModel. |
+| P3-05 tests | PARTIAL | Two JVM unit tests passed. Two instrumented Compose UI tests are running on API36 emulator in run #50054797811. |
+| P3-06 lint/privacy/dependencies | PARTIAL | `:app:lintDebug` passed; source manifest contains no declared permissions/service/query. Merged manifest audit remains pending. Dependencies are pinned in Version Catalog. |
+| P3-07 developer setup | IMPLEMENTED | Root README includes prerequisites, toolchain versions, Windows/Unix commands and APK install steps. |
+| QA artifact | PENDING | Workflow uploads APK and reports only after instrumented test passes. |
+
+### Current GitHub Actions evidence
+
+- Smoke workflow: https://github.com/fsoeltonicode/quran_first/actions/runs/50054654865 — **success**.
+- Main Android validation: https://github.com/fsoeltonicode/quran_first/actions/runs/50054797811 — build, JVM unit test, and lint steps **success**; emulator UI test was **in progress** at snapshot time.
+
+### Current technical boundary
+
+- Application ID / namespace: `com.agasmus.quranfirst`.
+- compileSdk / targetSdk: 36; minSdk 24 remains POC-only.
+- Compose BOM: `2026.04.01` due API36 / AGP8.13 compatibility. BOM 2026.09 / 2026.12 caused AAR metadata failures requiring API37 / AGP9.1.
+- No app blocker, AccessibilityService, overlay, microphone, Audio Focus, Notification Listener, Tilawa SDK, Quran validator, unlock manager, timer, broad package visibility, backend, or analytics.
+- No physical-owner-device testing has been performed.
+- No PR has been opened and nothing has been merged into `main`.

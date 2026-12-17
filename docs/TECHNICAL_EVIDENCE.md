@@ -259,3 +259,70 @@ API 24 / Android 7.0 remains a candidate only because of the Tilawa dependency f
 - Tilawa Android SDK v2.4.0 README: https://github.com/yazinsai/tilawa/blob/v2.4.0/packages/tilawa-android/README.md
 - Tilawa Android library build v2.4.0: https://github.com/yazinsai/tilawa/blob/v2.4.0/packages/tilawa-android/tilawa/build.gradle.kts
 - Tilawa Android example build v2.4.0: https://github.com/yazinsai/tilawa/blob/v2.4.0/packages/tilawa-android/example/build.gradle.kts
+
+
+## 6. Phase 3 Android toolchain smoke and initial app validation — 17 December 2026
+
+### Approved toolchain smoke result
+
+**Status: VERIFIED by GitHub Actions smoke build.**
+
+Workflow: https://github.com/fsoeltonicode/quran_first/actions/runs/50054654865  
+Commit tested: `6dcde43061fffa5c5240a208fca894d95e2e6ff4`  
+Runner: Ubuntu 24.04, Temurin JDK 17.0.21+2, Android SDK Platform 36.
+
+The clean runner completed:
+- JDK 17 setup.
+- Android SDK packages setup (platform-tools, platforms;android-36, build-tools;35.0.0).
+- Gradle Wrapper validation via gradle/actions `validate-wrappers: true`.
+- `java -version` and `./gradlew --version`.
+- `./gradlew -p tools/phase3-smoke :app:assembleDebug --no-daemon --stacktrace`.
+- Explicit APK existence check for `tools/phase3-smoke/app/build/outputs/apk/debug/app-debug.apk`.
+
+The exact tested version tuple:
+| Component | Version |
+|---|---|
+| JDK | 17 (runner resolved Temurin 17.0.21+2) |
+| AGP | 8.13.2 |
+| Gradle Wrapper | 8.13 |
+| Kotlin Gradle Plugin | 2.3.10 |
+| Kotlin Compose compiler plugin | 2.3.10 |
+| compileSdk / Android SDK | 36 |
+| Compose BOM | 2026.04.01 |
+
+### Compose BOM compatibility investigation
+
+Two later BOM trains were rejected by actual AAR metadata checks under the owner-approved AGP8.13.2 / compileSdk36 baseline:
+- BOM `2026.12.00` resolved Compose UI 1.13.1 / Material3 1.5.0, which reported a requirement for Android API37 and AGP9.1.0 or later.
+- BOM `2026.09.00` resolved Compose 1.12.1, which also reported a requirement for API37 and AGP9.1.0 or later.
+
+The April 2026 Compose stable release documents BOM `2026.04.01` and Compose 1.11.0. That is the BOM now pinned in the smoke fixture and application Version Catalog. The successful smoke run proves that the selected baseline builds together; it does not prove that any future Compose BOM can be substituted without repeating compatibility checks.
+
+Sources:
+- AGP 8.13 release notes: https://developer.android.com/build/releases/agp-8-13-0-release-notes
+- Kotlin Gradle plugin compatibility: https://kotlinlang.org/docs/gradle-configure-project.html
+- Gradle release checksum list: https://gradle.org/release-checksums/
+- Compose April 2026 release notes: https://developer.android.com/blog/posts/what-s-new-in-the-jetpack-compose-april-26-release
+- Compose August 2026 release notes: https://developer.android.com/blog/posts/what-s-new-in-the-jetpack-compose-august-26-release
+
+### Android app initial validation
+
+Workflow: https://github.com/fsoeltonicode/quran_first/actions/runs/50054797811  
+Commit tested: `5ce1a5e812ec6f9cbe868a01bc2088144273ab64`.
+
+Verified successful steps at snapshot time:
+- `java -version`, `./gradlew --version`, `./gradlew projects`.
+- `./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --no-daemon --stacktrace`.
+
+The emulator step `:app:connectedDebugAndroidTest` (Android API36, Google APIs, x86_64) was still running at snapshot time. Its result must be refreshed before marking instrumented tests complete or sharing the QA artifact.
+
+### Manifest, dependencies, and privacy — source review
+
+Source review of `app/src/main/AndroidManifest.xml` confirmed:
+- One exported launcher MainActivity.
+- No `<uses-permission>` declarations.
+- No AccessibilityService, NotificationListenerService, foreground service, overlay, or broad package query declarations.
+
+Pinned application dependencies are limited to Activity Compose, Compose UI/Material3/tooling/UI test, JUnit, AndroidX Test Runner/Ext JUnit and Espresso. No Tilawa, database, DataStore, DI framework, backend, analytics, or microphone dependency is included in this shell.
+
+**Important limitation:** this section records source-manifest review only. The generated merged manifest must still be inspected before marking P3-AC07 VERIFIED. No physical HP has been tested; minSdk24 remains POC-only.
