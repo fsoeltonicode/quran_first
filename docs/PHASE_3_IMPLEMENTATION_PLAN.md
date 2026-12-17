@@ -298,3 +298,24 @@ The latest PR validation run confirms the following on commit `6a629f1a9c550cdc9
 - PR #4 is open/draft and not merged.
 
 The APK is a build-verified debug QA artifact; it is not a release-signed production package and does not certify the later blocker/Tilawa features, which are not part of Phase 3.
+
+
+## 12. Latest emulator UI verification — 17 December 2026
+
+This update supersedes earlier sections that recorded the emulator test as pending or in progress.
+
+- Latest validation workflow: [run #50062895423](https://github.com/fsoeltonicode/quran_first/actions/runs/50062895423) — **SUCCESS**.
+- Tested PR branch commit: 51ede08a35a7f00f1e42c9fa35603f485919d4f0.
+- Initial failure was due to GitHub-hosted runner lacking hardware CPU acceleration. The emulator process reported that software CPU emulation was unsupported unless ANDROID_I_WANT_MY_TCG=yes was enabled; the device never appeared in ADB and boot timed out. This was an emulator-host configuration problem, not a failed Compose assertion.
+- CI now sets ANDROID_I_WANT_MY_TCG=yes for the emulator step and allows a longer boot window.
+- Android 36 emulator boot completed. Instrumented test output: **2 tests started, 2/2 completed, 0 skipped, 0 failed**; :app:connectedDebugAndroidTest ended with **BUILD SUCCESSFUL**.
+- The same run passed assemble, JVM unit tests, lint, merged manifest audit, QA APK checksum and upload.
+- Toolchain smoke run #50062895460 also succeeded.
+- QA APK artifact ID: 17121511550; instrumented results artifact ID: 17123425860.
+
+### Current remaining gates
+
+- Physical Android handset test: **NOT RUN**; requires installation and manual use on an owner-provided phone.
+- PR #4: **OPEN / DRAFT / NOT MERGED**. No change has been merged into main; explicit owner approval is required before merge.
+- API24/25 compatibility remains POC-only. Emulator test at API36 does not prove support on older versions or OEM-specific devices.
+- Phase 3 only completes the Android shell and its build/test foundation. Product features such as blocker, app picker, audio handling, Tilawa, completion validator, unlock and timer remain outside this phase.
