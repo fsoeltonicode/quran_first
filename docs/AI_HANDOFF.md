@@ -9,7 +9,9 @@
 **Branch utama:** `main`  
 **Commit merge PR #1:** `092fbc4016ca550f8e0f535e8e27d689cdfce206`  
 **PR fondasi:** [#1 — merged](https://github.com/fsoeltonicode/quran_first/pull/1)  
-**Status proyek:** Fondasi dokumentasi Fase 1–2 selesai. Proposal teknis dan implementation plan Fase 3 disiapkan di branch docs/phase-3-project-foundation-plan; implementasi Android belum dimulai dan menunggu review pemilik.
+**Branch dokumentasi Fase 3:** `docs/phase-3-project-foundation-plan`  
+**PR dokumentasi Fase 3:** [#3 — draft, menunggu review](https://github.com/fsoeltonicode/quran_first/pull/3)  
+**Status proyek:** Fondasi dokumentasi Fase 1–2 selesai. Proposal teknis dan implementation plan Fase 3 telah disiapkan pada branch khusus dan diajukan sebagai draft PR #3; implementasi Android belum dimulai.
 
 ---
 
