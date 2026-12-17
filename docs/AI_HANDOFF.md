@@ -4,12 +4,12 @@
 >
 > Dokumen ini mencatat posisi proyek yang terakhir diverifikasi, keputusan pemilik, seluruh tahapan, checklist beserta alasan/hasil yang diharapkan, dan urutan tindakan selanjutnya. Tujuannya agar pergantian AI tidak mengulang riset, mengubah keputusan yang sudah disepakati, atau mengklaim pekerjaan yang belum dilakukan.
 
-**Snapshot terakhir diverifikasi:** 16 Desember 2026  
+**Snapshot terakhir diverifikasi:** 17 Desember 2026  
 **Repository:** `fsoeltonicode/quran_first`  
 **Branch utama:** `main`  
 **Commit merge PR #1:** `092fbc4016ca550f8e0f535e8e27d689cdfce206`  
 **PR fondasi:** [#1 — merged](https://github.com/fsoeltonicode/quran_first/pull/1)  
-**Status proyek:** Fondasi dokumentasi selesai; implementasi Android belum dimulai.
+**Status proyek:** Fondasi dokumentasi Fase 1–2 selesai. Proposal teknis dan implementation plan Fase 3 disiapkan di branch docs/phase-3-project-foundation-plan; implementasi Android belum dimulai dan menunggu review pemilik.
 
 ---
 
@@ -139,15 +139,15 @@ Sebelum mengubah repository atau memberi saran teknis:
 | AccessibilityService + overlay | POC-ONLY | Uji deteksi, reliability OEM, disclosure, consent, declaration/review Play; jangan mengklaim pasti disetujui. |
 | Package visibility dan pencarian seluruh app | OPEN / policy gate | Mulai dari curated list dan `<queries>` paling terbatas. Teliti apakah pencarian arbitrer butuh cakupan lebih luas dan apakah dapat didistribusikan melalui Play. |
 | Audio Focus / dedicated PAUSE / Notification Listener | POC comparison | Bandingkan opsi pada perangkat nyata. Notification Listener membawa izin sensitif; jangan menambahnya tanpa bukti kebutuhan dan review privasi/policy. |
-| Compose atau Views | OPEN | Jangan meminta pemilik memilih tanpa riset. Bandingkan berdasarkan kebutuhan POC, lifecycle, testability, dan maintenance; gunakan solusi sementara terkecil dan catat keputusan. |
-| Application ID / package name | OPEN | Riset nama yang stabil dan sarankan satu pilihan sebelum APK yang akan dipakai jangka panjang. Jangan menganggap nama sementara sebagai identitas final. |
-| targetSdk | OPEN | Tentukan dengan memeriksa aturan Android/Google Play terkini ketika membuat proyek dan saat release. Jangan menebak angka dari memori. |
+| Compose atau Views | PROPOSED: Compose untuk shell sementara; final toolkit tetap menunggu review pemilik | Riset Android merekomendasikan Compose untuk app baru. Proposal menyarankan hanya untuk shell sementara; ini bukan persetujuan desain visual atau keputusan produksi. |
+| Application ID / package name | OPEN — blocking sebelum identitas aplikasi dibuat | Proposal tidak mengarang domain/package. Pemilik perlu menyediakan atau menyetujui applicationId dan namespace yang stabil sebelum kode dibuat. |
+| targetSdk | PROPOSED: API 36 untuk baseline distribusi saat ini | Per 17 Des 2026, Play mensyaratkan API 36+ untuk app baru/update; recheck sebelum release. Proposal belum menjadikan ini keputusan produksi permanen. |
 | Batas min/max input ayat manual | OPEN | Ajukan rekomendasi berdasar UX dan batas data/engine; jangan menolak input sah tanpa definisi. |
 | Aturan completion validator | OPEN / design required | Definisikan confidence, partial, missed/wrong/repeated words, koreksi diri, noise, timeout, dan retry; buat unit tests sebelum unlock nyata. |
 | Passage lintas surah dan akhir mushaf | OPEN / design required | Tentukan sumber indeks Quran/reference yang tervalidasi dan berlisensi; uji batas surah dan akhir mushaf. |
 | Arti “memorization mode” pada UX | OPEN | Pastikan apakah pengguna membaca teks yang tampil di Quran First, menggunakan mushaf fisik, atau menghafal. Jangan mengasumsikan tanpa uji dan spesifikasi. |
 | Timer saat reboot, force-stop, perubahan jam | OPEN | Rancang strategi tahan perubahan wall clock dan process death; uji lifecycle sebelum produksi. |
-| UI final, navigation, state/DI, persistence | OPEN | Jangan over-engineer atau memutuskan lintas modul tanpa bukti/ADR. |
+| UI toolkit, UI final, navigation, state/DI, persistence | OPEN / sebagian usulan | Compose diusulkan hanya untuk shell sementara; satu modul dan manual DI diusulkan untuk meminimalkan kompleksitas. Persetujuan dan smoke build tetap diperlukan. |
 | Lisensi SDK/model/reference/aset Quran | RELEASE GATE | Audit lisensi tiap komponen yang dipakai; jangan menganggap lisensi model otomatis mencakup teks Quran/reference/audio/aset lain. |
 
 ---
@@ -180,10 +180,14 @@ Status yang digunakan:
   - **Keterangan:** Merge terverifikasi pada 16 Desember 2026. Commit merge/squash: `092fbc4016ca550f8e0f535e8e27d689cdfce206`. Ini hanya merge dokumen, bukan aplikasi.
 
 ### Fase 3 — Android project foundation
-**Status: NEXT — pekerjaan aktif berikutnya**
+**Status: DOKUMENTASI SIAP — menunggu review pemilik; implementasi belum dimulai**
 
-- [ ] Periksa ulang versi Android Gradle Plugin, Gradle, Kotlin plugin, JDK, dan Android SDK yang kompatibel dari dokumentasi resmi saat implementasi.
-  - **Keterangan:** Versi toolchain berubah dari waktu ke waktu. Pilih kombinasi yang saling kompatibel, pin versinya, dan catat sumber/tanggal di `docs/TECHNICAL_EVIDENCE.md`; jangan menebak dari contoh lama.
+- [x] Riset ulang versi Android Gradle Plugin, Gradle, Kotlin plugin, JDK, Android SDK, Android Studio, dan policy target API dari sumber resmi.
+  - **Keterangan:** Riset dicatat di `docs/TECHNICAL_EVIDENCE.md`. Baseline yang diusulkan adalah AGP 8.13.2, Gradle 8.13, KGP/Compose plugin 2.3.10, JDK 17, compileSdk 36, targetSdk 36, dan minSdk 24 POC-only. Kombinasi belum VERIFIED sampai smoke build berhasil.
+- [x] Siapkan proposal teknis Fase 3 di `docs/PHASE_3_TECHNICAL_PROPOSAL.md`.
+  - **Keterangan:** Mencakup matriks kompatibilitas, arsitektur, struktur project, permission baseline, sumber primer, acceptance criteria, risiko, dan keputusan yang menunggu pemilik.
+- [x] Siapkan implementation plan Fase 3 di `docs/PHASE_3_IMPLEMENTATION_PLAN.md`.
+  - **Keterangan:** Mencakup owner gates, work breakdown, cakupan file, test plan, manual checks, dan format laporan penyelesaian. Dokumen ini bukan bukti implementasi.
 - [ ] Buat proyek native Android Kotlin minimal di branch fitur tersendiri.
   - **Keterangan:** Struktur harus benar-benar dapat di-sync/build. Jangan menambahkan fitur blocker, engine, atau permission besar ke shell awal.
 - [ ] Tentukan proposal sementara untuk application ID, minSdk, targetSdk, dan struktur modul.
@@ -197,7 +201,7 @@ Status yang digunakan:
 - [ ] Tambahkan README developer setup dan pembaruan dokumentasi teknis.
   - **Keterangan:** AI baru harus dapat membangun proyek tanpa menebak langkah setup.
 
-**Deliverable fase:** Proyek Android Kotlin minimal yang bisa dibangun dan dijalankan. Belum perlu memiliki fungsi pemblokiran.
+**Deliverable fase:** Proposal dan plan sudah disiapkan untuk review. Deliverable implementasi tetap proyek Android Kotlin minimal yang bisa dibangun, diuji, dan dijalankan. Belum perlu memiliki fungsi pemblokiran.
 
 ### Fase 4 — CI/CD foundation
 **Status: PENDING — kerjakan bersama atau tepat setelah Fase 3**
@@ -375,22 +379,27 @@ Status yang digunakan:
 
 ## 6. Pekerjaan berikutnya — instruksi task aktif
 
-**Task berikutnya: Fase 3 — Android project foundation.**
+**Task aktif: review proposal Fase 3, lalu implementasi Android project foundation setelah keputusan blocker disetujui.**
 
-AI berikutnya harus:
+Dokumen rencana:
+- [PHASE_3_TECHNICAL_PROPOSAL.md](./PHASE_3_TECHNICAL_PROPOSAL.md)
+- [PHASE_3_IMPLEMENTATION_PLAN.md](./PHASE_3_IMPLEMENTATION_PLAN.md)
 
-1. Memverifikasi ulang `main` dan memastikan PR #1 masih menjadi commit fondasi yang sudah tergabung; periksa apakah ada perubahan baru sejak snapshot.
-2. Membaca aturan resmi terkini untuk Android Gradle Plugin, Gradle, Kotlin, JDK, Android SDK, dan kompatibilitas minSdk.
-3. Membuat branch fitur khusus untuk Android shell. Jangan coding di `main`.
-4. Membuat proyek Kotlin paling minimal yang bisa sync/build dan menjalankan satu Activity sederhana. Jangan membangun blocker atau meminta permission sensitif dulu.
-5. Menentukan application ID/targetSdk sebagai proposal dengan alasan. Jangan mengunci identitas permanen atau mengubah minSdk kandidat menjadi klaim dukungan tanpa bukti.
-6. Menambahkan dokumentasi setup, versi toolchain, dan command build yang benar-benar bisa dijalankan.
-7. Menambahkan CI build/lint/test minimal sedini mungkin sehingga PR foundation menghasilkan APK QA.
-8. Menjalankan build dan test; jika environment tidak memungkinkan, laporkan sebagai NOT RUN/BLOCKED dengan alasan, jangan menyebut lulus.
-9. Membuat PR dengan ringkasan, file berubah, command/test dan hasil, risiko, APK QA/SHA-256 bila ada, serta manual test yang perlu dilakukan pemilik.
-10. **Berhenti sebelum merge.** Minta persetujuan pemilik dengan ringkasan bahasa sederhana.
+Sebelum coding:
+1. Review bersama pemilik proposal teknis dan implementation plan pada PR dokumentasi ini.
+2. Dapatkan applicationId/namespace yang disetujui pemilik. Jangan menciptakan identitas permanen sendiri.
+3. Dapatkan persetujuan penggunaan Compose untuk shell sementara, atau pilih alternatif yang disetujui. Persetujuan shell bukan persetujuan desain visual final.
+4. Lakukan smoke build toolchain usulan AGP 8.13.2 / Gradle 8.13 / KGP + Compose plugin 2.3.10 / JDK 17. Jika gagal, perbaiki berdasarkan dokumentasi resmi dan catat bukti sebelum membekukan versi.
+5. Buat branch implementasi terpisah, misalnya feat/android-project-foundation. Jangan memakai branch dokumentasi untuk coding.
+6. Bangun satu modul app dan layar sementara paling sederhana. Jangan menambahkan Tilawa, blocker, AccessibilityService, overlay, microphone, app picker, atau permission sensitif.
+7. Tambahkan unit test, instrumented smoke test, Compose UI test bila toolkit disetujui, lint, dan README developer setup.
+8. Jalankan build/test dan catat status PASS/FAIL/BLOCKED/NOT RUN dengan output aktual. APK hanya boleh dilaporkan jika benar-benar dihasilkan dan SHA-256 diverifikasi.
+9. Perbarui docs/TECHNICAL_EVIDENCE.md, TEST_STRATEGY.md, ROADMAP.md, dan handoff dengan hasil aktual.
+10. Buat PR terhadap main dan berhenti sebelum merge; pemilik harus menyetujui.
 
-**Jangan mulai blocker/AccessibilityService, audio pause, integrasi Tilawa, atau validator pada task shell pertama.** Kerjakan sesuai urutan POC supaya risiko yang mahal diketahui sebelum seluruh aplikasi dibangun.
+**Hal yang belum boleh dianggap diputuskan:** application ID/namespace, Compose sebagai toolkit shell, toolchain final sebelum smoke build, dan dukungan nyata API 24/25.
+
+**Jangan mulai blocker/AccessibilityService, audio pause, integrasi Tilawa, atau validator pada task shell pertama.** Ikuti urutan POC agar risiko paling mahal diketahui sebelum seluruh aplikasi dibangun.
 
 ---
 
