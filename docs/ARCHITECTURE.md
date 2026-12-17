@@ -1,11 +1,11 @@
 # Architecture Baseline — Quran First
 
-**Status:** Logical architecture. Kotlin ACCEPTED; UI toolkit dan desain visual tetap OPEN. Dokumen ini menetapkan tanggung jawab, bukan memaksakan framework UI, DI, database, atau pola tertentu.
+**Status:** Logical architecture. Kotlin ACCEPTED; UI toolkit dan desain visual tetap OPEN. Proposal Fase 3 merekomendasikan Compose hanya untuk shell sementara, menunggu persetujuan pemilik. Dokumen ini menetapkan tanggung jawab, bukan memaksakan framework UI, DI, database, atau pola tertentu.
 
 ## Baseline implementasi yang disetujui
 - Bahasa: Kotlin.
 - UI POC: layar sementara paling sederhana yang cukup untuk membuktikan alur; bukan desain final.
-- UI toolkit (Compose/Views), tema, aset, dan layout final: belum diputuskan.
+- UI toolkit (Compose/Views), tema, aset, dan layout final: belum diputuskan. Jetpack Compose diusulkan untuk shell sementara pada docs/PHASE_3_TECHNICAL_PROPOSAL.md; ini belum menjadi keputusan ACCEPTED dan tidak menyetujui desain visual final.
 - Batas OS kandidat: minSdk API 24 (Android 7.0), POC-ONLY berdasarkan batas SDK Tilawa 2.4.0; belum VERIFIED.
 
 ## Komponen logis
@@ -68,3 +68,12 @@ Jangan pilih otomatis. Buat technical spike dan ADR untuk keputusan lintas modul
 
 ## Gerbang arsitektur produksi
 Freeze produksi setelah blocker POC, Play policy review, audio/microphone lifecycle, Tilawa evaluation, dan privacy/security review selesai.
+
+
+## Phase 3 project foundation proposal
+
+Proposal dan implementation plan Fase 3 tersedia di:
+- docs/PHASE_3_TECHNICAL_PROPOSAL.md
+- docs/PHASE_3_IMPLEMENTATION_PLAN.md
+
+Usulan toolchain konservatif: AGP 8.13.2, Gradle 8.13, Kotlin Gradle Plugin/Compose compiler plugin 2.3.10, JDK 17, compileSdk 36, targetSdk 36, dan minSdk 24 sebagai kandidat POC-only. Kombinasi ini masih harus lulus smoke build sebelum diberi status VERIFIED. Application ID/namespace dan penggunaan Compose masih menunggu persetujuan pemilik. Fase 3 dimulai dengan satu modul app; jangan menambahkan engine Tilawa atau permission sensitif ke shell kosong.
