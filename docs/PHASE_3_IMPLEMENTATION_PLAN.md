@@ -1,6 +1,6 @@
 # Phase 3 Implementation Plan — Android Project Foundation
 
-**Status:** PROPOSED PLAN — no application code has been written  
+**Status:** OWNER-APPROVED PLAN — no application code has been written yet  
 **Prepared:** 17 December 2026  
 **Technical proposal:** [PHASE_3_TECHNICAL_PROPOSAL.md](./PHASE_3_TECHNICAL_PROPOSAL.md)  
 **Planned implementation branch:** feat/android-project-foundation (create only after proposal review)  
@@ -14,12 +14,12 @@ Turn the documentation-only repository into a minimal Android Kotlin project tha
 
 | Gate | Required input / evidence | State |
 |---|---|---|
-| G0.1 — Review technical proposal | Owner reviews toolchain, module, architecture and scope proposal | WAITING OWNER REVIEW |
+| G0.1 — Review technical proposal | Owner reviewed and accepted the Phase 3 direction, scope and implementation plan on 17 Dec 2026 | DONE — OWNER APPROVED |
 | G0.2 — Application identity | Use `com.agasmus.quranfirst` for applicationId and namespace | ACCEPTED BY OWNER; implementation must apply consistently |
-| G0.3 — Temporary UI toolkit | Owner accepts Compose for shell, or asks for an alternative | OPEN / BLOCKING IF COMPOSE IS USED |
+| G0.3 — Temporary UI toolkit | Compose is approved for the temporary shell only; final visual design remains open | ACCEPTED BY OWNER |
 | G0.4 — Toolchain compatibility | AGP 8.13.2 + Gradle 8.13 + KGP/Compose plugin 2.3.10 + JDK17 smoke build succeeds | NOT RUN |
-| G0.5 — min/target SDK acknowledgement | API24 remains POC-ONLY; targetSdk36 is a current distribution proposal to recheck on release | PROPOSED |
-| G0.6 — Scope freeze | No sensitive permissions or later-phase features enter shell PR | REQUIRED |
+| G0.5 — min/target SDK acknowledgement | API24 remains POC-ONLY; compileSdk36 and targetSdk36 are the accepted Phase 3 baseline; recheck target API policy before release | ACCEPTED WITH POC / RELEASE GATES |
+| G0.6 — Scope freeze | Initial shell has no sensitive permissions and excludes later-phase features | ACCEPTED BY OWNER |
 
 The owner has selected `com.agasmus.quranfirst`. Use this exact value for applicationId and namespace. Do not substitute or invent another identifier. Changing applicationId after publication creates a different Play app.
 
@@ -60,7 +60,7 @@ Expected output: a clean Gradle sync and debug APK.
 
 **Goal:** Confirm Android startup and basic UI rendering.
 
-Tasks (only after Compose approval):
+Tasks (Compose is already approved for the temporary shell):
 - [ ] Add a single MainActivity hosting one temporary Compose screen.
 - [ ] Show a simple Quran First title and short placeholder text; no final design treatment.
 - [ ] Add one basic interaction (for example a button that changes local UI state) so UI test assertions have behavior to verify.
@@ -87,7 +87,7 @@ Expected output: clear separation without over-architecture.
 Tasks:
 - [ ] Add at least one meaningful local unit test.
 - [ ] Add AndroidX instrumentation test runner and one startup/screen smoke test.
-- [ ] If Compose is approved, add a Compose UI test that asserts placeholder content and sample interaction using semantics.
+- [ ] Add a Compose UI test that asserts placeholder content and sample interaction using semantics.
 - [ ] Keep test fixtures synthetic and free of personal information/audio.
 - [ ] Confirm test tasks are discoverable via Gradle.
 
@@ -198,8 +198,8 @@ The shell test does not establish API24/25 support for Tilawa, Accessibility, Au
 
 | Risk | Severity | Prevention / response |
 |---|---|---|
-| App ID is not approved | High | Stop before fixing a long-lived identifier; ask owner |
-| Compose is not approved | Medium | Do not implement Compose shell until owner accepts toolkit proposal |
+| App ID accidentally changed | High | Use the owner-approved `com.agasmus.quranfirst` exactly for applicationId and namespace |
+| Temporary UI mistaken for final design | Medium | Use Compose only for the approved temporary shell; final design remains open |
 | Build plugin incompatibility | Medium | Run P3-01 smoke build first; select supported versions based on official matrices |
 | AGP 9.6 / stable IDE mismatch | Medium | Keep it as alternative; do not choose without IDE and build verification |
 | API24 assumed universally supported | High | Keep POC-only; later test API24/25 devices and raise minSdk if necessary |
@@ -211,7 +211,7 @@ The shell test does not establish API24/25 support for Tilawa, Accessibility, Au
 ## 8. Review checklist before opening implementation PR
 
 - [x] Owner has approved applicationId/namespace `com.agasmus.quranfirst`; verify the exact value is applied consistently in project configuration.
-- [ ] Owner approves Compose as temporary shell UI toolkit or decides an alternative.
+- [x] Owner has approved Compose for the temporary shell only; final visual design remains open.
 - [ ] Toolchain spike has a recorded result.
 - [ ] Scope matches Phase 3 and no later-phase feature has slipped in.
 - [ ] Tests are added and actual outputs inspected.
@@ -245,4 +245,4 @@ The shell test does not establish API24/25 support for Tilawa, Accessibility, Au
 
 ---
 
-**Plan status:** PROPOSED. Start implementation only after owner review of the technical proposal and resolution of the blocking identity/UI decisions.
+**Plan status:** OWNER-APPROVED. Implementation may start in a separate feature branch within the agreed scope. Toolchain smoke build, actual app build, automated tests, and device checks remain to be performed; no completion is claimed.
