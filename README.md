@@ -28,7 +28,7 @@ Quran First adalah aplikasi Android untuk membantu pengguna mendahulukan tilawah
 - docs/TEMPLATES.md — template feature spec, implementation plan, ADR, bug.
 
 ## Status repository
-Snapshot 17 Desember 2026: fondasi dokumentasi sudah digabung ke main melalui PR #1 (squash commit `092fbc4016ca550f8e0f535e8e27d689cdfce206`). Fondasi ini belum merupakan aplikasi. Branch dokumentasi Fase 3 menambahkan proposal teknis dan implementation plan; belum ada kode Android, konfigurasi Gradle, automated tests, GitHub Actions workflow, atau APK. **Gunakan docs/AI_HANDOFF.md sebagai sumber status operasional dan periksa GitHub untuk kondisi terbaru sebelum bekerja.**
+Snapshot 17 Desember 2026: fondasi dokumentasi sudah digabung ke main melalui PR #1 (squash commit `092fbc4016ca550f8e0f535e8e27d689cdfce206`). Rencana fondasi Fase 3 sudah direview dan disetujui pemilik pada branch dokumentasi khusus; belum ada kode Android, konfigurasi Gradle, automated tests, GitHub Actions workflow, atau APK. **Gunakan docs/AI_HANDOFF.md sebagai sumber status operasional dan periksa GitHub untuk kondisi terbaru sebelum bekerja.**
 
 ## Aturan perubahan
 Perubahan dilakukan pada branch terfokus dan diajukan melalui pull request. Setiap PR melaporkan file yang berubah, perintah/test yang benar-benar dijalankan, keterbatasan, dan APK QA jika build berhasil. Penggabungan ke branch utama menunggu persetujuan pemilik.
