@@ -6,7 +6,7 @@ Fase selesai bila exit criteria dibuktikan dan deliverable diterima pemilik.
 |---|---|---|
 | 1. Baseline audit | Akses, repo, files, branches, commits, build/test/CI state. | Selesai 16 Des 2026: repo kosong. |
 | 2. Documentation foundation | Brief, agent rules, requirements, architecture, keputusan, technical evidence, product research audit, workflow, QA, templates. | Dokumentasi dan audit riset tersedia; keputusan owner, hipotesis, risiko policy, serta gerbang POC terpisah jelas. |
-| 3. Android project foundation | Minimal Kotlin app, build config, proposal package ID, conventions; UI sementara sederhana. | Build/install pada baseline device; test runnable; tidak mengunci desain visual final. |
+| 3. Android project foundation | Proposal teknis dan implementation plan; minimal Kotlin app, build config, proposal package ID, conventions; UI sementara sederhana. | Dokumen proposal direview; app ID dan toolkit sementara disetujui; toolchain lulus smoke build; app dapat build/install pada baseline device; test runnable; tidak mengunci desain visual final. |
 | 4. CI/CD foundation | GitHub Actions build/lint/unit tests/artifact; PR workflow dan repository protection. | PR checks jalan; APK QA dapat diunduh/ditelusuri. |
 | 5. Baseline APK | Build/test app shell minimal. | Pemilik konfirmasi startup/basic navigation. |
 | 6. Blocker spike | Policy/visibility feasibility first, then Accessibility event, package detection, overlay, Activity transition. | Ada jalur policy yang layak; device report; disclosure/consent dirancang; API 24/25 diuji bila kandidat minimum dipertahankan. |
@@ -27,3 +27,8 @@ POC dilakukan sebelum integrasi penuh. Mulai dari API 24/25 karena SDK Tilawa 2.
 - Verifikasi exact Tilawa API dan Full tier sebelum UX final.
 - Jangan finalisasi unlock sebelum semantik produk disetujui.
 - Jangan rilis sebelum Accessibility policy, disclosure, consent, permission, licenses, dan privacy review selesai.
+
+
+## Phase 3 preparation gate
+
+Proposal teknis dan implementation plan telah disiapkan pada docs/PHASE_3_TECHNICAL_PROPOSAL.md dan docs/PHASE_3_IMPLEMENTATION_PLAN.md. Dokumen ini bukan bukti bahwa aplikasi telah dibuat. Sebelum coding: pemilik perlu meninjau application ID/namespace dan usulan Compose untuk shell sementara; kombinasi AGP 8.13.2 / Gradle 8.13 / KGP 2.3.10 / JDK 17 harus lulus smoke build. minSdk API 24 tetap POC-ONLY; targetSdk API 36 adalah proposal berdasarkan kebijakan Google Play yang berlaku pada 17 Desember 2026 dan harus diperiksa ulang sebelum rilis. Tidak boleh ada integrasi Tilawa atau permission sensitif pada shell Phase 3.
