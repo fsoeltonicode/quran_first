@@ -27,7 +27,7 @@ This proposal defines a small, reproducible, buildable, and testable native Andr
 | Architecture | Small layered structure; UI/data separation; UDF | PROPOSED |
 | Dependency injection | Manual constructor injection initially | PROPOSED; avoid a framework until complexity requires it |
 | Persistence | No persistence dependency in an empty shell; evaluate DataStore when settings are implemented | PROPOSED |
-| App identity | Application ID and namespace | OPEN — owner approval required |
+| App identity | `com.agasmus.quranfirst` for applicationId and namespace | ACCEPTED — selected by owner on 17 Dec 2026 |
 | Tilawa dependency | Do not add to the Phase 3 shell | Later POC/integration phase |
 
 The version set is deliberately conservative. It is closer to the Android build generation used by the pinned Tilawa Android 2.4.0 example than adopting the newest AGP immediately. The exact combination must pass a real Gradle sync/build smoke test before any version is marked VERIFIED.
@@ -73,7 +73,7 @@ AGP 9.6.0 is still a preview candidate as of this proposal date: the Android Gra
 | minSdk | 24 | Tilawa Android SDK v2.4.0 sets minSdk 24 due to ONNX Runtime Android floor; API 24/25 still require device validation | POC-ONLY |
 | Java source/target | 17 | Matches pinned Tilawa Android SDK/example and AGP requirement | PROPOSED |
 | Tilawa Android SDK | 2.4.0 | Upstream labels native Android SDK Experimental; v2.4.0 module has compileSdk 36, minSdk 24, Java 17 | Later POC; not included in shell |
-| Application ID / namespace | Unassigned | Android recommends explicitly defining applicationId and keeping it stable; changing it after publication means a different Play app | OWNER DECISION OPEN |
+| Application ID / namespace | `com.agasmus.quranfirst` | Selected by owner; use consistently for applicationId and namespace. Changing applicationId after publication means a different Play app | ACCEPTED; implementation must apply consistently |
 
 ### Why AGP 8.13.2 is proposed over AGP 9.6.0
 
@@ -102,7 +102,7 @@ Use one application module initially. Separate responsibilities by Kotlin packag
     app/
       src/
         main/
-          java/<owner-approved-package>/
+          java/com/agasmus/quranfirst/
             MainActivity.kt
             ui/
               app/
@@ -145,7 +145,7 @@ Use one application module initially. Separate responsibilities by Kotlin packag
 4. Pin Gradle Wrapper distribution URL. Add distributionSha256Sum using the official checksum for the exact selected distribution; do not guess or copy a checksum from another release.
 5. Keep local.properties out of version control. Do not commit local SDK paths, credentials, signing keys, or build outputs.
 6. Use google() and mavenCentral() as required repositories; avoid adding repositories for unused libraries.
-7. Define namespace and applicationId explicitly once the owner approves the identifier. Keep them aligned initially unless a documented reason says otherwise.
+7. Set namespace and applicationId to the owner-approved `com.agasmus.quranfirst`; keep them aligned initially unless a documented reason says otherwise.
 8. Configure Java/Kotlin bytecode target consistently at 17.
 9. Keep debug and release build types; no product flavors until a real distribution variant is required.
 10. Set AndroidJUnitRunner and keep local tests in src/test, device tests in src/androidTest.
@@ -222,7 +222,7 @@ For every command report PASS / FAIL / BLOCKED / NOT RUN. Attach logs or test re
 
 Phase 3 can be proposed as complete only when all applicable criteria are evidenced:
 
-- [ ] Owner-approved application ID and namespace are recorded before establishing a long-lived app identity.
+- [x] Owner-approved application ID and namespace `com.agasmus.quranfirst` are recorded; implementation must use this exact value consistently.
 - [ ] Owner accepts or rejects the proposed Compose temporary-shell toolkit; no visual design is implied.
 - [ ] Android Studio/AGP/Gradle/Kotlin/JDK/SDK combination is pinned and a clean Gradle sync/build succeeds.
 - [ ] The project contains one minimal native Android application module and a launchable Activity.
@@ -238,7 +238,7 @@ Phase 3 can be proposed as complete only when all applicable criteria are eviden
 
 ## 11. Decisions and approvals still required
 
-1. Application ID / namespace: OPEN. The owner should provide or approve the stable identifier before it is embedded in the project. Android cautions that changing applicationId after publication creates a different Play app.
+1. Application ID / namespace: ACCEPTED — `com.agasmus.quranfirst`, selected by the owner on 17 December 2026. Use this exact value for applicationId and namespace. Android cautions that changing applicationId after publication creates a different Play app.
 2. Temporary UI toolkit: Compose is proposed for the shell based on current Android guidance; the decision register leaves UI toolkit open. Owner review is needed before implementation.
 3. Toolchain candidate: approve the conservative AGP 8.13.2 / Gradle 8.13 / KGP 2.3.10 / JDK 17 proposal after a smoke build. Exact versions must not be marked VERIFIED until the build executes.
 4. minSdk: keep API 24 as POC-ONLY; no promise of API 24 device compatibility.
@@ -250,7 +250,7 @@ Phase 3 can be proposed as complete only when all applicable criteria are eviden
 | Risk | Impact | Mitigation |
 |---|---|---|
 | Toolchain/IDE mismatch | Sync or build failure | Prefer AGP 8.13 generation aligned with pinned Tilawa example; smoke-test with stable Android Studio; record exact versions |
-| Application ID chosen prematurely | App identity/store migration risk | Require owner-approved identifier before project identity is set |
+| Application ID inconsistency or accidental change | App identity/store migration risk | Use `com.agasmus.quranfirst` consistently for applicationId and namespace; do not change applicationId after publication |
 | Treating minSdk as compatibility proof | Older devices may fail at runtime | Keep POC-only; test API 24/25 and raise minimum if required |
 | Excessive architecture/dependencies | More maintenance and build risk | Single module, package separation, minimal plugins and libraries |
 | Premature sensitive permissions | Privacy, policy and user-trust risk | Empty shell requests no sensitive/special permissions |
