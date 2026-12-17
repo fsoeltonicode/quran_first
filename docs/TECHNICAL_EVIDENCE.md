@@ -184,18 +184,18 @@ DOCUMENTED = upstream menyatakan; POC REQUIRED = butuh eksperimen; DEVICE VERIFI
 
 This section records the research supporting the Phase 3 proposal. It does not mean a Quran First Gradle project has been created, synced, built, or device-tested.
 
-### Conservative baseline proposed for Phase 3
+### Owner-approved Phase 3 baseline for compatibility smoke test
 
 | Component | Proposed version/value | Evidence | Status |
 |---|---|---|---|
 | Android Studio | Rabbit 3 stable or later stable with compatible AGP | Current compatibility page lists Rabbit 3 (2026.2.3) for AGP 7.1–9.5 | DOCUMENTED; local IDE not checked |
-| Android Gradle Plugin | 8.13.2 | AGP 8.13 compatibility: Gradle 8.13, JDK 17, max API 36.1; 8.13.2 includes R8 Kotlin 2.3 support | PROPOSED |
-| Gradle Wrapper | 8.13 | Minimum/default for AGP 8.13 | PROPOSED; wrapper not present |
-| Kotlin Gradle Plugin | 2.3.10 | Kotlin compatibility table covers Gradle 7.6.3–9.0 and AGP 8.2.2–9.0, which includes proposed Gradle 8.13 / AGP 8.13.2 | PROPOSED |
-| Kotlin Compose compiler plugin | 2.3.10 | Kotlin's Compose compiler Gradle plugin should align to the Kotlin version; actual sync/build is required | PROPOSED |
+| Android Gradle Plugin | 8.13.2 | AGP 8.13 compatibility: Gradle 8.13, JDK 17, max API 36.1; 8.13.2 includes R8 Kotlin 2.3 support | OWNER-APPROVED FOR SMOKE TEST; NOT VERIFIED |
+| Gradle Wrapper | 8.13 | Minimum/default for AGP 8.13 | OWNER-APPROVED FOR SMOKE TEST; wrapper not present |
+| Kotlin Gradle Plugin | 2.3.10 | Kotlin compatibility table covers Gradle 7.6.3–9.0 and AGP 8.2.2–9.0, which includes proposed Gradle 8.13 / AGP 8.13.2 | OWNER-APPROVED FOR SMOKE TEST; NOT VERIFIED |
+| Kotlin Compose compiler plugin | 2.3.10 | Kotlin's Compose compiler Gradle plugin should align to the Kotlin version; actual sync/build is required | OWNER-APPROVED FOR SMOKE TEST; NOT VERIFIED |
 | JDK | 17 | AGP 8.13 requires/defaults JDK 17 | DOCUMENTED |
-| compileSdk | 36 | AGP 8.13 supports up to API 36.1; Tilawa v2.4.0 example uses compileSdk 36 | PROPOSED |
-| targetSdk | 36 | Google Play policy page says new apps and updates must target API 36+ from 31 Aug 2026 | POLICY CHECKED 17 Dec 2026; revisit before release |
+| compileSdk | 36 | AGP 8.13 supports up to API 36.1; Tilawa v2.4.0 example uses compileSdk 36 | OWNER-APPROVED PHASE 3 BASELINE; build required |
+| targetSdk | 36 | Google Play policy page says new apps and updates must target API 36+ from 31 Aug 2026 | OWNER-APPROVED CURRENT BASELINE; policy recheck before release |
 | minSdk | 24 | Pinned Tilawa SDK v2.4.0 uses minSdk 24 due to ONNX Runtime Android floor | POC-ONLY; device behavior not verified |
 
 ### Reasons for preferring AGP 8.13.2 for the first project shell
@@ -206,7 +206,7 @@ This section records the research supporting the Phase 3 proposal. It does not m
 4. Android Studio's currently published Rabbit 3 stable compatibility table has AGP 9.5 as its upper listed release. AGP 9.6 is not listed as supported by that stable IDE release at the time of this check.
 5. Android Gradle plugin API reference currently lists 9.5.3 as Current Release and 9.6.0-rc01 as Preview. AGP 9.6 release notes specify Gradle 9.9.3 and built-in Kotlin defaulting to KGP 2.5.0. Kotlin's compatibility table lists KGP 2.5.0 fully supported only through Gradle 9.8.1 and AGP 9.4.1; therefore the exact AGP 9.6 / Gradle 9.9.3 / default KGP 2.5.0 tuple is not established by that table. Treat AGP 9.6 as a preview experiment requiring matching preview IDE/toolchain, not as the stable Phase 3 baseline.
 
-This is a proposal. Neither AGP 8.13.2 nor the complete version tuple is VERIFIED until a clean Gradle sync/build succeeds in the actual Quran First repository.
+The owner approved this version tuple for the first compatibility smoke test. Neither AGP 8.13.2 nor the complete version tuple is VERIFIED until a clean Gradle sync/build succeeds in the actual Quran First repository.
 
 ### SDK semantics and distribution policy
 
@@ -217,16 +217,16 @@ This is a proposal. Neither AGP 8.13.2 nor the complete version tuple is VERIFIE
 
 API 24 / Android 7.0 remains a candidate only because of the Tilawa dependency floor. API 24/25 must later be tested for the complete POC. Do not claim device support from dependency metadata or compilation alone.
 
-### Architecture, build, and test practices proposed
+### Owner-approved architecture, build, and test direction
 
 - Official Android architecture guidance recommends a layered architecture, a clear data/UI boundary, repository access to data sources, coroutines/flows, UDF, lifecycle-aware UI state collection, and Compose for new apps.
 - Domain layer is recommended for larger apps/reused complex logic, not required by default for a small shell.
 - Android recommends single-Activity apps and screen-level ViewModels where they add value.
-- Keep one app module initially; use packages for logical separation and avoid empty abstractions.
+- Keep one app module initially; use packages for logical separation and avoid empty abstractions (owner-approved).
 - Use Gradle Kotlin DSL and a Version Catalog for pinned dependency/plugin versions.
 - Pin the Gradle Wrapper distribution and validate its SHA-256 checksum; do not commit local.properties.
 - Local JVM tests belong in src/test; device/emulator instrumented tests belong in src/androidTest; Compose UI tests use Compose semantics.
-- Phase 3 shell should have no Accessibility, microphone, broad package visibility, notification listener, overlay, or foreground-service permissions.
+- Phase 3 shell should have no Accessibility, microphone, broad package visibility, notification listener, overlay, or foreground-service permissions (owner-approved least-privilege baseline).
 
 ### Primary sources
 
