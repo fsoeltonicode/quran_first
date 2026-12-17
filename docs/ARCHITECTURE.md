@@ -1,11 +1,11 @@
 # Architecture Baseline — Quran First
 
-**Status:** Logical architecture. Kotlin ACCEPTED; UI toolkit dan desain visual tetap OPEN. Proposal Fase 3 merekomendasikan Compose hanya untuk shell sementara, menunggu persetujuan pemilik. Dokumen ini menetapkan tanggung jawab, bukan memaksakan framework UI, DI, database, atau pola tertentu.
+**Status:** Logical architecture. Kotlin ACCEPTED; Compose ACCEPTED hanya untuk shell sementara; desain visual final tetap OPEN. Dokumen ini menetapkan tanggung jawab, bukan memaksakan framework UI, DI, database, atau pola tertentu.
 
 ## Baseline implementasi yang disetujui
 - Bahasa: Kotlin.
 - UI POC: layar sementara paling sederhana yang cukup untuk membuktikan alur; bukan desain final.
-- UI toolkit (Compose/Views), tema, aset, dan layout final: belum diputuskan. Jetpack Compose diusulkan untuk shell sementara pada docs/PHASE_3_TECHNICAL_PROPOSAL.md; ini belum menjadi keputusan ACCEPTED dan tidak menyetujui desain visual final.
+- UI toolkit untuk shell: Jetpack Compose ACCEPTED. Tema, aset, layout final, dan visual produksi: tetap OPEN dan memerlukan keputusan desain terpisah.
 - Batas OS kandidat: minSdk API 24 (Android 7.0), POC-ONLY berdasarkan batas SDK Tilawa 2.4.0; belum VERIFIED.
 
 ## Komponen logis
@@ -62,7 +62,7 @@ Rancang dan uji service dicabut, event berulang, overlay gagal, process death, H
 Fail-safe: jangan unlock dari hasil tidak diketahui; perangkat tetap dapat digunakan dan pengguna dapat keluar/menonaktifkan perlindungan.
 
 ## Masih terbuka
-Compose/Views (Compose diusulkan hanya untuk shell sementara, menunggu owner approval); pola state; DI; persistence; navigation; package/module layout; targetSdk (API 36 diusulkan, belum ACCEPTED); app picker/Package Visibility; mekanisme membuka Activity dari overlay; kebutuhan foreground service; verifikasi minSdk API 24 melalui POC; desain visual; process-death/reboot semantics.
+pola state; DI framework; persistence; navigation; detail package/module; targetSdk policy saat release; app picker/Package Visibility; mekanisme membuka Activity dari overlay; kebutuhan foreground service; verifikasi minSdk API 24 melalui POC; desain visual; process-death/reboot semantics.
 
 Jangan pilih otomatis. Buat technical spike dan ADR untuk keputusan lintas modul.
 
@@ -76,4 +76,4 @@ Proposal dan implementation plan Fase 3 tersedia di:
 - docs/PHASE_3_TECHNICAL_PROPOSAL.md
 - docs/PHASE_3_IMPLEMENTATION_PLAN.md
 
-Usulan toolchain konservatif: AGP 8.13.2, Gradle 8.13, Kotlin Gradle Plugin/Compose compiler plugin 2.3.10, JDK 17, compileSdk 36, targetSdk 36, dan minSdk 24 sebagai kandidat POC-only. Kombinasi ini masih harus lulus smoke build sebelum diberi status VERIFIED. Application ID/namespace telah disetujui sebagai `com.agasmus.quranfirst`; penggunaan Compose untuk shell sementara juga telah disetujui. Desain visual final tetap terbuka. Fase 3 dimulai dengan satu modul app; jangan menambahkan engine Tilawa atau permission sensitif ke shell kosong.
+Baseline Fase 3 yang disetujui: AGP 8.13.2, Gradle 8.13, KGP/Compose compiler plugin 2.3.10, JDK 17, compileSdk 36, targetSdk 36, dan minSdk 24 sebagai kandidat POC-only. Toolchain masih harus lulus smoke build sebelum diberi status VERIFIED. Application ID/namespace `com.agasmus.quranfirst` dan Compose untuk shell sementara telah disetujui pemilik. Desain visual final tetap terbuka. Fase 3 dimulai dengan satu modul app; jangan menambahkan engine Tilawa atau permission sensitif ke shell kosong.
