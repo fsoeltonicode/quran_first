@@ -44,7 +44,7 @@ Indeks status keputusan. Alasan, alternatif, konsekuensi, dan trigger peninjauan
 | D-020 | Tiap fitur punya test evidence dan APK QA bila build berhasil. | ACCEPTED WORKFLOW | APK ditautkan ke commit/run SHA. |
 
 ## OPEN — jangan diasumsikan
-Application ID; targetSdk; UI toolkit (Compose/Views), state/DI/persistence/navigation; desain visual final; cara teknis pencarian aplikasi lain dan kebutuhan Package Visibility/izin luas (POC/policy review); daftar final aplikasi rekomendasi; reboot/force-stop/time-change; interruption recovery; completion thresholds/self-correction; Audio Focus fallback UX; statistics/retention; kebutuhan RAM/perangkat minimum. minSdk API 24 masih POC-ONLY sampai lolos uji; lisensi SDK/model/reference/Quran assets; eligibility AccessibilityService untuk Play Store.
+Application ID/namespace (OPEN); targetSdk (API 36 diusulkan, belum ACCEPTED); UI toolkit (Compose diusulkan hanya untuk shell sementara, menunggu owner approval), state/DI/persistence/navigation; desain visual final; cara teknis pencarian aplikasi lain dan kebutuhan Package Visibility/izin luas (POC/policy review); daftar final aplikasi rekomendasi; reboot/force-stop/time-change; interruption recovery; completion thresholds/self-correction; Audio Focus fallback UX; statistics/retention; kebutuhan RAM/perangkat minimum. minSdk API 24 masih POC-ONLY sampai lolos uji; lisensi SDK/model/reference/Quran assets; eligibility AccessibilityService untuk Play Store.
 
 ## Mengubah keputusan
 Ajukan opsi, evidence, biaya migrasi, risiko, dan dampak pengguna. Buat ADR baru yang mengganti keputusan lama. Tandai keputusan lama SUPERSEDED. Persetujuan pemilik wajib untuk perubahan produk, permission, privasi, atau arsitektur lintas modul.
