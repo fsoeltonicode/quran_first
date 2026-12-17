@@ -62,7 +62,7 @@ Rancang dan uji service dicabut, event berulang, overlay gagal, process death, H
 Fail-safe: jangan unlock dari hasil tidak diketahui; perangkat tetap dapat digunakan dan pengguna dapat keluar/menonaktifkan perlindungan.
 
 ## Masih terbuka
-Compose/Views; pola state; DI; persistence; navigation; package/module layout; app picker/Package Visibility; mekanisme membuka Activity dari overlay; kebutuhan foreground service; targetSdk; verifikasi minSdk API 24 melalui POC; desain visual; process-death/reboot semantics.
+Compose/Views (Compose diusulkan hanya untuk shell sementara, menunggu owner approval); pola state; DI; persistence; navigation; package/module layout; application ID/namespace; targetSdk (API 36 diusulkan, belum ACCEPTED); app picker/Package Visibility; mekanisme membuka Activity dari overlay; kebutuhan foreground service; verifikasi minSdk API 24 melalui POC; desain visual; process-death/reboot semantics.
 
 Jangan pilih otomatis. Buat technical spike dan ADR untuk keputusan lintas modul.
 
