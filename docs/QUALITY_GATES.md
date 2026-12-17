@@ -12,6 +12,14 @@ Status hijau tanpa bukti tidak cukup.
 - [ ] API/library claims punya sumber dan versi.
 - [ ] File, risiko, dan test diidentifikasi.
 
+## Gate 0.25 — Phase 3 project foundation approval
+- [ ] PHASE_3_TECHNICAL_PROPOSAL.md and PHASE_3_IMPLEMENTATION_PLAN.md are reviewed.
+- [ ] Application ID/namespace is approved by the owner before it is fixed in source.
+- [ ] Compose is accepted for the temporary shell, or an alternative UI toolkit is chosen; final visual design remains OPEN.
+- [ ] AGP/Gradle/Kotlin/JDK tuple is pinned only after a clean compatibility smoke build.
+- [ ] API 24 remains POC-ONLY and targetSdk policy is rechecked before release.
+- [ ] Phase 3 shell scope excludes Accessibility, overlay, microphone, broad package visibility, Notification Listener, Tilawa runtime, and blocker logic.
+
 ## Gate 0.5 — Minimum Android + technical POC
 - [ ] minSdk kandidat bersumber dari dependency yang dipin; saat ini API 24 berdasarkan Tilawa Android 2.4.0 / ONNX Runtime Android.
 - [ ] Build/install dan init Tilawa Full diuji pada API 24/25 (emulator untuk smoke test; HP nyata wajib untuk mic, audio, dan OEM behavior).
