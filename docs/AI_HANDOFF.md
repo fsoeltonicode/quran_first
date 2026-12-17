@@ -508,3 +508,17 @@ Setiap laporan kemajuan/PR harus menyebut:
 | PR Fase 3 | OPEN/DRAFT — [PR #4](https://github.com/fsoeltonicode/quran_first/pull/4), NOT MERGED |
 
 Branch utama `main` tidak diubah. Implementasi berada di `feat/android-project-foundation`; merge tetap menunggu persetujuan eksplisit pemilik.
+
+## Latest verification update — 17 December 2026 (supersedes earlier pending emulator snapshots)
+
+**Current Phase 3 CI result: PASS.** The latest Android app validation is [GitHub Actions run #50062895423](https://github.com/fsoeltonicode/quran_first/actions/runs/50062895423), on PR branch commit 51ede08a35a7f00f1e42c9fa35603f485919d4f0.
+
+- The original emulator failure was infrastructure-related: the hosted runner had no hardware CPU accelerator, so the Android emulator could not boot with acceleration disabled. It was not a failure in the app UI assertions.
+- The workflow was updated with ANDROID_I_WANT_MY_TCG=yes to enable the emulator's software CPU fallback and a longer boot timeout.
+- Android 36 emulator booted successfully (runner log: “Boot completed in 717785 ms”).
+- :app:connectedDebugAndroidTest: PASS — 2 tests started, 2/2 completed, 0 skipped, 0 failed; Gradle reported BUILD SUCCESSFUL.
+- The same run also passed build, JVM unit tests, lint, merged manifest audit, APK checksum and artifact upload.
+- Toolchain smoke workflow also PASS: [run #50062895460](https://github.com/fsoeltonicode/quran_first/actions/runs/50062895460).
+- QA APK artifact ID: 17121511550; instrumented test result artifact ID: 17123425860, from run #50062895423.
+
+**Remaining owner/device gates:** physical Android handset test remains NOT RUN. PR #4 remains OPEN/DRAFT and is not merged; main remains unchanged. Do not merge without explicit owner approval. Phase 3 covers only the Android project shell, not the blocker/Tilawa/validator/timer product features.
