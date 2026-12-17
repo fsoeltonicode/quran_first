@@ -14,7 +14,7 @@ Status hijau tanpa bukti tidak cukup.
 
 ## Gate 0.25 — Phase 3 project foundation approval
 - [ ] PHASE_3_TECHNICAL_PROPOSAL.md and PHASE_3_IMPLEMENTATION_PLAN.md are reviewed.
-- [ ] Application ID/namespace is approved by the owner before it is fixed in source.
+- [x] Owner selected `com.agasmus.quranfirst`; implementation must use it consistently for applicationId and namespace.
 - [ ] Compose is accepted for the temporary shell, or an alternative UI toolkit is chosen; final visual design remains OPEN.
 - [ ] AGP/Gradle/Kotlin/JDK tuple is pinned only after a clean compatibility smoke build.
 - [ ] API 24 remains POC-ONLY and targetSdk policy is rechecked before release.
