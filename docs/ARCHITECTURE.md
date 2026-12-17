@@ -62,7 +62,7 @@ Rancang dan uji service dicabut, event berulang, overlay gagal, process death, H
 Fail-safe: jangan unlock dari hasil tidak diketahui; perangkat tetap dapat digunakan dan pengguna dapat keluar/menonaktifkan perlindungan.
 
 ## Masih terbuka
-Compose/Views (Compose diusulkan hanya untuk shell sementara, menunggu owner approval); pola state; DI; persistence; navigation; package/module layout; application ID/namespace; targetSdk (API 36 diusulkan, belum ACCEPTED); app picker/Package Visibility; mekanisme membuka Activity dari overlay; kebutuhan foreground service; verifikasi minSdk API 24 melalui POC; desain visual; process-death/reboot semantics.
+Compose/Views (Compose diusulkan hanya untuk shell sementara, menunggu owner approval); pola state; DI; persistence; navigation; package/module layout; targetSdk (API 36 diusulkan, belum ACCEPTED); app picker/Package Visibility; mekanisme membuka Activity dari overlay; kebutuhan foreground service; verifikasi minSdk API 24 melalui POC; desain visual; process-death/reboot semantics.
 
 Jangan pilih otomatis. Buat technical spike dan ADR untuk keputusan lintas modul.
 
@@ -76,4 +76,4 @@ Proposal dan implementation plan Fase 3 tersedia di:
 - docs/PHASE_3_TECHNICAL_PROPOSAL.md
 - docs/PHASE_3_IMPLEMENTATION_PLAN.md
 
-Usulan toolchain konservatif: AGP 8.13.2, Gradle 8.13, Kotlin Gradle Plugin/Compose compiler plugin 2.3.10, JDK 17, compileSdk 36, targetSdk 36, dan minSdk 24 sebagai kandidat POC-only. Kombinasi ini masih harus lulus smoke build sebelum diberi status VERIFIED. Application ID/namespace dan penggunaan Compose masih menunggu persetujuan pemilik. Fase 3 dimulai dengan satu modul app; jangan menambahkan engine Tilawa atau permission sensitif ke shell kosong.
+Usulan toolchain konservatif: AGP 8.13.2, Gradle 8.13, Kotlin Gradle Plugin/Compose compiler plugin 2.3.10, JDK 17, compileSdk 36, targetSdk 36, dan minSdk 24 sebagai kandidat POC-only. Kombinasi ini masih harus lulus smoke build sebelum diberi status VERIFIED. Application ID/namespace telah disetujui sebagai `com.agasmus.quranfirst`; penggunaan Compose untuk shell sementara juga telah disetujui. Desain visual final tetap terbuka. Fase 3 dimulai dengan satu modul app; jangan menambahkan engine Tilawa atau permission sensitif ke shell kosong.
