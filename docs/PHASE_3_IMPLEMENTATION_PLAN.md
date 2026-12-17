@@ -280,3 +280,21 @@ The following status supersedes the original planned-task checkboxes above where
 - No app blocker, AccessibilityService, overlay, microphone, Audio Focus, Notification Listener, Tilawa SDK, Quran validator, unlock manager, timer, broad package visibility, backend, or analytics.
 - No physical-owner-device testing has been performed.
 - No PR has been opened and nothing has been merged into `main`.
+
+
+---
+
+## 11. Implementation evidence update — 17 December 2026
+
+The latest PR validation run confirms the following on commit `6a629f1a9c550cdc9051aac1cd071a90c3f0a480`:
+
+- Toolchain smoke PASS: [run #50058251772](https://github.com/fsoeltonicode/quran_first/actions/runs/50058251772).
+- Main app `:app:assembleDebug`, `:app:testDebugUnitTest` (2 tests), and `:app:lintDebug`: PASS.
+- Merged app manifest audit: PASS. The parser allows only the app-local AndroidX `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` with `protectionLevel=signature`; no other permission declarations, services, or package visibility queries are allowed in this shell.
+- Build-verified APK and reports uploaded: artifact ID `17117599339`, run #50058251760.
+- APK SHA-256: `b6e2817b1568e984a91d0415407547dab49f5949374a13c554ea581345575725`.
+- Instrumented UI test on Android 36 emulator was still running at snapshot time.
+- Physical device verification remains NOT RUN.
+- PR #4 is open/draft and not merged.
+
+The APK is a build-verified debug QA artifact; it is not a release-signed production package and does not certify the later blocker/Tilawa features, which are not part of Phase 3.

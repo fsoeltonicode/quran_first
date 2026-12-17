@@ -326,3 +326,41 @@ Source review of `app/src/main/AndroidManifest.xml` confirmed:
 Pinned application dependencies are limited to Activity Compose, Compose UI/Material3/tooling/UI test, JUnit, AndroidX Test Runner/Ext JUnit and Espresso. No Tilawa, database, DataStore, DI framework, backend, analytics, or microphone dependency is included in this shell.
 
 **Important limitation:** this section records source-manifest review only. The generated merged manifest must still be inspected before marking P3-AC07 VERIFIED. No physical HP has been tested; minSdk24 remains POC-only.
+
+
+## 7. Phase 3 manifest audit and build-verified APK — 17 December 2026
+
+### Main app validation on the current PR commit
+
+Workflow: https://github.com/fsoeltonicode/quran_first/actions/runs/50058251760  
+Commit: `6a629f1a9c550cdc9051aac1cd071a90c3f0a480`.
+
+Verified PASS:
+- JDK17, Android SDK36, Gradle Wrapper checksum validation, and Gradle project configuration.
+- `:app:assembleDebug`.
+- `:app:testDebugUnitTest` — two tests.
+- `:app:lintDebug`.
+- Merged app manifest audit.
+- APK SHA-256 generation and artifact upload.
+
+### Merged manifest result
+
+The first broad grep-based audit was deliberately rejected because it treated every `uses-permission` and receiver `android:permission` attribute as sensitive. Inspection of the actual merged manifest showed:
+- AndroidX Core generates `com.agasmus.quranfirst.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, declared package-locally with `protectionLevel="signature"`. This is an app-scoped internal compatibility permission.
+- AndroidX Profile Installer's exported receiver is restricted by `android.permission.DUMP`; this is a receiver access restriction, not an app `uses-permission` request.
+- There are no microphone, overlay, accessibility, notification-listener, broad package-inventory, or app service declarations.
+- There are no package visibility `<queries>` declarations.
+
+The workflow now parses the merged XML structurally. Its allowlist accepts only the exact package-local AndroidX signature permission; other requested permissions, any service, or package visibility query fail the audit.
+
+### APK QA artifact
+
+- Workflow: https://github.com/fsoeltonicode/quran_first/actions/runs/50058251760
+- Artifact ID: `17117599339`
+- Artifact name: `quran-first-qa-b4f6e23905278e0d65f585a6c5af4123272df197`
+- GitHub artifact ZIP SHA-256: `0fff0e95152a9a9dd14cd835360e701fd7f0760d6e8fc3c273bdaecd6923912b`
+- APK SHA-256 (verified against the bundled checksum file): `b6e2817b1568e984a91d0415407547dab49f5949374a13c554ea581345575725`
+- Artifact expiration: 31 December 2026.
+- Artifact contains debug APK, SHA256SUMS, JVM unit-test HTML report, and lint HTML report.
+
+This is a build-verified debug QA APK. The emulator instrumented UI test was still running when this evidence snapshot was written; manual physical-device test was not performed. No release signing is included and no production-feature behavior is claimed.

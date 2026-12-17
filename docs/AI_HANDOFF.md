@@ -13,8 +13,11 @@
 **PR dokumentasi Fase 3:** [#3 — merged](https://github.com/fsoeltonicode/quran_first/pull/3)  
 **Branch dokumentasi Fase 3 (historis):** `docs/phase-3-project-foundation-plan`  
 **Branch implementasi aktif:** `feat/android-project-foundation` — implementasi shell Android, Gradle Wrapper, test, workflow, dan README developer setup sudah ditambahkan; `main` tidak diubah.  
-**Head branch saat pembaruan ini:** `88ae929df679fc00209db601ec43c6d67024c066` (pembaruan dokumentasi).  
-**Status proyek:** Smoke test toolchain PASS pada run #50054654865, commit `6dcde43061fffa5c5240a208fca894d95e2e6ff4`. Pada validasi aplikasi utama run #50054797811, build debug, unit test JVM, dan lint PASS; instrumented UI test emulator Android 36 masih berjalan. APK QA belum tersedia sampai seluruh workflow berhasil dan artifact terunggah.
+**Commit implementasi yang diuji:** `6a629f1a9c550cdc9051aac1cd071a90c3f0a480` pada branch `feat/android-project-foundation`.  
+**Validasi toolchain:** PASS — [PR run #50058251772](https://github.com/fsoeltonicode/quran_first/actions/runs/50058251772).  
+**Validasi aplikasi utama:** build debug, 2 unit test JVM, lint, merged manifest audit, SHA-256, dan upload APK PASS — [PR run #50058251760](https://github.com/fsoeltonicode/quran_first/actions/runs/50058251760). Instrumented UI test emulator Android 36 masih berjalan pada snapshot ini.  
+**APK QA build-verified:** artifact `17117599339`, SHA-256 `b6e2817b1568e984a91d0415407547dab49f5949374a13c554ea581345575725`.  
+**PR Fase 3:** [#4 — OPEN, DRAFT, NOT MERGED](https://github.com/fsoeltonicode/quran_first/pull/4). Branch `main` tidak diubah. Uji HP fisik belum dilakukan.
 
 ---
 
@@ -67,24 +70,23 @@ Sebelum mengubah repository atau memberi saran teknis:
 
 ### Yang belum dilakukan — jangan diklaim selesai
 
-- [ ] Instrumented UI test pada emulator Android 36 belum selesai.
-  - **Keterangan:** Sumber test sudah ditulis; workflow utama sedang menjalankan `:app:connectedDebugAndroidTest`. Status final harus dibaca dari run #50054797811.
-- [ ] APK QA belum diunggah sebagai GitHub Actions artifact.
-  - **Keterangan:** Workflow hanya menghitung SHA-256 dan mengunggah artifact setelah instrumented test berhasil.
-- [ ] Merged manifest belum diperiksa secara independen dari output build.
-  - **Keterangan:** Source `app/src/main/AndroidManifest.xml` telah diperiksa dan tidak berisi `uses-permission`, service, package query, atau permission sensitif. Jangan menyamakan audit source dengan audit merged manifest.
-- [ ] Belum ada uji manual pada HP fisik pemilik.
-  - **Keterangan:** Emulator Android 36 dan instrumented test tidak membuktikan perilaku pada OEM/HP nyata. Install dan uji fisik tetap diperlukan.
-- [ ] PR Fase 3 belum dibuat.
-  - **Keterangan:** Buat PR dari `feat/android-project-foundation` ke `main` setelah seluruh bukti siap. Jangan merge tanpa instruksi eksplisit pemilik.
+- [ ] Instrumented Compose UI test Android 36 belum selesai.
+  - **Keterangan:** Dua instrumented test sudah dibuat; CI menjalankan `:app:connectedDebugAndroidTest` pada PR run #50058251760. Jangan tandai PASS sebelum langkah 11 selesai.
+- [ ] Uji manual pada HP fisik pemilik belum dilakukan.
+  - **Keterangan:** Emulator tidak membuktikan perilaku OEM/HP nyata. Pemilik perlu install APK dan memeriksa startup, background/return, relaunch, counter, dan tidak ada permission prompt tak terduga.
+- [ ] PR #4 belum disetujui/di-merge.
+  - **Keterangan:** PR #4 masih OPEN/DRAFT. Jangan merge tanpa persetujuan eksplisit pemilik.
 - [ ] Belum ada implementasi fitur produk inti (blocker, app picker, audio, microphone, Tilawa, validator, unlock, timer).
-  - **Keterangan:** Seluruh fitur tersebut berada di fase POC/implementasi berikutnya; jangan masukkan ke shell Fase 3.
+  - **Keterangan:** Seluruh fitur itu berada pada fase POC/implementasi berikutnya; jangan masukkan diam-diam ke shell Fase 3.
 
 **Yang sudah terbukti pada CI:**
-- Smoke fixture Compose berhasil dibangun dan APK ditemukan: [run #50054654865](https://github.com/fsoeltonicode/quran_first/actions/runs/50054654865).
-- Pada validasi aplikasi utama, langkah `:app:assembleDebug :app:testDebugUnitTest :app:lintDebug` berhasil: [run #50054797811](https://github.com/fsoeltonicode/quran_first/actions/runs/50054797811). Run tersebut belum selesai saat snapshot ini dibuat karena instrumented UI test masih berjalan.
+- Smoke fixture Compose dibangun dan APK ditemukan: [PR run #50058251772](https://github.com/fsoeltonicode/quran_first/actions/runs/50058251772) — SUCCESS.
+- Aplikasi utama menjalankan `:app:assembleDebug :app:testDebugUnitTest :app:lintDebug` — SUCCESS, 2 unit test passed, pada [PR run #50058251760](https://github.com/fsoeltonicode/quran_first/actions/runs/50058251760).
+- Audit merged manifest — SUCCESS. Satu-satunya requested permission adalah permission internal AndroidX package-local dengan protectionLevel `signature`; tidak ada service atau package visibility query.
+- APK debug + reports terunggah sebagai artifact ID `17117599339`; SHA-256 APK `b6e2817b1568e984a91d0415407547dab49f5949374a13c554ea581345575725`.
+- Instrumented emulator test masih IN PROGRESS pada snapshot ini.
 
-**Kesimpulan posisi:** Shell Android Kotlin telah dibuat pada branch fitur. Toolchain smoke test PASS; build, unit test JVM, dan lint aplikasi utama PASS. Status Fase 3 menunggu hasil instrumented UI test, audit merged manifest, upload APK QA, dokumentasi bukti akhir, dan PR.
+**Kesimpulan posisi:** Shell Android Fase 3 dan build QA tersedia. Toolchain, build, unit test JVM, lint, manifest audit, dan artifact upload sudah PASS. Sisa gerbang otomatis adalah instrumented UI test; uji HP fisik dan persetujuan PR pemilik juga belum dilakukan.
 ---
 
 ## 3. Keputusan pemilik yang sudah disepakati — jangan ditanyakan ulang
@@ -193,39 +195,42 @@ Status yang digunakan:
   - **Keterangan:** Merge terverifikasi pada 16 Desember 2026. Commit merge/squash: `092fbc4016ca550f8e0f535e8e27d689cdfce206`. Ini hanya merge dokumen, bukan aplikasi.
 
 ### Fase 3 — Android project foundation
-**Status: SHELL SUDAH DIIMPLEMENTASIKAN — validasi emulator dan artifact menunggu selesai**
+**Status: IMPLEMENTED — build-verified APK QA tersedia; instrumented UI test masih berjalan**
 
 - [x] Riset dan smoke test toolchain AGP 8.13.2, Gradle 8.13, KGP/Compose plugin 2.3.10, JDK 17.
-  - **Bukti:** GitHub Actions run #50054654865 sukses membangun fixture Compose dan menemukan APK. Compose BOM yang dipin untuk baseline compileSdk 36 adalah `2026.04.01`. Run URL: https://github.com/fsoeltonicode/quran_first/actions/runs/50054654865.
-  - **Riwayat:** BOM `2026.12.00` dan `2026.09.00` ditolak oleh pemeriksaan AAR metadata karena menarik Compose yang mensyaratkan API 37 / AGP 9.1; versi tersebut tidak dipakai.
+  - **Bukti:** [PR run #50058251772](https://github.com/fsoeltonicode/quran_first/actions/runs/50058251772) SUCCESS pada commit `6a629f1a9c550cdc9051aac1cd071a90c3f0a480`, termasuk Wrapper validation, Gradle check, build Compose fixture, dan verifikasi APK smoke. Compose BOM `2026.04.01` cocok dengan compileSdk36/AGP8.13.2.
 - [x] Buat proyek native Android Kotlin satu modul dengan Gradle Wrapper dan Version Catalog.
-  - **Bukti:** Root `settings.gradle.kts`, `build.gradle.kts`, `gradle.properties`, `gradle/libs.versions.toml`, Wrapper Gradle 8.13, dan modul `:app` ada pada branch.
-- [x] Terapkan application ID dan namespace `com.agasmus.quranfirst`, compileSdk 36, targetSdk 36, minSdk 24 (POC-only), Java/Kotlin target 17.
-  - **Bukti:** `app/build.gradle.kts`. Jangan mengklaim dukungan API 24 pada perangkat sampai POC khusus diuji.
+  - **Bukti:** `settings.gradle.kts`, `build.gradle.kts`, `gradle.properties`, `gradle/libs.versions.toml`, Wrapper Gradle8.13, dan satu modul `:app`.
+- [x] Terapkan application ID/namespace `com.agasmus.quranfirst`, compileSdk36, targetSdk36, minSdk24 (POC-only), Java/Kotlin target17.
+  - **Bukti:** `app/build.gradle.kts`. Dukungan API24/25 pada perangkat belum diverifikasi.
 - [x] Buat MainActivity dan layar Compose sementara.
-  - **Bukti:** `app/src/main/java/com/agasmus/quranfirst/MainActivity.kt`; layar menampilkan nama aplikasi, deskripsi sementara, dan tombol counter.
+  - **Bukti:** `app/src/main/java/com/agasmus/quranfirst/MainActivity.kt`, layar sederhana dengan judul, keterangan, dan counter.
 - [x] Jaga arsitektur shell tetap sederhana tanpa abstraksi yang belum diperlukan.
-  - **Bukti:** Tidak ada ViewModel/DI/repository/database karena state contoh hanya satu counter lokal.
-- [x] Tambahkan unit test JVM dan instrumented Compose UI test.
-  - **Bukti:** `InteractionCounterTest.kt` memiliki dua test. `MainActivitySmokeTest.kt` memiliki dua test UI. Langkah build + unit test pada run #50054797811 sukses; instrumented test emulator masih berjalan saat snapshot.
-- [x] Tambahkan pemeriksaan lint dan review source manifest/dependency.
-  - **Bukti:** `:app:lintDebug` sukses pada run #50054797811. Source manifest hanya launcher activity dan tidak mendeklarasikan permission/service/query. Merged manifest masih harus diperiksa.
+  - **Bukti:** Tidak ada ViewModel/DI/repository/database untuk state contoh yang hanya satu counter lokal.
+- [x] Tambahkan dua unit test JVM dan dua instrumented Compose UI tests.
+  - **Bukti:** `InteractionCounterTest.kt` dan `MainActivitySmokeTest.kt`. Unit tests PASS di [run #50058251760](https://github.com/fsoeltonicode/quran_first/actions/runs/50058251760); instrumented UI tests masih IN PROGRESS pada snapshot.
+- [x] Tambahkan pemeriksaan lint dan audit merged manifest/dependency.
+  - **Bukti:** `:app:lintDebug` PASS. Merged manifest audit PASS menggunakan parser XML. Izin internal AndroidX `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` diizinkan hanya karena package-local dan protectionLevel `signature`; tidak ada permission sensitif, service, atau package visibility query. Dependency dipin di Version Catalog.
 - [x] Tambahkan dokumentasi developer setup.
-  - **Bukti:** README kini memuat versi toolchain, kebutuhan SDK, perintah PowerShell dan Unix/macOS, lokasi APK, instruksi adb install, dan catatan batas minSdk.
-- [ ] Selesaikan instrumented UI test Android 36, cek merged manifest, hitung SHA-256, dan unggah APK QA.
-  - **Keterangan:** Jalankan hanya berdasarkan hasil workflow. Jika test gagal, perbaiki dan ulangi; jangan mengunggah APK seolah-olah QA lengkap.
-- [ ] Buat PR Fase 3 ke `main` dengan ringkasan, hasil aktual, risiko, commit SHA, dan artifact.
-  - **Keterangan:** PR belum dibuat pada snapshot ini; merge tetap menunggu persetujuan owner.
+  - **Bukti:** README memuat toolchain, kebutuhan SDK, perintah Windows PowerShell dan Unix/macOS, lokasi APK, adb install, dan batas minSdk.
+- [x] Hasilkan dan unggah APK QA build-verified beserta SHA-256.
+  - **Bukti:** Artifact ID `17117599339`, run #50058251760. APK SHA-256: `b6e2817b1568e984a91d0415407547dab49f5949374a13c554ea581345575725`. Artifact ZIP digest: `0fff0e95152a9a9dd14cd835360e701fd7f0760d6e8fc3c273bdaecd6923912b`.
+- [ ] Selesaikan instrumented UI test Android 36.
+  - **Keterangan:** Step `:app:connectedDebugAndroidTest` masih berjalan saat snapshot. Jika gagal karena runner/emulator, catat sebagai BLOCKED dan sertakan log; jangan samakan dengan unit test.
+- [ ] Uji APK pada HP fisik pemilik dan catat model/versi Android/hasil.
+  - **Keterangan:** Belum dilakukan; emulator/CI tidak menggantikan uji fisik.
+- [ ] Review dan merge PR #4 hanya setelah pemilik menyetujui.
+  - **Keterangan:** [PR #4](https://github.com/fsoeltonicode/quran_first/pull/4) masih OPEN/DRAFT; jangan merge tanpa persetujuan eksplisit owner.
 
-**Batas scope:** Belum ada AccessibilityService, overlay, microphone, Notification Listener, `QUERY_ALL_PACKAGES`, foreground service, Tilawa SDK, Quran logic, validator, unlock, backend, atau analytics.
+**Batas scope:** Tidak ada AccessibilityService, overlay, microphone, Notification Listener, `QUERY_ALL_PACKAGES`, foreground service, Tilawa SDK, Quran logic, validator, unlock, backend, atau analytics.
 
 ### Fase 4 — CI/CD foundation
-**Status: PENDING — kerjakan bersama atau tepat setelah Fase 3**
+**Status: BASELINE CI/CD SUDAH ADA — perlu dipelihara dan diperluas sesuai kebutuhan fase berikutnya**
 
-- [ ] Buat GitHub Actions untuk build debug, unit test yang tersedia, lint/static checks.
-  - **Keterangan:** Setiap PR harus mendapat bukti build otomatis, bukan hanya klaim dari AI.
-- [ ] Publikasikan APK QA sebagai workflow artifact hanya bila build sukses.
-  - **Keterangan:** APK harus berasal dari commit PR yang sama dan dapat diunduh pemilik untuk uji HP.
+- [x] Buat GitHub Actions untuk build debug, unit test, lint, merged manifest audit, APK artifact, dan instrumented UI test.
+  - **Keterangan:** Run #50058251760 membuktikan jalur build/unit/lint/manifest/artifact; instrumented test masih berjalan.
+- [x] Publikasikan APK QA setelah build, unit test, lint, dan merged manifest audit sukses.
+  - **Keterangan:** Artifact ID 17117599339 berasal dari commit yang diuji pada PR run #50058251760; instrumented UI test dilaporkan terpisah.
 - [ ] Sertakan commit SHA, workflow run, version/build metadata, dan SHA-256 APK.
   - **Keterangan:** Ini memastikan APK yang diuji dapat ditelusuri ke source code yang tepat.
 - [ ] Pastikan secret/signing key tidak masuk repository.
@@ -233,7 +238,7 @@ Status yang digunakan:
 - [ ] Uji workflow pada branch/PR dan perbaiki kegagalan yang nyata.
   - **Keterangan:** Workflow file yang ada tetapi belum pernah berjalan bukan CI yang terbukti berfungsi.
 
-**Deliverable fase:** PR checks berjalan dan APK QA bisa diunduh dari run yang berhasil.
+**Deliverable baseline:** Build/unit/lint/manifest workflow dan APK artifact terbukti berjalan; instrumented test dan uji perangkat tetap harus diselesaikan.
 
 ### Fase 5 — Baseline APK
 **Status: PENDING — setelah Fase 3–4**
@@ -486,19 +491,20 @@ Setiap laporan kemajuan/PR harus menyebut:
 **Aturan pemeliharaan:** Setiap kali PR di-merge, fase berubah, APK dibuat, uji perangkat dijalankan, atau keputusan owner berubah, update bagian status dan riwayat di dokumen ini. Jangan menghapus sejarah; tambahkan entri baru dan tandai keputusan lama SUPERSEDED bila diganti.
 
 
-## 10. Snapshot implementasi Fase 3 — 17 Desember 2026
+## 10. Snapshot implementasi Fase 3 — 17 Desember 2026 (pembaruan)
 
 | Bukti | Status saat snapshot |
 |---|---|
-| Smoke test stack JDK17 / AGP8.13.2 / Gradle8.13 / KGP2.3.10 / Compose2.3.10 | PASS — run #50054654865 |
-| Wrapper validation dan checksum distribusi Gradle | PASS pada smoke dan app workflow |
-| `:app:assembleDebug` | PASS — run #50054797811, step 7 |
-| `:app:testDebugUnitTest` | PASS — run #50054797811, step 7 |
-| `:app:lintDebug` | PASS — run #50054797811, step 7 |
-| `:app:connectedDebugAndroidTest` | IN PROGRESS saat snapshot |
-| Merged manifest audit | PENDING |
-| SHA-256 + QA APK artifact | PENDING |
+| Toolchain smoke JDK17 / AGP8.13.2 / Gradle8.13 / KGP2.3.10 / Compose2.3.10 | PASS — PR run #50058251772 |
+| Wrapper validation dan checksum distribusi Gradle | PASS |
+| `:app:assembleDebug` | PASS — PR run #50058251760 |
+| `:app:testDebugUnitTest` | PASS — 2 tests |
+| `:app:lintDebug` | PASS |
+| Merged manifest audit | PASS — parser XML + allowlist permission AndroidX signature-only |
+| APK QA + SHA-256 artifact | PASS — artifact ID `17117599339` |
+| SHA-256 APK | `b6e2817b1568e984a91d0415407547dab49f5949374a13c554ea581345575725` |
+| Instrumented UI test API36 | IN PROGRESS saat snapshot |
 | Uji HP fisik | NOT RUN |
-| PR Fase 3 | NOT CREATED |
+| PR Fase 3 | OPEN/DRAFT — [PR #4](https://github.com/fsoeltonicode/quran_first/pull/4), NOT MERGED |
 
-Branch utama `main` tidak diubah oleh pekerjaan implementasi ini. Semua perubahan berada di `feat/android-project-foundation`.
+Branch utama `main` tidak diubah. Implementasi berada di `feat/android-project-foundation`; merge tetap menunggu persetujuan eksplisit pemilik.
