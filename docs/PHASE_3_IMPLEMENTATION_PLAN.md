@@ -40,6 +40,8 @@ Tasks:
 
 Expected output: a tested toolchain decision. This spike does not add Tilawa as an application dependency.
 
+**Execution status on 17 December 2026:** the available task runtime has Java 21 but no JDK 17, Gradle, Android SDK, or Android Studio, and cannot reach the download hosts to provision them. P3-01 is therefore **BLOCKED / NOT RUN** in this runtime; this does not count as a compatibility failure. See `docs/TECHNICAL_EVIDENCE.md` for the environment inspection. Resume only in a configured Android development environment.
+
 ### P3-02 — Android project skeleton
 
 **Goal:** Add a conventional, minimal application module.
@@ -201,7 +203,7 @@ The shell test does not establish API24/25 support for Tilawa, Accessibility, Au
 | App ID accidentally changed | High | Use the owner-approved `com.agasmus.quranfirst` exactly for applicationId and namespace |
 | Temporary UI mistaken for final design | Medium | Use Compose only for the approved temporary shell; final design remains open |
 | Build plugin incompatibility | Medium | Run P3-01 smoke build first; select supported versions based on official matrices |
-| AGP 9.6 / stable IDE mismatch | Medium | Keep it as alternative; do not choose without IDE and build verification |
+| Newest AGP/Kotlin compatibility gap | Medium | AGP 9.5.0 and Kotlin 2.5.0 are current stable releases, but the published Kotlin table lists full AGP support only through 9.4.1; retain the owner-approved 8.13.2 tuple for the first smoke test and reassess with current compatibility evidence |
 | API24 assumed universally supported | High | Keep POC-only; later test API24/25 devices and raise minSdk if necessary |
 | Scope creep into blocker/audio/engine | High | Keep later-phase features out of app shell |
 | Unnecessary permission requested | High | Inspect merged manifest; default to no sensitive permissions |
