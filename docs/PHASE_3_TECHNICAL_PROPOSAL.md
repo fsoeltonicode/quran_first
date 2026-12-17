@@ -1,0 +1,302 @@
+# Phase 3 Technical Proposal — Android Project Foundation
+
+**Status:** PROPOSED — awaiting owner review  
+**Prepared:** 17 December 2026  
+**Scope:** Phase 3 only. This change prepares documentation; it does not implement the Android application.
+
+## 1. Executive summary
+
+This proposal defines a small, reproducible, buildable, and testable native Android foundation for Quran First. It deliberately excludes app blocking, AccessibilityService, overlays, microphone capture, Audio Focus coordination, Tilawa runtime integration, Quran completion logic, and release signing. Those areas remain in their later POC phases.
+
+### Recommended baseline (proposal, not yet approved)
+
+| Area | Proposed value | Status |
+|---|---|---|
+| Language | Kotlin | ACCEPTED by owner |
+| Android Gradle Plugin | 8.13.2 | PROPOSED; sync/build required |
+| Gradle Wrapper | 8.13 | PROPOSED; compatible with AGP 8.13 |
+| Kotlin Gradle Plugin | 2.3.10 | PROPOSED; compatibility table covers Gradle 8.13 and AGP 8.13 |
+| Compose compiler plugin | 2.3.10 | PROPOSED; align with Kotlin plugin |
+| Runtime/build JDK | 17 | Documented requirement for AGP 8.13 |
+| Android Studio | Rabbit 3 stable or a newer stable release supporting the selected AGP | PROPOSED |
+| compileSdk | 36 | PROPOSED; matches AGP 8.13 capability and Tilawa's pinned example |
+| targetSdk | 36 | PROPOSED; current Google Play minimum for new apps/updates as of 17 Dec 2026 |
+| minSdk | 24 | POC-ONLY candidate; Tilawa Android 2.4.0 dependency floor, not device-verified |
+| UI toolkit | Jetpack Compose for a temporary project shell | PROPOSED; final visual design remains OPEN |
+| Modules | One Android application module, named app | PROPOSED |
+| Architecture | Small layered structure; UI/data separation; UDF | PROPOSED |
+| Dependency injection | Manual constructor injection initially | PROPOSED; avoid a framework until complexity requires it |
+| Persistence | No persistence dependency in an empty shell; evaluate DataStore when settings are implemented | PROPOSED |
+| App identity | Application ID and namespace | OPEN — owner approval required |
+| Tilawa dependency | Do not add to the Phase 3 shell | Later POC/integration phase |
+
+The version set is deliberately conservative. It is closer to the Android build generation used by the pinned Tilawa Android 2.4.0 example than adopting the newest AGP immediately. The exact combination must pass a real Gradle sync/build smoke test before any version is marked VERIFIED.
+
+## 2. Goals and non-goals
+
+### Goals
+
+1. Establish a reproducible Android Kotlin project and Gradle Wrapper.
+2. Provide the smallest temporary UI that can launch and display a basic screen.
+3. Add a maintainable starting package structure without premature modularization.
+4. Make unit, Android instrumented, and Compose UI test tasks available.
+5. Establish least-privilege manifest and build hygiene from the first commit.
+6. Document developer setup, exact tool versions, build commands, and evidence.
+7. Prepare clean boundaries for later Android platform, audio, and Tilawa work.
+
+### Non-goals
+
+- No AccessibilityService, overlay, package inventory scan, or app blocker.
+- No QUERY_ALL_PACKAGES, RECORD_AUDIO, Notification Listener, or special access permission in the empty shell.
+- No Tilawa SDK/model download, engine, microphone capture, audio processing, or telemetry.
+- No Quran cursor, Ayah Completion Validator, Unlock Manager, timer, or production persistence.
+- No final colors, logo, typography, illustrations, or product UI design.
+- No CI/CD implementation; that is Phase 4.
+- No release keystore, Play submission, production signing, or release artifact claim.
+
+## 3. Toolchain compatibility assessment
+
+AGP 9.6.0 is published as of this proposal date, but it introduces a newer Gradle/Kotlin generation. The currently published Android Studio stable compatibility table lists Rabbit 3 as supporting AGP up to 9.5. The AGP 9.6 release notes specify Gradle 9.9.3 and a default built-in KGP 2.5.0. Kotlin's own fully-supported compatibility table must be evaluated alongside that AGP default; AGP's minimum/default KGP declaration alone is not proof that every IDE/Gradle/plugin combination is fully tested.
+
+### Compatibility matrix
+
+| Component / constraint | Proposed Phase 3 value | Evidence / compatibility | Verification state |
+|---|---|---|---|
+| Android Studio | Rabbit 3 stable (or newer stable when checked) | Android Studio compatibility table lists Rabbit 3 (2026.2.3) for AGP 7.1–9.5; AGP 8.13 is within range | DOCUMENTED; local IDE not checked |
+| AGP | 8.13.2 | AGP 8.13 release notes show Gradle 8.13, JDK 17, and maximum API 36.1; 8.13.2 includes R8 Kotlin 2.3 support | DOCUMENTED; sync/build required |
+| Gradle | 8.13 | Minimum/default for AGP 8.13 | DOCUMENTED; wrapper not created |
+| Kotlin Gradle Plugin | 2.3.10 | Kotlin compatibility table lists KGP 2.3.10 as fully compatible with Gradle 7.6.3–9.0 and AGP 8.2.2–9.0, covering proposed 8.13 / 8.13.2 | DOCUMENTED; sync/build required |
+| Compose compiler plugin | 2.3.10 | Use the Kotlin Compose compiler Gradle plugin aligned with the Kotlin version; verify in build | PROPOSED; not tested |
+| JDK | 17 | AGP 8.13 compatibility table requires/defaults to JDK 17 | DOCUMENTED; local JDK not checked |
+| compileSdk | 36 | AGP 8.13 supports API 36.1; Tilawa v2.4.0 example compiles with API 36 | PROPOSED; SDK installation required |
+| targetSdk | 36 | Google Play requires API 36 or higher for new apps and updates submitted from 31 Aug 2026 (ordinary phone apps) | CURRENT POLICY CHECK; revisit before release |
+| minSdk | 24 | Tilawa Android SDK v2.4.0 sets minSdk 24 due to ONNX Runtime Android floor; API 24/25 still require device validation | POC-ONLY |
+| Java source/target | 17 | Matches pinned Tilawa Android SDK/example and AGP requirement | PROPOSED |
+| Tilawa Android SDK | 2.4.0 | Upstream labels native Android SDK Experimental; v2.4.0 module has compileSdk 36, minSdk 24, Java 17 | Later POC; not included in shell |
+| Application ID / namespace | Unassigned | Android recommends explicitly defining applicationId and keeping it stable; changing it after publication means a different Play app | OWNER DECISION OPEN |
+
+### Why AGP 8.13.2 is proposed over AGP 9.6.0
+
+- The pinned Tilawa v2.4.0 Android library build and its example use the AGP 8.13 generation and compileSdk 36.
+- AGP 8.13 requires Gradle 8.13 and JDK 17, and supports API 36.1.
+- KGP 2.3.10 is listed by Kotlin as fully compatible with Gradle 8.13 and AGP 8.13.
+- The currently listed Android Studio Rabbit 3 stable release supports AGP through 9.5; AGP 9.6 is beyond that currently listed upper bound.
+- AGP 9.6 requires Gradle 9.9.3 and has built-in Kotlin with default KGP 2.5.0. It remains a valid later candidate for a dedicated compatibility spike, but it is not the lowest-risk first baseline without verifying IDE support and every Gradle/Kotlin plugin used by the project.
+
+This is a risk-based proposal, not a claim that AGP 9.6 is defective. Revisit when the stable Android Studio compatibility table and dependency ecosystem support it, or when a project requirement needs its newer features.
+
+## 4. Android SDK strategy
+
+Keep the three SDK values conceptually separate:
+
+- minSdk 24: smallest installable OS candidate driven by the pinned Tilawa Android SDK dependency floor. It does not prove that all Quran First behavior works on API 24/25.
+- targetSdk 36: Android behavior target and current Google Play submission baseline for new apps/updates as of this proposal date.
+- compileSdk 36: APIs available at compile time; it does not determine the minimum install OS.
+
+API 24/25 must remain a POC-only support claim. Later POC/device phases must validate core behavior and raise minSdk if the safe feature set cannot be supported.
+
+## 5. Proposed architecture and source layout
+
+Use one application module initially. Separate responsibilities by Kotlin package, and create packages as real code appears rather than adding empty placeholder classes.
+
+    app/
+      src/
+        main/
+          java/<owner-approved-package>/
+            MainActivity.kt
+            ui/
+              app/
+              screens/
+              theme/       (temporary defaults only)
+            data/           (repositories and local sources when needed)
+            domain/         (business rules when they exist)
+            platform/       (Android-specific adapters)
+            tilawa/         (adapter only in a later Tilawa phase)
+          res/
+          AndroidManifest.xml
+        test/               (local JVM unit tests)
+        androidTest/        (Android/Compose instrumented tests)
+    gradle/
+      libs.versions.toml
+      wrapper/
+    build.gradle.kts
+    settings.gradle.kts
+    gradle.properties
+    gradlew
+    gradlew.bat
+
+### Architecture rules for the shell
+
+- One visible Activity; use Compose for the temporary shell only if the owner accepts this proposal.
+- Keep UI state in screen-level state holders/ViewModels only where needed. Expose immutable StateFlow UI state and collect it lifecycle-aware (for Compose, collectAsStateWithLifecycle).
+- Follow unidirectional data flow: UI actions go to state holders; state flows back to UI.
+- Keep platform APIs and Android Context out of reusable business logic/ViewModels.
+- Add a repository when there is an actual data source; do not add empty repositories.
+- Add a domain/use-case layer only when logic is reused or complexity justifies it.
+- Use constructor injection/manual wiring initially. Evaluate Hilt only if screen/navigation/WorkManager/dependency graph complexity justifies the additional build surface.
+- Add DataStore when settings are implemented; do not add a database or persistence layer to an otherwise empty shell.
+- Keep app architecture separate from product visual design. Compose is a proposed implementation toolkit, not approval of a visual style.
+
+## 6. Gradle and repository conventions
+
+1. Use Kotlin DSL (.gradle.kts) consistently.
+2. Centralize plugin and dependency versions in gradle/libs.versions.toml; use fixed versions, never dynamic selectors such as 9.+.
+3. Keep root build.gradle.kts declarative and minimal. Avoid custom build logic/tasks until a real need appears.
+4. Pin Gradle Wrapper distribution URL. Add distributionSha256Sum using the official checksum for the exact selected distribution; do not guess or copy a checksum from another release.
+5. Keep local.properties out of version control. Do not commit local SDK paths, credentials, signing keys, or build outputs.
+6. Use google() and mavenCentral() as required repositories; avoid adding repositories for unused libraries.
+7. Define namespace and applicationId explicitly once the owner approves the identifier. Keep them aligned initially unless a documented reason says otherwise.
+8. Configure Java/Kotlin bytecode target consistently at 17.
+9. Keep debug and release build types; no product flavors until a real distribution variant is required.
+10. Set AndroidJUnitRunner and keep local tests in src/test, device tests in src/androidTest.
+
+## 7. Dependencies: minimal initial set
+
+Exact AndroidX stable versions must be rechecked when the implementation PR is prepared and then pinned in Version Catalog.
+
+| Purpose | Proposed dependency family | Phase 3 use |
+|---|---|---|
+| Kotlin/Android/Compose plugins | AGP 8.13.2, KGP + Compose plugin 2.3.10 | Required |
+| Compose UI | Compose BOM + foundation/material3/ui | Required only if Compose proposal is approved |
+| Activity integration | androidx.activity:activity-compose | Required for Compose Activity |
+| Lifecycle state collection | androidx.lifecycle:lifecycle-runtime-compose | Required if collecting StateFlow in Compose |
+| ViewModel | androidx.lifecycle:lifecycle-viewmodel-compose | Add only if shell uses a ViewModel |
+| Local unit test | JUnit 4 or current Android-recommended test baseline | Required |
+| Android instrumented test | AndroidX Test runner/rules | Required |
+| Compose UI test | Compose UI test JUnit artifact + debug test manifest | Required if Compose used |
+| Persistence | DataStore Preferences | Defer until settings need persistence |
+| Dependency injection | Hilt/Koin | Defer; manual constructor injection first |
+| Tilawa | dev.tilawa:tilawa-android:2.4.0 | Not included in Phase 3 shell |
+
+No dependency version should be added based only on this proposal; the implementation task must verify and pin exact current AndroidX versions before use.
+
+## 8. Manifest and privacy baseline
+
+The Phase 3 shell should have no sensitive or special permissions.
+
+Do not declare these in the empty shell:
+
+- RECORD_AUDIO
+- BIND_ACCESSIBILITY_SERVICE / AccessibilityService configuration
+- QUERY_ALL_PACKAGES
+- POST_NOTIFICATIONS
+- Notification Listener service access
+- SYSTEM_ALERT_WINDOW
+- microphone foreground-service permissions/types
+
+Add each permission only in the feature POC that needs it, with a documented technical rationale, scoped access, user disclosure/consent where required, and a test plan.
+
+Never set isAccessibilityTool=true for Quran First. The app is a self-control tool, not a disability accessibility tool. Play eligibility for the planned AccessibilityService use remains unresolved and is a later release/policy gate.
+
+## 9. Test and quality plan
+
+### Automated tests available at the end of Phase 3
+
+| ID | Test | Expected result |
+|---|---|---|
+| P3-T01 | Gradle project configuration/sync | Wrapper and plugin resolution succeed with pinned versions |
+| P3-T02 | Debug assemble | :app:assembleDebug completes |
+| P3-T03 | Unit tests | :app:testDebugUnitTest completes; at least one meaningful test exists |
+| P3-T04 | Android lint | :app:lintDebug completes without unresolved errors; warnings are reviewed/documented |
+| P3-T05 | Instrumented smoke test | :app:connectedDebugAndroidTest launches an app test on an available emulator/device |
+| P3-T06 | Compose UI test (if selected) | Basic screen content and a user action are asserted through Compose semantics |
+| P3-T07 | Manifest permission review | No sensitive/special permission is present in the Phase 3 shell |
+| P3-T08 | Dependency/version audit | No dynamic versions, unexpected repositories, or unreviewed dependencies |
+| P3-T09 | Clean build from documented setup | A clean checkout can build using the Wrapper and documented JDK/SDK prerequisites |
+
+### Manual checks
+
+- Install the debug APK on an agreed baseline emulator/device.
+- Launch, background, return, close, and relaunch without crash.
+- Confirm the temporary screen is readable and navigable; visual design is not being approved.
+- Confirm no permission prompt appears in the empty shell.
+- Record device model, Android version/API, APK version, commit SHA, and actual result.
+
+Physical-device audio, overlay, OEM lifecycle, Accessibility, and Tilawa performance are not Phase 3 verification targets.
+
+### Required reporting
+
+For every command report PASS / FAIL / BLOCKED / NOT RUN. Attach logs or test reports when available. Do not call a build/test passed unless the command was executed and its output inspected. Physical-device audio, overlay, OEM lifecycle, Accessibility, and Tilawa performance are not Phase 3 verification targets.
+
+## 10. Phase 3 acceptance criteria
+
+Phase 3 can be proposed as complete only when all applicable criteria are evidenced:
+
+- [ ] Owner-approved application ID and namespace are recorded before establishing a long-lived app identity.
+- [ ] Owner accepts or rejects the proposed Compose temporary-shell toolkit; no visual design is implied.
+- [ ] Android Studio/AGP/Gradle/Kotlin/JDK/SDK combination is pinned and a clean Gradle sync/build succeeds.
+- [ ] The project contains one minimal native Android application module and a launchable Activity.
+- [ ] Temporary UI launches and basic navigation/state is testable.
+- [ ] :app:assembleDebug, :app:testDebugUnitTest, and :app:lintDebug pass.
+- [ ] Instrumented smoke test passes on an available emulator/device, or is explicitly BLOCKED with environment reason and follow-up.
+- [ ] Debug APK installs and launches on the agreed baseline device; device/API details are recorded.
+- [ ] No unnecessary sensitive/special permissions are declared.
+- [ ] Wrapper, Version Catalog, developer setup README, and local-file ignore rules are documented.
+- [ ] No final visual style, Accessibility implementation, Tilawa integration, audio behavior, or blocker is represented as finished.
+- [ ] Branch/PR includes file list, exact commands/results, risks, and any QA artifact SHA-256.
+- [ ] AI_HANDOFF and technical evidence are updated.
+
+## 11. Decisions and approvals still required
+
+1. Application ID / namespace: OPEN. The owner should provide or approve the stable identifier before it is embedded in the project. Android cautions that changing applicationId after publication creates a different Play app.
+2. Temporary UI toolkit: Compose is proposed for the shell based on current Android guidance; the decision register leaves UI toolkit open. Owner review is needed before implementation.
+3. Toolchain candidate: approve the conservative AGP 8.13.2 / Gradle 8.13 / KGP 2.3.10 / JDK 17 proposal after a smoke build. Exact versions must not be marked VERIFIED until the build executes.
+4. minSdk: keep API 24 as POC-ONLY; no promise of API 24 device compatibility.
+5. targetSdk: propose API 36 for the current Play submission baseline; recheck policy before release and do not freeze target SDK indefinitely.
+6. Visual design: remains OPEN and explicitly outside this phase.
+
+## 12. Risks and mitigations
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| Toolchain/IDE mismatch | Sync or build failure | Prefer AGP 8.13 generation aligned with pinned Tilawa example; smoke-test with stable Android Studio; record exact versions |
+| Application ID chosen prematurely | App identity/store migration risk | Require owner-approved identifier before project identity is set |
+| Treating minSdk as compatibility proof | Older devices may fail at runtime | Keep POC-only; test API 24/25 and raise minimum if required |
+| Excessive architecture/dependencies | More maintenance and build risk | Single module, package separation, minimal plugins and libraries |
+| Premature sensitive permissions | Privacy, policy and user-trust risk | Empty shell requests no sensitive/special permissions |
+| Compose interpreted as final design | Unapproved product design | Label as temporary shell toolkit only; owner review |
+| Google Play policy restrictions | Distribution path may be blocked | Separate later policy gate; no claim of acceptance |
+
+## 13. Primary sources
+
+Checked on 17 December 2026 unless otherwise stated. These sources establish documented behavior/configuration; they do not prove Quran First has built or tested anything.
+
+### Android / AGP / Android Studio
+- AGP 8.13 release notes and compatibility: https://developer.android.com/build/releases/agp-8-13-0-release-notes
+- AGP 9.6 release notes (newer alternative, not selected): https://developer.android.com/build/releases/agp-9-6-0-release-notes
+- Android Studio / AGP compatibility matrix: https://developer.android.com/build/releases/about-agp
+- Android Studio releases: https://developer.android.com/studio/releases
+- Android build structure: https://developer.android.com/build/android-build-structure
+- Configure Android build: https://developer.android.com/build
+- Application ID and namespace: https://developer.android.com/build/configure-app-module
+
+### Kotlin / Gradle
+- Kotlin Gradle compatibility table: https://kotlinlang.org/docs/gradle-configure-project.html
+- Kotlin Compose compiler Gradle plugin: https://kotlinlang.org/docs/compose-compiler-migration-guide.html
+- Gradle Wrapper/security best practices: https://docs.gradle.org/current/userguide/best_practices_security.html
+- Gradle dependency verification: https://docs.gradle.org/current/userguide/dependency_verification.html
+
+### Android architecture / UI / testing
+- Android architecture recommendations: https://developer.android.com/topic/architecture/recommendations
+- Android app architecture: https://developer.android.com/topic/architecture
+- Jetpack Compose: https://developer.android.com/compose
+- Compose UI testing: https://developer.android.com/develop/ui/compose/testing
+- Android instrumented tests: https://developer.android.com/training/testing/instrumented-tests
+- Android local tests: https://developer.android.com/training/testing/local-tests
+
+### Platform privacy / Play policy
+- Package visibility: https://developer.android.com/training/package-visibility
+- Declare package visibility needs: https://developer.android.com/training/package-visibility/declaring
+- Foreground service / while-in-use restrictions: https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start
+- Google Play target API requirements: https://developer.android.com/google/play/requirements/target-sdk
+- Google Play AccessibilityService policy: https://support.google.com/googleplay/android-developer/answer/10964491
+
+### Tilawa pinned upstream
+- Tilawa Android SDK README at v2.4.0: https://github.com/yazinsai/tilawa/blob/v2.4.0/packages/tilawa-android/README.md
+- Tilawa Android library build at v2.4.0: https://github.com/yazinsai/tilawa/blob/v2.4.0/packages/tilawa-android/tilawa/build.gradle.kts
+- Tilawa Android example build at v2.4.0: https://github.com/yazinsai/tilawa/blob/v2.4.0/packages/tilawa-android/example/build.gradle.kts
+- Tilawa v3 model registry at v2.4.0: https://github.com/yazinsai/tilawa/blob/v2.4.0/packages/tilawa-core/src/models-v3.json
+
+---
+
+**Proposal status:** PROPOSED. Implementation starts only after owner review of the open decisions and creation of a separate implementation branch/plan based on the approved baseline.
