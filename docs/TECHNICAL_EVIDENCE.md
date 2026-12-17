@@ -1,6 +1,6 @@
 # Technical Evidence Register
 
-**Terakhir ditinjau:** 16 Desember 2026. Link sumber bukan bukti fitur Quran First sudah dibangun atau lulus test.
+**Terakhir ditinjau:** 17 Desember 2026. Link sumber bukan bukti fitur Quran First sudah dibangun atau lulus test.
 
 ## 1. Tilawa v3 — Android SDK
 
@@ -204,7 +204,7 @@ This section records the research supporting the Phase 3 proposal. It does not m
 2. Official AGP 8.13 release notes specify Gradle 8.13 and JDK 17.
 3. Kotlin's compatibility table lists KGP 2.3.10 as fully supported with Gradle 8.13 and AGP 8.13.
 4. Android Studio's currently published Rabbit 3 stable compatibility table has AGP 9.5 as its upper listed release. AGP 9.6 is not listed as supported by that stable IDE release at the time of this check.
-5. AGP 9.6.0 is published, but its release notes specify Gradle 9.9.3 and built-in Kotlin defaulting to KGP 2.5.0. Treat it as an alternative requiring a dedicated compatibility smoke test rather than assuming newest equals lowest risk.
+5. Android Gradle plugin API reference currently lists 9.5.3 as Current Release and 9.6.0-rc01 as Preview. AGP 9.6 release notes specify Gradle 9.9.3 and built-in Kotlin defaulting to KGP 2.5.0. Kotlin's compatibility table lists KGP 2.5.0 fully supported only through Gradle 9.8.1 and AGP 9.4.1; therefore the exact AGP 9.6 / Gradle 9.9.3 / default KGP 2.5.0 tuple is not established by that table. Treat AGP 9.6 as a preview experiment requiring matching preview IDE/toolchain, not as the stable Phase 3 baseline.
 
 This is a proposal. Neither AGP 8.13.2 nor the complete version tuple is VERIFIED until a clean Gradle sync/build succeeds in the actual Quran First repository.
 
@@ -231,7 +231,8 @@ API 24 / Android 7.0 remains a candidate only because of the Tilawa dependency f
 ### Primary sources
 
 - AGP 8.13 release notes: https://developer.android.com/build/releases/agp-8-13-0-release-notes
-- AGP 9.6.0 release notes (alternative): https://developer.android.com/build/releases/agp-9-6-0-release-notes
+- AGP API reference (current stable and previews): https://developer.android.com/reference/tools/gradle-api
+- AGP 9.6.0 release notes (preview alternative): https://developer.android.com/build/releases/agp-9-6-0-release-notes
 - Android Studio / AGP compatibility: https://developer.android.com/build/releases/about-agp
 - Android Studio stable releases: https://developer.android.com/studio/releases
 - Kotlin Gradle compatibility: https://kotlinlang.org/docs/gradle-configure-project.html
