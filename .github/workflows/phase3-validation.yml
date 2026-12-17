@@ -70,20 +70,65 @@ jobs:
       - name: Audit merged app manifest
         shell: bash
         run: |
-          echo "Merged manifest candidates:"
-          find app/build/intermediates -type f -name AndroidManifest.xml -print
-          manifest="$(find app/build/intermediates -type f -name AndroidManifest.xml | grep -E '/merged_manifest(s)?/' | head -n 1 || true)"
-          if [ -z "$manifest" ]; then
-            echo "::error::Merged app manifest was not found."
+          set -euo pipefail
+          manifest="app/build/intermediates/merged_manifest/debug/processDebugMainManifest/AndroidManifest.xml"
+          if [ ! -f "$manifest" ]; then
+            echo "::error::Expected merged app manifest not found: $manifest"
+            find app/build/intermediates -type f -name AndroidManifest.xml -print
             exit 1
           fi
-          echo "Auditing: $manifest"
-          cat "$manifest"
-          if grep -En '<uses-permission|QUERY_ALL_PACKAGES|RECORD_AUDIO|AccessibilityService|NotificationListenerService|<service|android:permission=|foregroundServiceType' "$manifest"; then
-            echo "::error::Unexpected permission or service found in merged app manifest."
-            exit 1
-          fi
-          echo "PASS: no sensitive permission or service declarations found."
+          echo "Auditing merged app manifest: $manifest"
+          python3 - "$manifest" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+
+          manifest_path = sys.argv[1]
+          android_ns = "{http://schemas.android.com/apk/res/android}"
+          root = ET.parse(manifest_path).getroot()
+          package_name = root.attrib.get("package", "")
+          if package_name != "com.agasmus.quranfirst":
+              raise SystemExit(f"Unexpected manifest package: {package_name!r}")
+
+          # AndroidX Core creates this app-scoped signature permission for
+          # dynamic receiver compatibility. It is not a sensitive platform permission.
+          allowed_permission = f"{package_name}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+          requested = []
+          for node in list(root):
+              if node.tag in {"uses-permission", "uses-permission-sdk-23", "uses-permission-sdk-m"}:
+                  requested.append(node.attrib.get(android_ns + "name", ""))
+
+          unexpected = sorted(set(requested) - {allowed_permission})
+          if unexpected:
+              raise SystemExit("Unexpected requested permissions: " + ", ".join(unexpected))
+          if requested.count(allowed_permission) > 1:
+              raise SystemExit("Internal AndroidX permission was declared more than once.")
+
+          declarations = [node for node in list(root) if node.tag == "permission"]
+          if declarations:
+              names = [node.attrib.get(android_ns + "name", "") for node in declarations]
+              if names != [allowed_permission]:
+                  raise SystemExit("Unexpected custom permission declarations: " + ", ".join(names))
+              protection = declarations[0].attrib.get(android_ns + "protectionLevel", "")
+              if protection != "signature":
+                  raise SystemExit("AndroidX receiver permission must remain signature-protected.")
+
+          app = root.find("application")
+          if app is None:
+              raise SystemExit("Application element is missing.")
+          services = app.findall("service")
+          if services:
+              service_names = [node.attrib.get(android_ns + "name", "<unnamed>") for node in services]
+              raise SystemExit("Services are not allowed in the Phase 3 empty shell: " + ", ".join(service_names))
+
+          if root.find("queries") is not None:
+              raise SystemExit("Package visibility queries are not allowed in the Phase 3 empty shell.")
+
+          print("Requested permissions:", requested or "(none)")
+          print("Custom permission:", allowed_permission, "(signature-protected AndroidX compatibility permission)")
+          print("Services: none")
+          print("Package visibility queries: none")
+          print("PASS: no sensitive permission, service, or package-visibility declaration.")
+          PY
 
       - name: Calculate QA APK checksum
         run: |
