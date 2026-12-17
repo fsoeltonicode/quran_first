@@ -12,6 +12,14 @@ Status hijau tanpa bukti tidak cukup.
 - [ ] API/library claims punya sumber dan versi.
 - [ ] File, risiko, dan test diidentifikasi.
 
+## Gate 0.25 — Phase 3 project foundation approval
+- [x] PHASE_3_TECHNICAL_PROPOSAL.md and PHASE_3_IMPLEMENTATION_PLAN.md reviewed and accepted by owner on 17 Dec 2026.
+- [x] Owner selected `com.agasmus.quranfirst`; implementation must use it consistently for applicationId and namespace.
+- [x] Compose is accepted for the temporary shell only; final visual design remains OPEN.
+- [ ] Run the compatibility smoke build for the owner-approved AGP/Gradle/Kotlin/JDK tuple; pin/mark VERIFIED only after a clean result.
+- [x] API 24 remains POC-ONLY; compileSdk/targetSdk 36 are the approved current baseline, with target policy to be rechecked before release.
+- [x] Phase 3 shell scope excludes Accessibility, overlay, microphone, broad package visibility, Notification Listener, Tilawa runtime, and blocker logic.
+
 ## Gate 0.5 — Minimum Android + technical POC
 - [ ] minSdk kandidat bersumber dari dependency yang dipin; saat ini API 24 berdasarkan Tilawa Android 2.4.0 / ONNX Runtime Android.
 - [ ] Build/install dan init Tilawa Full diuji pada API 24/25 (emulator untuk smoke test; HP nyata wajib untuk mic, audio, dan OEM behavior).

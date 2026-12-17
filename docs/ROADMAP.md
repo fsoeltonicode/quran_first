@@ -6,7 +6,7 @@ Fase selesai bila exit criteria dibuktikan dan deliverable diterima pemilik.
 |---|---|---|
 | 1. Baseline audit | Akses, repo, files, branches, commits, build/test/CI state. | Selesai 16 Des 2026: repo kosong. |
 | 2. Documentation foundation | Brief, agent rules, requirements, architecture, keputusan, technical evidence, product research audit, workflow, QA, templates. | Dokumentasi dan audit riset tersedia; keputusan owner, hipotesis, risiko policy, serta gerbang POC terpisah jelas. |
-| 3. Android project foundation | Minimal Kotlin app, build config, proposal package ID, conventions; UI sementara sederhana. | Build/install pada baseline device; test runnable; tidak mengunci desain visual final. |
+| 3. Android project foundation | Rencana Fase 3 disetujui; minimal Kotlin app, build config, identitas resmi, conventions; UI sementara sederhana. | Identitas dan toolkit sementara sudah disetujui; toolchain lulus smoke build; app dapat build/install pada baseline device; test runnable; tidak mengunci desain visual final. |
 | 4. CI/CD foundation | GitHub Actions build/lint/unit tests/artifact; PR workflow dan repository protection. | PR checks jalan; APK QA dapat diunduh/ditelusuri. |
 | 5. Baseline APK | Build/test app shell minimal. | Pemilik konfirmasi startup/basic navigation. |
 | 6. Blocker spike | Policy/visibility feasibility first, then Accessibility event, package detection, overlay, Activity transition. | Ada jalur policy yang layak; device report; disclosure/consent dirancang; API 24/25 diuji bila kandidat minimum dipertahankan. |
@@ -27,3 +27,8 @@ POC dilakukan sebelum integrasi penuh. Mulai dari API 24/25 karena SDK Tilawa 2.
 - Verifikasi exact Tilawa API dan Full tier sebelum UX final.
 - Jangan finalisasi unlock sebelum semantik produk disetujui.
 - Jangan rilis sebelum Accessibility policy, disclosure, consent, permission, licenses, dan privacy review selesai.
+
+
+## Phase 3 preparation gate
+
+Proposal teknis dan implementation plan telah disiapkan pada docs/PHASE_3_TECHNICAL_PROPOSAL.md dan docs/PHASE_3_IMPLEMENTATION_PLAN.md. Dokumen ini bukan bukti bahwa aplikasi telah dibuat. Rencana Fase 3 dan arah fondasi telah disetujui pemilik: applicationId/namespace `com.agasmus.quranfirst`; Compose hanya untuk shell sementara; satu modul app; pemisahan tanggung jawab; dependency awal minimal; dan tanpa izin sensitif/fitur blocker pada shell kosong. Kombinasi AGP 8.13.2 / Gradle 8.13 / KGP + Compose plugin 2.3.10 / JDK 17 harus lulus smoke build sebelum digunakan. compileSdk/targetSdk 36 menjadi baseline saat ini; minSdk API 24 tetap POC-ONLY. Target API harus diperiksa ulang sebelum rilis. Tidak boleh ada integrasi Tilawa atau permission sensitif pada shell Phase 3.

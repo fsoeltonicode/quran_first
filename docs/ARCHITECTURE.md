@@ -1,11 +1,11 @@
 # Architecture Baseline — Quran First
 
-**Status:** Logical architecture. Kotlin ACCEPTED; UI toolkit dan desain visual tetap OPEN. Dokumen ini menetapkan tanggung jawab, bukan memaksakan framework UI, DI, database, atau pola tertentu.
+**Status:** Logical architecture. Kotlin ACCEPTED; Compose ACCEPTED hanya untuk shell sementara; desain visual final tetap OPEN. Dokumen ini menetapkan tanggung jawab, bukan memaksakan framework UI, DI, database, atau pola tertentu.
 
 ## Baseline implementasi yang disetujui
 - Bahasa: Kotlin.
 - UI POC: layar sementara paling sederhana yang cukup untuk membuktikan alur; bukan desain final.
-- UI toolkit (Compose/Views), tema, aset, dan layout final: belum diputuskan.
+- UI toolkit untuk shell: Jetpack Compose ACCEPTED. Tema, aset, layout final, dan visual produksi: tetap OPEN dan memerlukan keputusan desain terpisah.
 - Batas OS kandidat: minSdk API 24 (Android 7.0), POC-ONLY berdasarkan batas SDK Tilawa 2.4.0; belum VERIFIED.
 
 ## Komponen logis
@@ -62,9 +62,18 @@ Rancang dan uji service dicabut, event berulang, overlay gagal, process death, H
 Fail-safe: jangan unlock dari hasil tidak diketahui; perangkat tetap dapat digunakan dan pengguna dapat keluar/menonaktifkan perlindungan.
 
 ## Masih terbuka
-Compose/Views; pola state; DI; persistence; navigation; package/module layout; app picker/Package Visibility; mekanisme membuka Activity dari overlay; kebutuhan foreground service; targetSdk; verifikasi minSdk API 24 melalui POC; desain visual; process-death/reboot semantics.
+pola state; DI framework; persistence; navigation; detail package/module; targetSdk policy saat release; app picker/Package Visibility; mekanisme membuka Activity dari overlay; kebutuhan foreground service; verifikasi minSdk API 24 melalui POC; desain visual; process-death/reboot semantics.
 
 Jangan pilih otomatis. Buat technical spike dan ADR untuk keputusan lintas modul.
 
 ## Gerbang arsitektur produksi
 Freeze produksi setelah blocker POC, Play policy review, audio/microphone lifecycle, Tilawa evaluation, dan privacy/security review selesai.
+
+
+## Phase 3 project foundation proposal
+
+Proposal dan implementation plan Fase 3 tersedia di:
+- docs/PHASE_3_TECHNICAL_PROPOSAL.md
+- docs/PHASE_3_IMPLEMENTATION_PLAN.md
+
+Baseline Fase 3 yang disetujui: AGP 8.13.2, Gradle 8.13, KGP/Compose compiler plugin 2.3.10, JDK 17, compileSdk 36, targetSdk 36, dan minSdk 24 sebagai kandidat POC-only. Toolchain masih harus lulus smoke build sebelum diberi status VERIFIED. Application ID/namespace `com.agasmus.quranfirst` dan Compose untuk shell sementara telah disetujui pemilik. Desain visual final tetap terbuka. Fase 3 dimulai dengan satu modul app; jangan menambahkan engine Tilawa atau permission sensitif ke shell kosong.
