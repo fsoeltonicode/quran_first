@@ -142,6 +142,7 @@ Sebelum mengubah repository atau memberi saran teknis:
 | Compose atau Views | PROPOSED: Compose untuk shell sementara; final toolkit tetap menunggu review pemilik | Riset Android merekomendasikan Compose untuk app baru. Proposal menyarankan hanya untuk shell sementara; ini bukan persetujuan desain visual atau keputusan produksi. |
 | Application ID / package name | OPEN — blocking sebelum identitas aplikasi dibuat | Proposal tidak mengarang domain/package. Pemilik perlu menyediakan atau menyetujui applicationId dan namespace yang stabil sebelum kode dibuat. |
 | targetSdk | PROPOSED: API 36 untuk baseline distribusi saat ini | Per 17 Des 2026, Play mensyaratkan API 36+ untuk app baru/update; recheck sebelum release. Proposal belum menjadikan ini keputusan produksi permanen. |
+| Toolchain Android Phase 3 | PROPOSED: AGP 8.13.2 / Gradle 8.13 / KGP 2.3.10 / JDK 17 | Selaras dengan AGP 8.13 dan kompatibilitas Kotlin yang dipublikasikan; belum smoke-tested. AGP 9.6.0-rc01 masih preview dan bukan baseline stabil. |
 | Batas min/max input ayat manual | OPEN | Ajukan rekomendasi berdasar UX dan batas data/engine; jangan menolak input sah tanpa definisi. |
 | Aturan completion validator | OPEN / design required | Definisikan confidence, partial, missed/wrong/repeated words, koreksi diri, noise, timeout, dan retry; buat unit tests sebelum unlock nyata. |
 | Passage lintas surah dan akhir mushaf | OPEN / design required | Tentukan sumber indeks Quran/reference yang tervalidasi dan berlisensi; uji batas surah dan akhir mushaf. |
@@ -190,8 +191,10 @@ Status yang digunakan:
   - **Keterangan:** Mencakup owner gates, work breakdown, cakupan file, test plan, manual checks, dan format laporan penyelesaian. Dokumen ini bukan bukti implementasi.
 - [ ] Buat proyek native Android Kotlin minimal di branch fitur tersendiri.
   - **Keterangan:** Struktur harus benar-benar dapat di-sync/build. Jangan menambahkan fitur blocker, engine, atau permission besar ke shell awal.
-- [ ] Tentukan proposal sementara untuk application ID, minSdk, targetSdk, dan struktur modul.
-  - **Keterangan:** minSdk API 24 hanya kandidat POC; targetSdk dan application ID masih OPEN. Berikan rekomendasi berbasis riset dan minta persetujuan pemilik bila keputusan itu akan mengikat instalasi/identitas jangka panjang.
+- [x] Susun proposal sementara minSdk, targetSdk, struktur modul, dan arsitektur shell.
+  - **Keterangan:** minSdk API 24 tetap POC-ONLY; targetSdk API 36 diusulkan berdasarkan kebijakan Play per 17 Desember 2026; satu modul app dan Compose untuk shell sementara diusulkan. Semua masih memerlukan persetujuan/smoke build sesuai proposal.
+- [ ] Dapatkan application ID/namespace yang disetujui pemilik.
+  - **Keterangan:** Identitas permanen tidak boleh dikarang. Pemilik harus menyediakan atau menyetujui identifier sebelum implementasi shell menetapkannya.
 - [ ] Buat layar sementara paling sederhana yang menandakan aplikasi dapat dibuka.
   - **Keterangan:** Fokus pada startup dan navigasi dasar. Tidak ada persetujuan untuk desain final atau pilihan Compose/Views hanya karena satu toolkit dipakai sementara.
 - [ ] Pastikan proyek dapat dibangun bersih dan dipasang pada emulator/perangkat baseline.
@@ -389,7 +392,7 @@ Sebelum coding:
 1. Review bersama pemilik proposal teknis dan implementation plan pada PR dokumentasi ini.
 2. Dapatkan applicationId/namespace yang disetujui pemilik. Jangan menciptakan identitas permanen sendiri.
 3. Dapatkan persetujuan penggunaan Compose untuk shell sementara, atau pilih alternatif yang disetujui. Persetujuan shell bukan persetujuan desain visual final.
-4. Lakukan smoke build toolchain usulan AGP 8.13.2 / Gradle 8.13 / KGP + Compose plugin 2.3.10 / JDK 17. Jika gagal, perbaiki berdasarkan dokumentasi resmi dan catat bukti sebelum membekukan versi.
+4. Lakukan smoke build toolchain usulan AGP 8.13.2 / Gradle 8.13 / KGP + Compose plugin 2.3.10 / JDK 17. Jika gagal, perbaiki berdasarkan dokumentasi resmi dan catat bukti sebelum membekukan versi. AGP 9.6.0-rc01 adalah preview pada 17 Desember 2026 dan jangan dianggap stable.
 5. Buat branch implementasi terpisah, misalnya feat/android-project-foundation. Jangan memakai branch dokumentasi untuk coding.
 6. Bangun satu modul app dan layar sementara paling sederhana. Jangan menambahkan Tilawa, blocker, AccessibilityService, overlay, microphone, app picker, atau permission sensitif.
 7. Tambahkan unit test, instrumented smoke test, Compose UI test bila toolkit disetujui, lint, dan README developer setup.
