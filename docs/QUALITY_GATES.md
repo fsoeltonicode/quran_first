@@ -77,7 +77,7 @@ AI tidak boleh mengklaim device verification tanpa bukti HP nyata.
 | Gate / check | Current result | Evidence / boundary |
 |---|---|---|
 | Gate 0.25 — owner-approved foundation | PASS | Application ID, temporary Compose shell and scope freeze followed; toolchain smoke passed. |
-| Gate 2 — automated verification | PASS FOR SHELL | App validation run #50067775676: build, 2 JVM tests, lint, merged manifest audit and 2 Android 36 instrumented UI tests passed. Lint has 8 triaged warnings; full transitive dependency/license/vulnerability scan NOT RUN. |
+| Gate 2 — automated verification | PASS FOR CURRENT APP CLASSPATH | Latest Android app validation is being rerun on PR source SHA 3b99b3853e0d7cd8dc4313e377f130ce4cd109be; build, 2 JVM tests, lint (8 warnings), merged manifest audit and QA APK/checksum upload have passed; emulator instrumentation is the remaining active step. Dependency audit run [#50485620560](https://github.com/fsoeltonicode/quran_first/actions/runs/50485620560) passed: 260 SBOM components, OSV exit 0/no findings, license report reviewed. Build plugins/toolchain internals are excluded from this app-classpath SBOM and are tested separately. |
 | Gate 3 — QA APK readiness | PASS FOR DEBUG QA ARTIFACT | APK artifact `17122707448`; app ID `com.agasmus.quranfirst`, version 0.1.0/code 1, commit/run, SHA-256 and reports recorded; emulator instrumentation installed/launched the app. Debug APK is not release-signed. |
 | Gate 4 — owner device validation | NOT RUN / PENDING | No physical handset model/API or owner manual result exists yet. Emulator is not a substitute. |
 | Gate 5 — merge readiness | PENDING | PR #4 is OPEN/DRAFT and not merged; explicit owner approval remains required. |
