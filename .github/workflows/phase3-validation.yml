@@ -35,7 +35,7 @@ permissions:
 
 concurrency:
   group: phase3-app-validation-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   android-validation:
