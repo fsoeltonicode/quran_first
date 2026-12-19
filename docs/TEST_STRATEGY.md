@@ -80,7 +80,7 @@ These test IDs apply only to the initial launchable app shell. They do not verif
 | P3-T05 | Instrumented | Launch app on emulator/device | Smoke test confirms app launch |
 | P3-T06 | Compose UI | Assert temporary content and trigger a basic interaction | Semantics-based UI test passes |
 | P3-T07 | Privacy | Inspect merged manifest | No unnecessary sensitive/special permissions |
-| P3-T08 | Reproducibility | Build using documented Wrapper/JDK/SDK prerequisites | Clean checkout reproduces build |
+| P3-T08 | GitHub-only QA handoff | Follow README to the completed Android validation run | Owner identifies commit and downloads APK plus unit/instrumented reports |
 
 ### Executed Phase 3 CI commands and evidence — 19 December 2026
 
@@ -111,7 +111,7 @@ java -version
 | P3-T05 | PASS ON EMULATOR | MainActivity launched and screen assertions passed on Android 36 emulator; physical-device test remains NOT RUN. |
 | P3-T06 | PASS | Compose semantics test asserted welcome content and button interaction/counter update. |
 | P3-T07 | PASS | Merged manifest XML audit passed; no sensitive app permission, service or `<queries>` declaration. |
-| P3-T08 | PASS IN CLEAN CI | The GitHub clean runner reproduced the project build from checkout. Independent developer workstation/Android Studio sync remains NOT RUN. |
+| P3-T08 | PENDING CURRENT DOC RUN | The prior clean CI build passed; the revised GitHub-only owner instructions await a fresh successful run with APK and test-report artifacts for the current commit. |
 
 Instrumented XML report artifact `17124991103` shows: **2 tests, 0 failures, 0 errors, 0 skipped**. The APK QA artifact `17122707448` contains the debug APK, SHA256SUMS, JVM test report and lint HTML report. Recomputed APK SHA-256: `03d80ec3e4315edb017583e1872d29dbb58980028bba4780898097bc79e937ae`.
 
@@ -132,7 +132,7 @@ The lint task succeeded but emitted 8 warnings. They are not to be described as 
 
 - Manual install/startup/background-return/close-relaunch checks on the owner's physical phone.
 - API24/25 device test and OEM-specific behavior.
-- Android Studio sync on a separate contributor workstation.
+- Android Studio sync on a separate contributor workstation is NOT REQUIRED for the owner GitHub-only workflow; no local developer validation is claimed.
 - Full transitive dependency license and vulnerability scan.
 - All blocker/audio/mic/Tilawa/validator/unlock/timer tests: those features are not implemented in Phase 3.
 
@@ -152,4 +152,4 @@ macOS/Linux:
 - ./gradlew :app:lintDebug
 - ./gradlew :app:connectedDebugAndroidTest
 
-The CI command results above are executed evidence. The same local commands remain available for a developer reproduction. `connectedDebugAndroidTest` requires a running emulator or connected Android device; do not label a physical-device test as PASS based on emulator CI.
+The CI command results above are the official execution evidence. Local commands are optional for technical contributors and are not required of the owner. `connectedDebugAndroidTest` requires a running emulator or connected Android device; do not label a physical-device test as PASS based on emulator CI.
