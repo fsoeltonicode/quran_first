@@ -409,18 +409,18 @@ This verifies the two temporary Compose shell UI tests on the API36 emulator. It
 - Instrumented test result artifact ID: `17124991103`.
 - Artifact expiry shown by GitHub: 31 December 2026; recheck availability before distributing later.
 
-### Lint warning triage — 8 warnings
+### Lint warning triage — 10 warnings in the latest QA run
 
 | Count | Issue | Treatment / follow-up |
 |---:|---|---|
 | 1 | `OldTargetApi` | `targetSdk=36` is the owner-approved Phase 3 baseline. Recheck Play target requirements and Android behavior before release. |
 | 2 | `AndroidGradlePluginVersion` | Lint reports newer Gradle 8.14.9 and AGP 9.5.3. Keep the tested AGP 8.13.2 / Gradle 8.13 tuple in this PR; assess upgrades as a separate compatibility task. |
-| 1 | `GradleDependency` | Lint reports Compose BOM 2026.12.00 as newer. `TECHNICAL_EVIDENCE.md` records API 37 / AGP 9.1+ requirements for that BOM; current shell is compileSdk36 / AGP8.13.2. |
-| 2 | `NewerVersionAvailable` | Kotlin Android and Compose compiler plugins 2.5.0 are newer. Do not upgrade independently: current project is tested with KGP/Compose plugin 2.3.10 and Gradle 8.13. |
+| 2 | `GradleDependency` | Lint reports Activity Compose 1.13.1 and Compose BOM 2026.12.00 as newer. Keep the currently tested versions until a separate compatibility decision is made. |
+| 3 | `NewerVersionAvailable` | Kotlin Android/Compose plugins 2.5.0 and Gradle License Report 3.1.6 are newer. The latter is an audit build plugin, not an APK runtime dependency; assess separately. |
 | 1 | `DataExtractionRules` | Manifest sets `allowBackup=false`; lint notes this alone is deprecated for Android 12+ extraction behavior. Add explicit backup/data-extraction rules before storing meaningful local data or release. |
 | 1 | `MissingApplicationIcon` | Temporary shell has no launcher icon. Add an approved launcher asset before baseline/production distribution; final visual identity remains OPEN. |
 
-No lint errors were reported. The task passed with 8 warnings; do not call it zero-warning.
+No lint errors were reported. The latest task passed with 10 warnings; do not call it zero-warning.
 
 ### What is not proven by these results
 
