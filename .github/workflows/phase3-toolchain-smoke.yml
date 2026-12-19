@@ -1,0 +1,64 @@
+name: Phase 3 Toolchain Smoke Test
+
+on:
+  push:
+    branches:
+      - feat/android-project-foundation
+    paths:
+      - ".github/workflows/phase3-toolchain-smoke.yml"
+      - "tools/phase3-smoke/**"
+      - "gradle/**"
+      - "gradlew"
+      - "gradlew.bat"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/phase3-toolchain-smoke.yml"
+      - "tools/phase3-smoke/**"
+      - "gradle/**"
+      - "gradlew"
+      - "gradlew.bat"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase3-toolchain-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android-toolchain-smoke:
+    name: JDK 17 + AGP 8.13.2 + Gradle 8.13 + Kotlin/Compose 2.3.10
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK packages
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          packages: platform-tools platforms;android-36 build-tools;35.0.0
+
+      - name: Set up Gradle and validate Wrapper
+        uses: gradle/actions/setup-gradle@017a9effdb900e5b5b2fddfb590a105619dca3c3
+        with:
+          validate-wrappers: true
+
+      - name: Verify JDK and Gradle
+        run: |
+          java -version
+          ./gradlew --version
+
+      - name: Build temporary Compose smoke app
+        run: ./gradlew -p tools/phase3-smoke :app:assembleDebug --no-daemon --stacktrace
+
+      - name: Verify smoke APK exists
+        run: test -s tools/phase3-smoke/app/build/outputs/apk/debug/app-debug.apk

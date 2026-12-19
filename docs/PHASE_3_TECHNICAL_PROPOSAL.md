@@ -56,7 +56,9 @@ The owner has accepted this baseline as the direction for Phase 3. The exact com
 
 ## 3. Toolchain compatibility assessment
 
-AGP 9.6.0 is still a preview candidate as of this proposal date: the Android Gradle plugin API reference lists 9.5.3 as Current Release and 9.6.0-rc01 as Preview. The currently published Android Studio stable compatibility table lists Rabbit 3 as supporting AGP up to 9.5. The AGP 9.6 release notes specify Gradle 9.9.3 and default built-in KGP 2.5.0. Kotlin's fully-supported compatibility table lists KGP 2.5.0 only through Gradle 9.8.1 and AGP 9.4.1, so that exact AGP 9.6 / default KGP / Gradle combination is not established by the Kotlin table as fully supported. Treat 9.6 as a pre-release compatibility experiment, not a stable baseline.
+Per 17 December 2026, the latest official release pages list Android Studio Rabbit 3 and Android Gradle Plugin (AGP) 9.5.0 as Stable. AGP 9.5.0 requires Gradle 9.6.0 and JDK 17, and supports up to API 37. Kotlin 2.5.0 was released on 2 December 2026; its published fully-supported compatibility table covers Gradle 8.14–9.8.1 and AGP 8.8.2–9.4.1, so it does not yet document full support for AGP 9.5.0. The newest published Android/Kotlin toolchain is therefore not automatically the lowest-risk tuple for this project.
+
+The owner-approved first smoke-test tuple remains AGP 8.13.2 / Gradle 8.13 / KGP + Compose plugin 2.3.10 / JDK 17. It is not the newest tuple, but it is within the published compatibility ranges: AGP 8.13 requires Gradle 8.13 and JDK 17; KGP 2.3.10 lists Gradle 7.6.3–9.0 and AGP 8.2.2–9.0; Android Studio Rabbit 3 supports AGP through 9.5. Retain this already-approved candidate for the first smoke test rather than silently replacing it. A clean build is still required before it can be marked VERIFIED.
 
 ### Compatibility matrix
 
@@ -75,15 +77,16 @@ AGP 9.6.0 is still a preview candidate as of this proposal date: the Android Gra
 | Tilawa Android SDK | 2.4.0 | Upstream labels native Android SDK Experimental; v2.4.0 module has compileSdk 36, minSdk 24, Java 17 | Later POC; not included in shell |
 | Application ID / namespace | `com.agasmus.quranfirst` | Selected by owner; use consistently for applicationId and namespace. Changing applicationId after publication means a different Play app | ACCEPTED; implementation must apply consistently |
 
-### Why AGP 8.13.2 was selected for the first smoke test instead of AGP 9.6.0
+### Why AGP 8.13.2 remains the first smoke-test candidate instead of immediately moving to AGP 9.5.0
 
 - The pinned Tilawa v2.4.0 Android library build and its example use the AGP 8.13 generation and compileSdk 36.
 - AGP 8.13 requires Gradle 8.13 and JDK 17, and supports API 36.1.
 - KGP 2.3.10 is listed by Kotlin as fully compatible with Gradle 8.13 and AGP 8.13.
-- The currently listed Android Studio Rabbit 3 stable release supports AGP through 9.5; AGP 9.6 is beyond that currently listed upper bound.
-- AGP 9.6 requires Gradle 9.9.3 and has built-in Kotlin with default KGP 2.5.0. It remains a valid later candidate for a dedicated compatibility spike, but it is not the lowest-risk first baseline without verifying IDE support and every Gradle/Kotlin plugin used by the project.
+- Android Studio Rabbit 3 is Stable and supports AGP versions through 9.5, so AGP 8.13 is within the IDE's published range.
+- AGP 9.5.0 is also Stable, but it requires Gradle 9.6.0. Although Kotlin 2.5.0 is the latest stable Kotlin release, the current Kotlin compatibility table lists full AGP support only through 9.4.1. The exact AGP 9.5.0 + Kotlin 2.5.0 tuple is therefore not yet established as fully supported by that table.
+- The previously approved AGP 8.13.2 / Gradle 8.13 / KGP 2.3.10 tuple has direct overlap across the published AGP, Gradle, Kotlin, and Android Studio support ranges. It also matches the AGP generation used by the pinned Tilawa v2.4.0 Android build example, which will matter in a later phase.
 
-This is a risk-based proposal, not a claim that AGP 9.6 is defective. Revisit when the stable Android Studio compatibility table and dependency ecosystem support it, or when a project requirement needs its newer features.
+This is a conservative, evidence-based first-test choice, not a claim that AGP 9.5.0 is defective or unsuitable. Reassess the newer stable tuple when Kotlin's fully-supported table includes AGP 9.5 or a project requirement justifies a separate compatibility spike.
 
 ## 4. Android SDK strategy
 
@@ -263,8 +266,8 @@ Checked on 17 December 2026 unless otherwise stated. These sources establish doc
 
 ### Android / AGP / Android Studio
 - AGP 8.13 release notes and compatibility: https://developer.android.com/build/releases/agp-8-13-0-release-notes
-- AGP API reference (current stable 9.5.3; preview 9.6.0-rc01): https://developer.android.com/reference/tools/gradle-api
-- AGP 9.6 release notes (preview candidate, not selected): https://developer.android.com/build/releases/agp-9-6-0-release-notes
+- AGP 9.5.0 release notes and compatibility (current stable as checked 17 Dec 2026): https://developer.android.com/build/releases/agp-9-5-0-release-notes
+- AGP API reference: https://developer.android.com/reference/tools/gradle-api
 - Android Studio / AGP compatibility matrix: https://developer.android.com/build/releases/about-agp
 - Android Studio releases: https://developer.android.com/studio/releases
 - Android build structure: https://developer.android.com/build/android-build-structure
@@ -273,6 +276,7 @@ Checked on 17 December 2026 unless otherwise stated. These sources establish doc
 
 ### Kotlin / Gradle
 - Kotlin Gradle compatibility table: https://kotlinlang.org/docs/gradle-configure-project.html
+- Kotlin release history (Kotlin 2.5.0 released 2 Dec 2026): https://kotlinlang.org/releases.html
 - Kotlin Compose compiler Gradle plugin: https://kotlinlang.org/docs/compose-compiler-migration-guide.html
 - Gradle Wrapper/security best practices: https://docs.gradle.org/current/userguide/best_practices_security.html
 - Gradle dependency verification: https://docs.gradle.org/current/userguide/dependency_verification.html

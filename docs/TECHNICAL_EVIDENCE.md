@@ -198,15 +198,26 @@ This section records the research supporting the Phase 3 proposal. It does not m
 | targetSdk | 36 | Google Play policy page says new apps and updates must target API 36+ from 31 Aug 2026 | OWNER-APPROVED CURRENT BASELINE; policy recheck before release |
 | minSdk | 24 | Pinned Tilawa SDK v2.4.0 uses minSdk 24 due to ONNX Runtime Android floor | POC-ONLY; device behavior not verified |
 
-### Reasons for preferring AGP 8.13.2 for the first project shell
+### Current stable versions and why the approved first-test tuple is retained (rechecked 17 December 2026)
 
 1. The pinned Tilawa Android SDK v2.4.0 library build and example are from the AGP 8.13 generation, use compileSdk 36, minSdk 24, and Java 17.
-2. Official AGP 8.13 release notes specify Gradle 8.13 and JDK 17.
-3. Kotlin's compatibility table lists KGP 2.3.10 as fully supported with Gradle 8.13 and AGP 8.13.
-4. Android Studio's currently published Rabbit 3 stable compatibility table has AGP 9.5 as its upper listed release. AGP 9.6 is not listed as supported by that stable IDE release at the time of this check.
-5. Android Gradle plugin API reference currently lists 9.5.3 as Current Release and 9.6.0-rc01 as Preview. AGP 9.6 release notes specify Gradle 9.9.3 and built-in Kotlin defaulting to KGP 2.5.0. Kotlin's compatibility table lists KGP 2.5.0 fully supported only through Gradle 9.8.1 and AGP 9.4.1; therefore the exact AGP 9.6 / Gradle 9.9.3 / default KGP 2.5.0 tuple is not established by that table. Treat AGP 9.6 as a preview experiment requiring matching preview IDE/toolchain, not as the stable Phase 3 baseline.
+2. Official AGP 8.13 release notes specify Gradle 8.13 and JDK 17, and note that AGP 8.13.2 includes R8 support for Kotlin 2.3.
+3. Kotlin's compatibility table lists KGP 2.3.10 as fully supported with Gradle 7.6.3–9.0 and AGP 8.2.2–9.0, which includes Gradle 8.13 and AGP 8.13.2.
+4. Android Studio Rabbit 3 and AGP 9.5.0 are currently listed as Stable. Rabbit 3 supports AGP 7.1–9.5.
+5. AGP 9.5.0 requires Gradle 9.6.0 and JDK 17. Kotlin 2.5.0 was released on 2 December 2026, but its fully-supported compatibility table currently lists AGP only through 9.4.1 (and Gradle 8.14–9.8.1). The exact AGP 9.5.0 + KGP 2.5.0 combination is therefore not documented as fully supported by the Kotlin table.
+6. The owner-approved AGP 8.13.2 / Gradle 8.13 / KGP + Compose plugin 2.3.10 / JDK 17 candidate remains inside the published support ranges and is a conservative first smoke-test tuple. It is not the newest possible stack, and it is not VERIFIED until a clean build succeeds in the actual Quran First project.
 
-The owner approved this version tuple for the first compatibility smoke test. Neither AGP 8.13.2 nor the complete version tuple is VERIFIED until a clean Gradle sync/build succeeds in the actual Quran First repository.
+### Actual smoke-test environment check (17 December 2026)
+
+The available execution environment for this task was inspected, but it is not a configured Android development machine:
+
+- Java present: OpenJDK 21.0.12.1. The approved build runtime requires JDK 17; JDK 17 is not installed in this environment.
+- Gradle: no system `gradle` command is installed. The repository does not yet contain a Gradle Wrapper because the Android project has not been created.
+- Android SDK: `ANDROID_HOME` and `ANDROID_SDK_ROOT` are unset; `adb`, `sdkmanager`, and `avdmanager` are unavailable.
+- Android Studio: not installed/available in this environment.
+- Network access from this execution environment cannot resolve the Gradle, Adoptium, or Android SDK download hosts, so the missing toolchain could not be provisioned here.
+
+**Result: BLOCKED / NOT RUN.** No Gradle sync, Android assemble, unit test, lint, instrumented test, or emulator/device test was run. This is an environment limitation, not evidence that the approved version tuple fails or succeeds. The smoke test remains outstanding on a configured Android development environment.
 
 ### SDK semantics and distribution policy
 
@@ -231,11 +242,12 @@ API 24 / Android 7.0 remains a candidate only because of the Tilawa dependency f
 ### Primary sources
 
 - AGP 8.13 release notes: https://developer.android.com/build/releases/agp-8-13-0-release-notes
-- AGP API reference (current stable and previews): https://developer.android.com/reference/tools/gradle-api
-- AGP 9.6.0 release notes (preview alternative): https://developer.android.com/build/releases/agp-9-6-0-release-notes
+- AGP 9.5.0 release notes and compatibility (current stable): https://developer.android.com/build/releases/agp-9-5-0-release-notes
+- AGP API reference: https://developer.android.com/reference/tools/gradle-api
 - Android Studio / AGP compatibility: https://developer.android.com/build/releases/about-agp
 - Android Studio stable releases: https://developer.android.com/studio/releases
 - Kotlin Gradle compatibility: https://kotlinlang.org/docs/gradle-configure-project.html
+- Kotlin release history: https://kotlinlang.org/releases.html
 - Kotlin Compose compiler plugin: https://kotlinlang.org/docs/compose-compiler-migration-guide.html
 - Android build structure: https://developer.android.com/build/android-build-structure
 - Android architecture recommendations: https://developer.android.com/topic/architecture/recommendations
@@ -247,3 +259,196 @@ API 24 / Android 7.0 remains a candidate only because of the Tilawa dependency f
 - Tilawa Android SDK v2.4.0 README: https://github.com/yazinsai/tilawa/blob/v2.4.0/packages/tilawa-android/README.md
 - Tilawa Android library build v2.4.0: https://github.com/yazinsai/tilawa/blob/v2.4.0/packages/tilawa-android/tilawa/build.gradle.kts
 - Tilawa Android example build v2.4.0: https://github.com/yazinsai/tilawa/blob/v2.4.0/packages/tilawa-android/example/build.gradle.kts
+
+
+## 6. Phase 3 Android toolchain smoke and initial app validation — 17 December 2026 (historical attempts)
+
+### Approved toolchain smoke result
+
+**Status: VERIFIED by GitHub Actions smoke build.**
+
+Workflow: https://github.com/fsoeltonicode/quran_first/actions/runs/50054654865  
+Commit tested: `6dcde43061fffa5c5240a208fca894d95e2e6ff4`  
+Runner: Ubuntu 24.04, Temurin JDK 17.0.21+2, Android SDK Platform 36.
+
+The clean runner completed:
+- JDK 17 setup.
+- Android SDK packages setup (platform-tools, platforms;android-36, build-tools;35.0.0).
+- Gradle Wrapper validation via gradle/actions `validate-wrappers: true`.
+- `java -version` and `./gradlew --version`.
+- `./gradlew -p tools/phase3-smoke :app:assembleDebug --no-daemon --stacktrace`.
+- Explicit APK existence check for `tools/phase3-smoke/app/build/outputs/apk/debug/app-debug.apk`.
+
+The exact tested version tuple:
+| Component | Version |
+|---|---|
+| JDK | 17 (runner resolved Temurin 17.0.21+2) |
+| AGP | 8.13.2 |
+| Gradle Wrapper | 8.13 |
+| Kotlin Gradle Plugin | 2.3.10 |
+| Kotlin Compose compiler plugin | 2.3.10 |
+| compileSdk / Android SDK | 36 |
+| Compose BOM | 2026.04.01 |
+
+### Compose BOM compatibility investigation
+
+Two later BOM trains were rejected by actual AAR metadata checks under the owner-approved AGP8.13.2 / compileSdk36 baseline:
+- BOM `2026.12.00` resolved Compose UI 1.13.1 / Material3 1.5.0, which reported a requirement for Android API37 and AGP9.1.0 or later.
+- BOM `2026.09.00` resolved Compose 1.12.1, which also reported a requirement for API37 and AGP9.1.0 or later.
+
+The April 2026 Compose stable release documents BOM `2026.04.01` and Compose 1.11.0. That is the BOM now pinned in the smoke fixture and application Version Catalog. The successful smoke run proves that the selected baseline builds together; it does not prove that any future Compose BOM can be substituted without repeating compatibility checks.
+
+Sources:
+- AGP 8.13 release notes: https://developer.android.com/build/releases/agp-8-13-0-release-notes
+- Kotlin Gradle plugin compatibility: https://kotlinlang.org/docs/gradle-configure-project.html
+- Gradle release checksum list: https://gradle.org/release-checksums/
+- Compose April 2026 release notes: https://developer.android.com/blog/posts/what-s-new-in-the-jetpack-compose-april-26-release
+- Compose August 2026 release notes: https://developer.android.com/blog/posts/what-s-new-in-the-jetpack-compose-august-26-release
+
+### Android app initial validation
+
+Workflow: https://github.com/fsoeltonicode/quran_first/actions/runs/50054797811  
+Commit tested: `5ce1a5e812ec6f9cbe868a01bc2088144273ab64`.
+
+Verified successful steps at snapshot time:
+- `java -version`, `./gradlew --version`, `./gradlew projects`.
+- `./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --no-daemon --stacktrace`.
+
+The emulator step `:app:connectedDebugAndroidTest` (Android API36, Google APIs, x86_64) was still running at snapshot time. Its result must be refreshed before marking instrumented tests complete or sharing the QA artifact.
+
+### Manifest, dependencies, and privacy — source review
+
+Source review of `app/src/main/AndroidManifest.xml` confirmed:
+- One exported launcher MainActivity.
+- No `<uses-permission>` declarations.
+- No AccessibilityService, NotificationListenerService, foreground service, overlay, or broad package query declarations.
+
+Pinned application dependencies are limited to Activity Compose, Compose UI/Material3/tooling/UI test, JUnit, AndroidX Test Runner/Ext JUnit and Espresso. No Tilawa, database, DataStore, DI framework, backend, analytics, or microphone dependency is included in this shell.
+
+**Important limitation:** this section records source-manifest review only. The generated merged manifest must still be inspected before marking P3-AC07 VERIFIED. No physical HP has been tested; minSdk24 remains POC-only.
+
+
+## 7. Phase 3 manifest audit and build-verified APK — 17 December 2026 (historical snapshot)
+
+### Main app validation on the current PR commit
+
+Workflow: https://github.com/fsoeltonicode/quran_first/actions/runs/50058251760  
+Commit: `6a629f1a9c550cdc9051aac1cd071a90c3f0a480`.
+
+Verified PASS:
+- JDK17, Android SDK36, Gradle Wrapper checksum validation, and Gradle project configuration.
+- `:app:assembleDebug`.
+- `:app:testDebugUnitTest` — two tests.
+- `:app:lintDebug`.
+- Merged app manifest audit.
+- APK SHA-256 generation and artifact upload.
+
+### Merged manifest result
+
+The first broad grep-based audit was deliberately rejected because it treated every `uses-permission` and receiver `android:permission` attribute as sensitive. Inspection of the actual merged manifest showed:
+- AndroidX Core generates `com.agasmus.quranfirst.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, declared package-locally with `protectionLevel="signature"`. This is an app-scoped internal compatibility permission.
+- AndroidX Profile Installer's exported receiver is restricted by `android.permission.DUMP`; this is a receiver access restriction, not an app `uses-permission` request.
+- There are no microphone, overlay, accessibility, notification-listener, broad package-inventory, or app service declarations.
+- There are no package visibility `<queries>` declarations.
+
+The workflow now parses the merged XML structurally. Its allowlist accepts only the exact package-local AndroidX signature permission; other requested permissions, any service, or package visibility query fail the audit.
+
+### APK QA artifact
+
+- Workflow: https://github.com/fsoeltonicode/quran_first/actions/runs/50058251760
+- Artifact ID: `17117599339`
+- Artifact name: `quran-first-qa-b4f6e23905278e0d65f585a6c5af4123272df197`
+- GitHub artifact ZIP SHA-256: `0fff0e95152a9a9dd14cd835360e701fd7f0760d6e8fc3c273bdaecd6923912b`
+- APK SHA-256 (verified against the bundled checksum file): `b6e2817b1568e984a91d0415407547dab49f5949374a13c554ea581345575725`
+- Artifact expiration: 31 December 2026.
+- Artifact contains debug APK, SHA256SUMS, JVM unit-test HTML report, and lint HTML report.
+
+This is a build-verified debug QA APK. The emulator instrumented UI test was still running when this evidence snapshot was written; manual physical-device test was not performed. No release signing is included and no production-feature behavior is claimed.
+
+
+## 8. Phase 3 emulator UI test result — 17 December 2026 (historical run; superseded by Section 9)
+
+**Status: PASS.** Latest full app validation: [GitHub Actions run #50062895423](https://github.com/fsoeltonicode/quran_first/actions/runs/50062895423), PR branch commit 51ede08a35a7f00f1e42c9fa35603f485919d4f0.
+
+The first attempts failed before tests could execute because the hosted Linux runner did not expose a hardware CPU accelerator to the Android emulator. The emulator log stated: “Software CPU emulation (-accel off) is not supported”, followed by ADB reporting “emulator-5554 not found” and “Timeout waiting for emulator to boot”. This was a CI emulator provisioning failure, not an app test assertion failure.
+
+The workflow was corrected to set ANDROID_I_WANT_MY_TCG=yes for the emulator step, which allows the Android emulator's TCG software CPU fallback, and the boot timeout was increased. On the successful run:
+
+- Android 36 / Google APIs / x86_64 emulator booted successfully (runner reported boot completed in 717785 ms).
+- :app:connectedDebugAndroidTest: **2 tests started; 2/2 completed; 0 skipped; 0 failed**.
+- Gradle reported **BUILD SUCCESSFUL** for instrumented UI tests.
+- Build, JVM unit tests, lint, merged manifest audit, checksum generation, APK upload, and instrumented-result upload all passed.
+- Toolchain smoke check: [run #50062895460](https://github.com/fsoeltonicode/quran_first/actions/runs/50062895460) — SUCCESS.
+
+Artifacts from the successful validation run:
+- QA APK artifact ID: 17121511550.
+- Instrumented test result artifact ID: 17123425860.
+
+This verifies the two temporary Compose shell UI tests on the API36 emulator. It does **not** replace a manual physical handset test, prove API24/25 support, or validate future blocker/audio/Tilawa functionality.
+
+
+## 9. Latest Phase 3 CI, artifact and lint reconciliation — 19 December 2026
+
+**Repository/PR state:** [PR #4](https://github.com/fsoeltonicode/quran_first/pull/4) remains OPEN/DRAFT/NOT MERGED. Main branch remains at the PR base commit `40c139b9b5dc64f234d23f22aa66c47032312dab`. The verified implementation branch head before these documentation updates was `b82ea1e051b55a0beb5be06677583441bd8a46fe`.
+
+### Latest CI evidence
+
+- App validation: [run #50067775676](https://github.com/fsoeltonicode/quran_first/actions/runs/50067775676) — SUCCESS on the verified PR head.
+- Toolchain smoke: [run #50067775663](https://github.com/fsoeltonicode/quran_first/actions/runs/50067775663) — SUCCESS.
+- App job completed: JDK17 setup, Android SDK36, Wrapper validation, Gradle project configuration, `:app:assembleDebug`, `:app:testDebugUnitTest`, `:app:lintDebug`, merged-manifest audit, APK checksum/upload, `:app:connectedDebugAndroidTest`, and instrumented-result upload.
+- JVM test report: 2 tests, 0 failures.
+- Instrumented XML report: 2 tests, 0 failures, 0 errors, 0 skipped; tests were `welcomeScreenShowsExpectedContent` and `sampleInteractionUpdatesTheCounter` on Android 36 emulator.
+
+### QA APK artifact — current verified build
+
+- Workflow run: `50067775676`.
+- APK artifact ID: `17122707448`.
+- Artifact ZIP SHA-256: `47a54548fae12b4508833984db928e71bdda563e28f8169c324a4b3799abd01c`.
+- APK SHA-256 independently recomputed from the downloaded artifact: `03d80ec3e4315edb017583e1872d29dbb58980028bba4780898097bc79e937ae`; it matches `SHA256SUMS.txt` inside the artifact.
+- APK metadata read from the APK: package `com.agasmus.quranfirst`, versionName `0.1.0`, versionCode `1`, minSdk `24`, targetSdk `36`; debug package, not release-signed.
+- Instrumented test result artifact ID: `17124991103`.
+- Artifact expiry shown by GitHub: 31 December 2026; recheck availability before distributing later.
+
+### Lint warning triage — 10 warnings in the latest QA run
+
+| Count | Issue | Treatment / follow-up |
+|---:|---|---|
+| 1 | `OldTargetApi` | `targetSdk=36` is the owner-approved Phase 3 baseline. Recheck Play target requirements and Android behavior before release. |
+| 2 | `AndroidGradlePluginVersion` | Lint reports newer Gradle 8.14.9 and AGP 9.5.3. Keep the tested AGP 8.13.2 / Gradle 8.13 tuple in this PR; assess upgrades as a separate compatibility task. |
+| 2 | `GradleDependency` | Lint reports Activity Compose 1.13.1 and Compose BOM 2026.12.00 as newer. Keep the currently tested versions until a separate compatibility decision is made. |
+| 3 | `NewerVersionAvailable` | Kotlin Android/Compose plugins 2.5.0 and Gradle License Report 3.1.6 are newer. The latter is an audit build plugin, not an APK runtime dependency; assess separately. |
+| 1 | `DataExtractionRules` | Manifest sets `allowBackup=false`; lint notes this alone is deprecated for Android 12+ extraction behavior. Add explicit backup/data-extraction rules before storing meaningful local data or release. |
+| 1 | `MissingApplicationIcon` | Temporary shell has no launcher icon. Add an approved launcher asset before baseline/production distribution; final visual identity remains OPEN. |
+
+No lint errors were reported. The latest task passed with 10 warnings; do not call it zero-warning.
+
+### What is not proven by these results
+
+- No owner physical handset has been tested; Android 36 emulator is the only device evidence for this shell.
+- API24/25 and OEM compatibility are not verified; minSdk 24 remains POC-only.
+- Android Studio sync on a developer workstation and independent second-contributor local reproduction are NOT REQUIRED for the owner GitHub-only workflow; no local developer validation is claimed.
+- App-classpath transitive dependency/license/vulnerability audit: PASS, see Section 10. Gradle/AGP/Kotlin build plugins/toolchain internals are outside that SBOM and are separately pinned/smoke-tested.
+- The tests do not exercise blocker, app picker, Accessibility, overlay, target-app audio control, microphone, Tilawa, Quran validator, unlock or timer; none of those features is part of this shell.
+
+### Follow-up before baseline/release
+
+Resolve or explicitly accept `DataExtractionRules` behavior before storing meaningful local data; add a launcher icon after visual assets are approved; reassess targetSdk/toolchain versions at the release gate. Keep the owner-approved, tested versions pinned for this PR rather than making unrequested upgrades to silence lint warnings.
+
+## 10. P3-06 dependency, license and vulnerability audit — 19 December 2026
+
+**Scope:** Resolved Android app classpaths only: `releaseRuntimeClasspath`, `debugUnitTestRuntimeClasspath`, and `debugAndroidTestRuntimeClasspath`. This is not a scan of Gradle/AGP/Kotlin build plugin internals, the GitHub runner image, or future product SDKs/models/assets.
+
+**Evidence — latest PR audit on source SHA `3b99b3853e0d7cd8dc4313e377f130ce4cd109be`:**
+- Dependency and License Audit PR run [#50485620560](https://github.com/fsoeltonicode/quran_first/actions/runs/50485620560): **SUCCESS**.
+- Push audit run [#50485613888](https://github.com/fsoeltonicode/quran_first/actions/runs/50485613888): **SUCCESS**.
+- CycloneDX SBOM: 260 components; 136 non-test and 124 test-only components.
+- License inventory CSV: 132 rows, zero blank license fields. SBOM component metadata: 259/260 have license metadata; the only metadata omission is the first-party `QuranFirst:app@unspecified` module, not a third-party library.
+- Four components with non-primary license declarations are test-only: JUnit EPL-1.0; JNA/JNA Platform LGPL-2.1-only; and javax.annotation CDDL-1.0 OR GPL-2.0-with-classpath-exception. These are disclosed for technical/legal review; no such license component is in the app release runtime inventory.
+- OSV Scanner with `fail-on-vuln=true`: 260 packages scanned, exit code 0, no matching vulnerability findings on the updated SBOM. Initial scan had 83 matches across 16 test-only packages (2 Critical, 37 High, 40 Medium, 2 Low, 2 Unknown). Guava, protobuf and Netty were updated only within configurations whose names contain `test`; release runtime was not forced to those versions.
+- Test-only overrides: Guava `33.7.2-android`; protobuf `3.25.5`; Netty `4.1.137.Final`. Build/test CI must continue to verify those overrides.
+
+**Artifacts:**
+- SBOM and license reports: [artifact 17309191494](https://github.com/fsoeltonicode/quran_first/actions/runs/50485620560/artifacts/17309191494), ZIP digest `sha256:64ee52108a05800b14de1655d7f65ba3d04f161daf725015bbd82fc405117441`.
+- OSV SARIF: [artifact 17308373311](https://github.com/fsoeltonicode/quran_first/actions/runs/50485620560/artifacts/17308373311).
+
+**Interpretation and remaining boundary:** P3-06 is PASS for the current app classpaths. “No findings” means no matching advisories in the OSV data used for that run; it is not a warranty of zero security risk or a legal license opinion. Review the four test-only license declarations for CI/test-tool distribution policy. Re-run dependency/license/security checks whenever dependencies change and before release. Audit any future Tilawa/other SDK, Quran content/model, fonts, icons, images and other distributed assets. Gradle/AGP/Kotlin plugin graphs are not represented by this app SBOM; their currently selected versions are pinned and pass the separate toolchain smoke workflow.

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Quran First</string>
+    <string name="welcome_title">Quran First</string>
+    <string name="welcome_description">Bangun kebiasaan tilawah sebelum membuka aplikasi hiburan pilihanmu.</string>
+    <string name="try_interaction">Coba interaksi</string>
+    <string name="initial_status">Belum ada interaksi.</string>
+    <string name="interaction_status">Interaksi berhasil: %1$d</string>
+</resources>
