@@ -108,16 +108,19 @@ Tasks:
 
 Expected output: least-privilege shell with reviewed direct dependency surface. This item remains PARTIAL until transitive security/license evidence is available.
 
-### P3-07 — Developer setup documentation
+### P3-07 — GitHub-only workflow and owner QA handoff
+
+**Status: DOCUMENTATION REVISED — awaiting a fresh GitHub Actions validation run.**
 
 Tasks:
-- [x] Add or update project README with JDK/Android Studio/SDK prerequisites.
-- [x] Document Windows PowerShell commands and Unix/macOS equivalents for build/test.
-- [x] Document how to install the debug APK.
-- [x] Document expected SDK packages and exact pinned tool versions.
-- [x] Link the Phase 3 proposal and test commands.
+- [x] Make GitHub branch/PR workflow the primary development path; local Android Studio/Gradle setup is optional only.
+- [x] Document where the owner finds the latest successful Actions run and downloads APK/test-report artifacts.
+- [x] Document commit SHA, artifact identity, checksum verification, APK QA limitations, and feedback format.
+- [x] Align `docs/DEVELOPMENT_WORKFLOW.md` with the actual GitHub Actions → APK → owner review → revision loop.
+- [x] Make the Android validation workflow trigger when README or project documentation changes.
+- [ ] Verify the updated documentation from a successful Actions run that produces APK and instrumented test-report artifacts tied to the current commit.
 
-Expected output: contributor can reproduce a local debug build from a clean checkout.
+Expected output: the owner can follow the documented GitHub-only process to locate a successful run, download the QA APK and reports, identify the exact commit, and return review feedback. Owner-side local Android Studio sync or a second developer's local build is not required.
 
 ## 4. Planned file scope
 
@@ -155,7 +158,7 @@ Use `com.agasmus.quranfirst` in source; do not replace it with a different ident
 | P3-AC07 | Android app manifest is merged | Inspect manifest | No unnecessary sensitive/special permission is present | Merged manifest |
 | P3-AC08 | Static analysis is configured | Run :app:lintDebug | No unresolved errors; warnings are documented | Lint report |
 | P3-AC09 | Gradle Wrapper and catalog exist | Inspect build configuration | Versions fixed; wrapper checksum pinned; no local paths/secrets | Source review |
-| P3-AC10 | Developer setup docs exist | Follow README on clean environment | Another contributor can reproduce build | Reproduction log |
+| P3-AC10 | GitHub-only owner workflow is documented | Follow README to a completed Android validation run | Owner can identify the exact commit and download APK plus unit/instrumented test reports | README/workflow instructions + successful Actions run + artifacts |
 | P3-AC11 | Changes are ready for review | Open PR | PR includes exact commands/results, limits, branch/commit and artifact metadata | GitHub PR |
 | P3-AC12 | Task report is prepared | Update handoff | AI_HANDOFF distinguishes proposal, implementation, test, and device status | Updated handoff |
 
@@ -172,7 +175,7 @@ Use `com.agasmus.quranfirst` in source; do not replace it with a different ident
 | P3-AC07 | PASS | Merged XML manifest audit passed; only package-local AndroidX signature permission is allowlisted; no app service or `<queries>`. |
 | P3-AC08 | PASS WITH WARNINGS | `:app:lintDebug` succeeded; 8 warnings are itemized and assigned follow-up in `TECHNICAL_EVIDENCE.md`. |
 | P3-AC09 | PASS | Gradle Wrapper 8.13 distribution checksum and fixed plugins/dependencies verified in CI/source review. |
-| P3-AC10 | PARTIAL | README prerequisites/commands are present and clean CI runner reproduces build. Independent second-contributor workstation/Android Studio sync has not been recorded. |
+| P3-AC10 | PENDING FRESH CI | README and workflow now describe GitHub-only development, artifact download, commit/checksum verification, and owner feedback. A fresh successful Actions run after these documentation changes must prove the updated handoff and produce current APK/test artifacts. |
 | P3-AC11 | PASS | PR #4 is open against `main`, with scope, tests and limitations documented; it remains Draft/unmerged pending owner approval. |
 | P3-AC12 | PASS AFTER THIS RECONCILIATION | AI_HANDOFF, plan, roadmap, tests, quality gates and technical evidence are updated to match current proof. |
 
@@ -180,7 +183,7 @@ Use `com.agasmus.quranfirst` in source; do not replace it with a different ident
 
 ## 6. Test plan and commands
 
-The commands below now have executed CI evidence on the verified PR head; they remain reproducible local commands. Toolchain fixture is covered by run #50067775663 and app tasks by run #50067775676. CI evidence is not physical-device evidence.
+The commands below are optional local-contributor commands, not owner prerequisites. The official path is GitHub Actions. Toolchain fixture is covered by run #50067775663 and app tasks by run #50067775676; after this documentation revision, a fresh Android validation run is required to close P3-AC10. CI evidence is not physical-device evidence.
 
 ### Windows PowerShell
 
@@ -284,7 +287,7 @@ The following status supersedes the original planned-task checkboxes above where
 | P3-04 minimal architecture | IMPLEMENTED | No unused DI, database, repositories or ViewModel. |
 | P3-05 tests | PARTIAL | Two JVM unit tests passed. Two instrumented Compose UI tests are running on API36 emulator in run #50054797811. |
 | P3-06 lint/privacy/dependencies | PARTIAL | `:app:lintDebug` passed; source manifest contains no declared permissions/service/query. Merged manifest audit remains pending. Dependencies are pinned in Version Catalog. |
-| P3-07 developer setup | IMPLEMENTED | Root README includes prerequisites, toolchain versions, Windows/Unix commands and APK install steps. |
+| P3-07 GitHub-only handoff | PARTIAL — docs revised | README and DEVELOPMENT_WORKFLOW now define GitHub Actions → APK/reports → owner review; fresh CI run on the revised documentation is the remaining proof. |
 | QA artifact | PENDING | Workflow uploads APK and reports only after instrumented test passes. |
 
 ### Current GitHub Actions evidence
@@ -355,7 +358,7 @@ This update supersedes earlier sections that recorded the emulator test as pendi
 ### Remaining phase/owner gates
 
 - Manual physical Android handset test: NOT RUN.
-- Android Studio local sync and independent developer reproduction: NOT RUN.
+- Android Studio local sync and independent developer reproduction: NOT RUN and NOT REQUIRED for the owner GitHub-only workflow; no local development claim is made.
 - minSdk API 24/25 support: POC-ONLY / NOT VERIFIED.
 - Full transitive dependency/license/vulnerability audit: NOT RUN.
 - PR #4 owner approval and merge: PENDING; do not merge autonomously.
