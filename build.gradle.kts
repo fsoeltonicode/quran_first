@@ -1,5 +1,3 @@
-import com.github.jk1.license.filter.DependencyFilter
-import com.github.jk1.license.filter.SpdxLicenseBundleNormalizer
 import com.github.jk1.license.render.CsvReportRenderer
 import com.github.jk1.license.render.InventoryHtmlReportRenderer
 import com.github.jk1.license.render.ReportRenderer
@@ -25,5 +23,4 @@ licenseReport {
         CsvReportRenderer(),
         InventoryHtmlReportRenderer("index.html", "Quran First dependency license inventory")
     )
-    filters = arrayOf<DependencyFilter>(SpdxLicenseBundleNormalizer())
 }
