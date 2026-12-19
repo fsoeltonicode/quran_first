@@ -1,3 +1,4 @@
+import org.cyclonedx.gradle.CyclonedxDirectTask
 import com.github.jk1.license.render.CsvReportRenderer
 import com.github.jk1.license.render.InventoryHtmlReportRenderer
 import com.github.jk1.license.render.ReportRenderer
@@ -23,4 +24,12 @@ licenseReport {
         CsvReportRenderer(),
         InventoryHtmlReportRenderer("index.html", "Quran First dependency license inventory")
     )
+}
+
+allprojects {
+    tasks.named<CyclonedxDirectTask>("cyclonedxDirectBom") {
+        // Android test configurations start with "debug..." rather than "test".
+        // Classify a component as test-only only when all contributing configs are test configs.
+        testConfigs = listOf("(?i).*test.*")
+    }
 }
