@@ -178,7 +178,7 @@ Use `com.agasmus.quranfirst` in source; do not replace it with a different ident
 | P3-AC07 | PASS | Merged XML manifest audit passed; only package-local AndroidX signature permission is allowlisted; no app service or `<queries>`. |
 | P3-AC08 | PASS WITH WARNINGS | `:app:lintDebug` succeeded; 8 warnings are itemized and assigned follow-up in `TECHNICAL_EVIDENCE.md`. |
 | P3-AC09 | PASS | Gradle Wrapper 8.13 distribution checksum and fixed plugins/dependencies verified in CI/source review. |
-| P3-AC10 | PENDING FRESH CI | README and workflow now describe GitHub-only development, artifact download, commit/checksum verification, and owner feedback. A fresh successful Actions run after these documentation changes must prove the updated handoff and produce current APK/test artifacts. |
+| P3-AC10 | PENDING FINAL RUN | README and DEVELOPMENT_WORKFLOW describe the GitHub-only process; Android validation is running on the current PR source SHA and must finish successfully with APK plus instrumented report artifact to close this criterion. |
 | P3-AC11 | PASS | PR #4 is open against `main`, with scope, tests and limitations documented; it remains Draft/unmerged pending owner approval. |
 | P3-AC12 | PASS AFTER THIS RECONCILIATION | AI_HANDOFF, plan, roadmap, tests, quality gates and technical evidence are updated to match current proof. |
 
@@ -290,7 +290,7 @@ The following status supersedes the original planned-task checkboxes above where
 | P3-04 minimal architecture | IMPLEMENTED | No unused DI, database, repositories or ViewModel. |
 | P3-05 tests | PARTIAL | Two JVM unit tests passed. Two instrumented Compose UI tests are running on API36 emulator in run #50054797811. |
 | P3-06 lint/privacy/dependencies | PASS FOR CURRENT APP CLASSPATH | lint and merged manifest PASS; 260-component SBOM, 132-row license report, OSV exit 0/no findings after test-only dependency updates; see TECHNICAL_EVIDENCE Section 10. Build plugin/toolchain graph is outside this app SBOM. |
-| P3-07 GitHub-only handoff | PARTIAL — docs revised | README and DEVELOPMENT_WORKFLOW now define GitHub Actions → APK/reports → owner review; fresh CI run on the revised documentation is the remaining proof. |
+| P3-07 GitHub-only handoff | PENDING FINAL CI | GitHub-only README/workflow are implemented; current PR validation must finish emulator UI tests and upload reports for the source SHA. |
 | QA artifact | PENDING | Workflow uploads APK and reports only after instrumented test passes. |
 
 ### Current GitHub Actions evidence
