@@ -289,7 +289,7 @@ The following status supersedes the original planned-task checkboxes above where
 | P3-03 launchable Compose shell | IMPLEMENTED | MainActivity, resource strings, single local counter interaction. |
 | P3-04 minimal architecture | IMPLEMENTED | No unused DI, database, repositories or ViewModel. |
 | P3-05 tests | PARTIAL | Two JVM unit tests passed. Two instrumented Compose UI tests are running on API36 emulator in run #50054797811. |
-| P3-06 lint/privacy/dependencies | PARTIAL | `:app:lintDebug` passed; source manifest contains no declared permissions/service/query. Merged manifest audit remains pending. Dependencies are pinned in Version Catalog. |
+| P3-06 lint/privacy/dependencies | PASS FOR CURRENT APP CLASSPATH | lint and merged manifest PASS; 260-component SBOM, 132-row license report, OSV exit 0/no findings after test-only dependency updates; see TECHNICAL_EVIDENCE Section 10. Build plugin/toolchain graph is outside this app SBOM. |
 | P3-07 GitHub-only handoff | PARTIAL — docs revised | README and DEVELOPMENT_WORKFLOW now define GitHub Actions → APK/reports → owner review; fresh CI run on the revised documentation is the remaining proof. |
 | QA artifact | PENDING | Workflow uploads APK and reports only after instrumented test passes. |
 
@@ -363,7 +363,7 @@ This update supersedes earlier sections that recorded the emulator test as pendi
 - Manual physical Android handset test: NOT RUN.
 - Android Studio local sync and independent developer reproduction: NOT RUN and NOT REQUIRED for the owner GitHub-only workflow; no local development claim is made.
 - minSdk API 24/25 support: POC-ONLY / NOT VERIFIED.
-- Full transitive dependency/license/vulnerability audit: NOT RUN.
+- App-classpath dependency/license/vulnerability audit: PASS on PR run #50485620560; Gradle/AGP/Kotlin build plugin dependencies are outside the app SBOM and separately pinned/smoke-tested.
 - PR #4 owner approval and merge: PENDING; do not merge autonomously.
 - Blocker, app picker, audio, mic, Tilawa, Quran validator, unlock and timer are out of scope and not implemented.
 
