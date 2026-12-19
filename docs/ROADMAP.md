@@ -35,4 +35,4 @@ Implementasi shell Fase 3 tersedia di branch `feat/android-project-foundation`, 
 
 Bukti: `:app:assembleDebug`, dua JVM unit tests, lint (8 warning yang ditriage), merged manifest audit, dan dua instrumented UI tests Android 36 lulus. APK QA artifact `17122707448`, SHA-256 `03d80ec3e4315edb017583e1872d29dbb58980028bba4780898097bc79e937ae`. Instrumented XML report artifact `17124991103` menunjukkan 2/2 tanpa failure.
 
-Batas status: Fase 3 belum formally CLOSED karena uji manual HP fisik dan approval/merge pemilik pending. Android Studio lokal dan reproduksi kontributor kedua belum dicatat. minSdk 24 tetap POC-ONLY. Fitur blocker, app picker, audio/microphone, Tilawa, validator, unlock dan timer belum termasuk implementasi shell.
+Batas status: Fase 3 belum formally CLOSED karena uji manual HP fisik dan approval/merge pemilik pending. Android Studio lokal dan reproduksi kontributor kedua bukan prasyarat model GitHub-only; P3-07 dinilai dari dokumentasi alur Actions, APK, laporan, dan checksum. minSdk 24 tetap POC-ONLY. Fitur blocker, app picker, audio/microphone, Tilawa, validator, unlock dan timer belum termasuk implementasi shell.
