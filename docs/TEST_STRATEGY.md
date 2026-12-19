@@ -133,7 +133,7 @@ The lint task succeeded but emitted 8 warnings. They are not to be described as 
 - Manual install/startup/background-return/close-relaunch checks on the owner's physical phone.
 - API24/25 device test and OEM-specific behavior.
 - Android Studio sync on a separate contributor workstation is NOT REQUIRED for the owner GitHub-only workflow; no local developer validation is claimed.
-- Full transitive dependency license and vulnerability scan.
+- App-classpath SBOM, license inventory and OSV scan: PASS on PR run [50485620560](https://github.com/fsoeltonicode/quran_first/actions/runs/50485620560); build plugin/toolchain internals are outside this SBOM and are separately pinned/smoke-tested.
 - All blocker/audio/mic/Tilawa/validator/unlock/timer tests: those features are not implemented in Phase 3.
 
 ### Planned commands (for local reproduction)
