@@ -12,7 +12,7 @@ plugins {
 
 licenseReport {
     // Audit the app's release runtime and the test runtimes used by CI.
-    projects = arrayOf(project(":app"))
+    projects = arrayOf(rootProject, project(":app"))
     configurations = arrayOf(
         "releaseRuntimeClasspath",
         "debugUnitTestRuntimeClasspath",
