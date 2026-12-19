@@ -95,7 +95,7 @@ Expected output: runnable unit and device/emulator test tasks.
 
 ### P3-06 — Lint, privacy and dependency review
 
-**Status: PARTIAL — CI lint and merged-manifest audit pass; warnings triaged; full transitive dependency audit not run.**
+**Status: PASS FOR CURRENT APP CLASSPATH — lint/manifest checks and automated dependency, license-inventory, and OSV scans completed. Scope limitations are explicit below.**
 
 Tasks:
 - [x] Run `:app:lintDebug` — PASS, with 8 warnings (details in `docs/TECHNICAL_EVIDENCE.md`).
@@ -104,9 +104,12 @@ Tasks:
 - [x] Review direct dependencies, Version Catalog and repository declarations; direct versions are pinned.
 - [x] Confirm Wrapper distribution checksum and fixed direct versions; CI Wrapper validation passed.
 - [x] Record and triage the 8 lint warnings with release/implementation follow-up.
-- [ ] Full resolved transitive dependency inventory, vulnerability scan and license audit — NOT RUN; retain as a pre-release gate.
+- [x] Generate resolved app-classpath SBOM and license inventory with GitHub Actions; review missing license metadata.
+- [x] Scan the 260-component app SBOM with OSV Scanner (fail-on-vuln=true); latest PR run exited 0 with no matching vulnerability findings.
+- [x] Review and remediate the initial 83 test-only vulnerability matches by updating Guava, protobuf and Netty in test configurations only; keep release runtime versions unchanged.
+- [x] Record license exceptions and scan boundaries in docs/TECHNICAL_EVIDENCE.md.
 
-Expected output: least-privilege shell with reviewed direct dependency surface. This item remains PARTIAL until transitive security/license evidence is available.
+Expected output achieved for the current app classpaths: SBOM covers release runtime, unit-test and Android instrumented-test configurations; 260 components were scanned, 259 have license metadata (the only missing metadata is the first-party app module), and the 132-row license report has no blank license fields. Four non-primary license components are test-only. OSV reported no findings after test-only dependency updates. Build plugins/toolchain internals are outside this app SBOM and remain separately version-pinned/smoke-tested; re-audit SDKs, models, fonts and assets when introduced.
 
 ### P3-07 — GitHub-only workflow and owner QA handoff
 
