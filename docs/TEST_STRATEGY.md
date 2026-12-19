@@ -111,7 +111,7 @@ java -version
 | P3-T05 | PASS ON EMULATOR | MainActivity launched and screen assertions passed on Android 36 emulator; physical-device test remains NOT RUN. |
 | P3-T06 | PASS | Compose semantics test asserted welcome content and button interaction/counter update. |
 | P3-T07 | PASS | Merged manifest XML audit passed; no sensitive app permission, service or `<queries>` declaration. |
-| P3-T08 | PENDING CURRENT DOC RUN | The prior clean CI build passed; the revised GitHub-only owner instructions await a fresh successful run with APK and test-report artifacts for the current commit. |
+| P3-T08 | PENDING FINAL PR RUN | GitHub-only owner instructions are in place; the current source-SHA PR run must complete instrumented emulator tests and upload the report before PASS. |
 
 Instrumented XML report artifact `17124991103` shows: **2 tests, 0 failures, 0 errors, 0 skipped**. The APK QA artifact `17122707448` contains the debug APK, SHA256SUMS, JVM test report and lint HTML report. Recomputed APK SHA-256: `03d80ec3e4315edb017583e1872d29dbb58980028bba4780898097bc79e937ae`.
 
