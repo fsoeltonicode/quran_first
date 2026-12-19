@@ -107,7 +107,7 @@ java -version
 | P3-T01 | PASS | Clean CI checkout; Wrapper validation, Gradle configuration and toolchain smoke passed. |
 | P3-T02 | PASS | Debug APK generated and uploaded; artifact `17122707448`. |
 | P3-T03 | PASS | `InteractionCounterTest`: 2 tests, 0 failures. |
-| P3-T04 | PASS WITH WARNINGS | `:app:lintDebug` succeeded with 8 warnings, no lint errors reported; see technical evidence warning triage. |
+| P3-T04 | PASS WITH WARNINGS | `:app:lintDebug` succeeded with 10 warnings, no lint errors reported; see technical evidence warning triage. |
 | P3-T05 | PASS ON EMULATOR | MainActivity launched and screen assertions passed on Android 36 emulator; physical-device test remains NOT RUN. |
 | P3-T06 | PASS | Compose semantics test asserted welcome content and button interaction/counter update. |
 | P3-T07 | PASS | Merged manifest XML audit passed; no sensitive app permission, service or `<queries>` declaration. |
@@ -117,14 +117,14 @@ Instrumented XML report artifact `17124991103` shows: **2 tests, 0 failures, 0 e
 
 ### Lint warning triage
 
-The lint task succeeded but emitted 8 warnings. They are not to be described as zero warnings:
+The latest lint task succeeded but emitted 10 warnings. They are not to be described as zero warnings:
 
 | Count | Issue | Treatment |
 |---:|---|---|
 | 1 | `OldTargetApi` | targetSdk 36 is the owner-approved Phase 3 baseline; recheck before release. |
 | 2 | `AndroidGradlePluginVersion` | Lint notes newer Gradle 8.14.9 and AGP 9.5.3; keep the tested approved tuple until a separate compatibility change is tested. |
 | 1 | `GradleDependency` | Compose BOM 2026.12.00 is newer but technical evidence says it requires API37/AGP9.1+; current shell remains API36/AGP8.13.2. |
-| 2 | `NewerVersionAvailable` | Kotlin Android/Compose plugins 2.5.0 are newer; do not upgrade independently of the Gradle compatibility tuple. |
+| 3 | `NewerVersionAvailable` | Kotlin Android/Compose plugins 2.5.0 and Gradle License Report 3.1.6 are newer; do not upgrade independently of compatibility review. |
 | 1 | `DataExtractionRules` | Add explicit data extraction/backup rules before meaningful local user data storage or release. |
 | 1 | `MissingApplicationIcon` | Add approved launcher icon before baseline/production distribution; visual design remains OPEN. |
 
