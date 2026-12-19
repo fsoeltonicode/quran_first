@@ -208,7 +208,7 @@ Status yang digunakan:
 - [x] P3-05 — Test foundation.
   - **Bukti:** Dua JVM unit tests dan dua instrumented UI tests; [app validation run #50067775676](https://github.com/fsoeltonicode/quran_first/actions/runs/50067775676) SUCCESS.
 - [x] P3-06 — Lint, privacy dan dependency review.
-  - **Bukti:** lint PASS dengan 8 warning yang ditriage; merged manifest audit PASS; SBOM 260 komponen; laporan lisensi 132 baris tanpa lisensi kosong; OSV scan 260 paket, exit code 0, tanpa temuan pada scan terbaru. Run PR #4: [50485620560](https://github.com/fsoeltonicode/quran_first/actions/runs/50485620560). Empat komponen lisensi non-utama hanya dependency test-only; batas cakupan build plugins/toolchain dicatat di TECHNICAL_EVIDENCE.
+  - **Bukti:** lint PASS dengan 10 warning yang ditriage; merged manifest audit PASS; SBOM 260 komponen; laporan lisensi 132 baris tanpa lisensi kosong; OSV scan 260 paket, exit code 0, tanpa temuan pada scan terbaru. Run PR #4: [50485620560](https://github.com/fsoeltonicode/quran_first/actions/runs/50485620560). Empat komponen lisensi non-utama hanya dependency test-only; batas cakupan build plugins/toolchain dicatat di TECHNICAL_EVIDENCE.
 - [~] P3-07 — GitHub-only workflow and owner QA handoff.
   - **Bukti:** README dan DEVELOPMENT_WORKFLOW sudah menetapkan GitHub → Actions → APK/reports/checksum → review HP pemilik. Android Studio/build lokal bukan syarat. Validasi akhir run PR pada SHA terbaru masih harus menyelesaikan instrumented emulator test dan menghasilkan report artifact.
 - [x] APK QA dibuat, checksum diverifikasi ulang dari file APK dalam artifact, serta laporan test diperiksa.
