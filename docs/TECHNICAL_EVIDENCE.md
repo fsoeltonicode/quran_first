@@ -261,7 +261,7 @@ API 24 / Android 7.0 remains a candidate only because of the Tilawa dependency f
 - Tilawa Android example build v2.4.0: https://github.com/yazinsai/tilawa/blob/v2.4.0/packages/tilawa-android/example/build.gradle.kts
 
 
-## 6. Phase 3 Android toolchain smoke and initial app validation — 17 December 2026
+## 6. Phase 3 Android toolchain smoke and initial app validation — 17 December 2026 (historical attempts)
 
 ### Approved toolchain smoke result
 
@@ -328,7 +328,7 @@ Pinned application dependencies are limited to Activity Compose, Compose UI/Mate
 **Important limitation:** this section records source-manifest review only. The generated merged manifest must still be inspected before marking P3-AC07 VERIFIED. No physical HP has been tested; minSdk24 remains POC-only.
 
 
-## 7. Phase 3 manifest audit and build-verified APK — 17 December 2026
+## 7. Phase 3 manifest audit and build-verified APK — 17 December 2026 (historical snapshot)
 
 ### Main app validation on the current PR commit
 
@@ -366,7 +366,7 @@ The workflow now parses the merged XML structurally. Its allowlist accepts only 
 This is a build-verified debug QA APK. The emulator instrumented UI test was still running when this evidence snapshot was written; manual physical-device test was not performed. No release signing is included and no production-feature behavior is claimed.
 
 
-## 8. Phase 3 emulator UI test result — 17 December 2026
+## 8. Phase 3 emulator UI test result — 17 December 2026 (historical run; superseded by Section 9)
 
 **Status: PASS.** Latest full app validation: [GitHub Actions run #50062895423](https://github.com/fsoeltonicode/quran_first/actions/runs/50062895423), PR branch commit 51ede08a35a7f00f1e42c9fa35603f485919d4f0.
 
@@ -385,3 +385,51 @@ Artifacts from the successful validation run:
 - Instrumented test result artifact ID: 17123425860.
 
 This verifies the two temporary Compose shell UI tests on the API36 emulator. It does **not** replace a manual physical handset test, prove API24/25 support, or validate future blocker/audio/Tilawa functionality.
+
+
+## 9. Latest Phase 3 CI, artifact and lint reconciliation — 19 December 2026
+
+**Repository/PR state:** [PR #4](https://github.com/fsoeltonicode/quran_first/pull/4) remains OPEN/DRAFT/NOT MERGED. Main branch remains at the PR base commit `40c139b9b5dc64f234d23f22aa66c47032312dab`. The verified implementation branch head before these documentation updates was `b82ea1e051b55a0beb5be06677583441bd8a46fe`.
+
+### Latest CI evidence
+
+- App validation: [run #50067775676](https://github.com/fsoeltonicode/quran_first/actions/runs/50067775676) — SUCCESS on the verified PR head.
+- Toolchain smoke: [run #50067775663](https://github.com/fsoeltonicode/quran_first/actions/runs/50067775663) — SUCCESS.
+- App job completed: JDK17 setup, Android SDK36, Wrapper validation, Gradle project configuration, `:app:assembleDebug`, `:app:testDebugUnitTest`, `:app:lintDebug`, merged-manifest audit, APK checksum/upload, `:app:connectedDebugAndroidTest`, and instrumented-result upload.
+- JVM test report: 2 tests, 0 failures.
+- Instrumented XML report: 2 tests, 0 failures, 0 errors, 0 skipped; tests were `welcomeScreenShowsExpectedContent` and `sampleInteractionUpdatesTheCounter` on Android 36 emulator.
+
+### QA APK artifact — current verified build
+
+- Workflow run: `50067775676`.
+- APK artifact ID: `17122707448`.
+- Artifact ZIP SHA-256: `47a54548fae12b4508833984db928e71bdda563e28f8169c324a4b3799abd01c`.
+- APK SHA-256 independently recomputed from the downloaded artifact: `03d80ec3e4315edb017583e1872d29dbb58980028bba4780898097bc79e937ae`; it matches `SHA256SUMS.txt` inside the artifact.
+- APK metadata read from the APK: package `com.agasmus.quranfirst`, versionName `0.1.0`, versionCode `1`, minSdk `24`, targetSdk `36`; debug package, not release-signed.
+- Instrumented test result artifact ID: `17124991103`.
+- Artifact expiry shown by GitHub: 31 December 2026; recheck availability before distributing later.
+
+### Lint warning triage — 8 warnings
+
+| Count | Issue | Treatment / follow-up |
+|---:|---|---|
+| 1 | `OldTargetApi` | `targetSdk=36` is the owner-approved Phase 3 baseline. Recheck Play target requirements and Android behavior before release. |
+| 2 | `AndroidGradlePluginVersion` | Lint reports newer Gradle 8.14.9 and AGP 9.5.3. Keep the tested AGP 8.13.2 / Gradle 8.13 tuple in this PR; assess upgrades as a separate compatibility task. |
+| 1 | `GradleDependency` | Lint reports Compose BOM 2026.12.00 as newer. `TECHNICAL_EVIDENCE.md` records API 37 / AGP 9.1+ requirements for that BOM; current shell is compileSdk36 / AGP8.13.2. |
+| 2 | `NewerVersionAvailable` | Kotlin Android and Compose compiler plugins 2.5.0 are newer. Do not upgrade independently: current project is tested with KGP/Compose plugin 2.3.10 and Gradle 8.13. |
+| 1 | `DataExtractionRules` | Manifest sets `allowBackup=false`; lint notes this alone is deprecated for Android 12+ extraction behavior. Add explicit backup/data-extraction rules before storing meaningful local data or release. |
+| 1 | `MissingApplicationIcon` | Temporary shell has no launcher icon. Add an approved launcher asset before baseline/production distribution; final visual identity remains OPEN. |
+
+No lint errors were reported. The task passed with 8 warnings; do not call it zero-warning.
+
+### What is not proven by these results
+
+- No owner physical handset has been tested; Android 36 emulator is the only device evidence for this shell.
+- API24/25 and OEM compatibility are not verified; minSdk 24 remains POC-only.
+- Android Studio sync on a developer workstation and independent second-contributor reproduction are not recorded.
+- Full transitive dependency license/security/vulnerability audit is NOT RUN.
+- The tests do not exercise blocker, app picker, Accessibility, overlay, target-app audio control, microphone, Tilawa, Quran validator, unlock or timer; none of those features is part of this shell.
+
+### Follow-up before baseline/release
+
+Resolve or explicitly accept `DataExtractionRules` behavior before storing meaningful local data; add a launcher icon after visual assets are approved; reassess targetSdk/toolchain versions at the release gate. Keep the owner-approved, tested versions pinned for this PR rather than making unrequested upgrades to silence lint warnings.
