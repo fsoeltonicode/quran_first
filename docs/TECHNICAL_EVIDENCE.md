@@ -426,10 +426,29 @@ No lint errors were reported. The task passed with 8 warnings; do not call it ze
 
 - No owner physical handset has been tested; Android 36 emulator is the only device evidence for this shell.
 - API24/25 and OEM compatibility are not verified; minSdk 24 remains POC-only.
-- Android Studio sync on a developer workstation and independent second-contributor reproduction are not recorded.
-- Full transitive dependency license/security/vulnerability audit is NOT RUN.
+- Android Studio sync on a developer workstation and independent second-contributor local reproduction are NOT REQUIRED for the owner GitHub-only workflow; no local developer validation is claimed.
+- App-classpath transitive dependency/license/vulnerability audit: PASS, see Section 10. Gradle/AGP/Kotlin build plugins/toolchain internals are outside that SBOM and are separately pinned/smoke-tested.
 - The tests do not exercise blocker, app picker, Accessibility, overlay, target-app audio control, microphone, Tilawa, Quran validator, unlock or timer; none of those features is part of this shell.
 
 ### Follow-up before baseline/release
 
 Resolve or explicitly accept `DataExtractionRules` behavior before storing meaningful local data; add a launcher icon after visual assets are approved; reassess targetSdk/toolchain versions at the release gate. Keep the owner-approved, tested versions pinned for this PR rather than making unrequested upgrades to silence lint warnings.
+
+## 10. P3-06 dependency, license and vulnerability audit — 19 December 2026
+
+**Scope:** Resolved Android app classpaths only: `releaseRuntimeClasspath`, `debugUnitTestRuntimeClasspath`, and `debugAndroidTestRuntimeClasspath`. This is not a scan of Gradle/AGP/Kotlin build plugin internals, the GitHub runner image, or future product SDKs/models/assets.
+
+**Evidence — latest PR audit on source SHA `3b99b3853e0d7cd8dc4313e377f130ce4cd109be`:**
+- Dependency and License Audit PR run [#50485620560](https://github.com/fsoeltonicode/quran_first/actions/runs/50485620560): **SUCCESS**.
+- Push audit run [#50485613888](https://github.com/fsoeltonicode/quran_first/actions/runs/50485613888): **SUCCESS**.
+- CycloneDX SBOM: 260 components; 136 non-test and 124 test-only components.
+- License inventory CSV: 132 rows, zero blank license fields. SBOM component metadata: 259/260 have license metadata; the only metadata omission is the first-party `QuranFirst:app@unspecified` module, not a third-party library.
+- Four components with non-primary license declarations are test-only: JUnit EPL-1.0; JNA/JNA Platform LGPL-2.1-only; and javax.annotation CDDL-1.0 OR GPL-2.0-with-classpath-exception. These are disclosed for technical/legal review; no such license component is in the app release runtime inventory.
+- OSV Scanner with `fail-on-vuln=true`: 260 packages scanned, exit code 0, no matching vulnerability findings on the updated SBOM. Initial scan had 83 matches across 16 test-only packages (2 Critical, 37 High, 40 Medium, 2 Low, 2 Unknown). Guava, protobuf and Netty were updated only within configurations whose names contain `test`; release runtime was not forced to those versions.
+- Test-only overrides: Guava `33.7.2-android`; protobuf `3.25.5`; Netty `4.1.137.Final`. Build/test CI must continue to verify those overrides.
+
+**Artifacts:**
+- SBOM and license reports: [artifact 17309191494](https://github.com/fsoeltonicode/quran_first/actions/runs/50485620560/artifacts/17309191494), ZIP digest `sha256:64ee52108a05800b14de1655d7f65ba3d04f161daf725015bbd82fc405117441`.
+- OSV SARIF: [artifact 17308373311](https://github.com/fsoeltonicode/quran_first/actions/runs/50485620560/artifacts/17308373311).
+
+**Interpretation and remaining boundary:** P3-06 is PASS for the current app classpaths. “No findings” means no matching advisories in the OSV data used for that run; it is not a warranty of zero security risk or a legal license opinion. Review the four test-only license declarations for CI/test-tool distribution policy. Re-run dependency/license/security checks whenever dependencies change and before release. Audit any future Tilawa/other SDK, Quran content/model, fonts, icons, images and other distributed assets. Gradle/AGP/Kotlin plugin graphs are not represented by this app SBOM; their currently selected versions are pinned and pass the separate toolchain smoke workflow.
