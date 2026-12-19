@@ -6,9 +6,9 @@ Fase selesai bila exit criteria dibuktikan dan deliverable diterima pemilik.
 |---|---|---|
 | 1. Baseline audit | Akses, repo, files, branches, commits, build/test/CI state. | Selesai 16 Des 2026: repo kosong. |
 | 2. Documentation foundation | Brief, agent rules, requirements, architecture, keputusan, technical evidence, product research audit, workflow, QA, templates. | Dokumentasi dan audit riset tersedia; keputusan owner, hipotesis, risiko policy, serta gerbang POC terpisah jelas. |
-| 3. Android project foundation | Rencana Fase 3 disetujui; minimal Kotlin app, build config, identitas resmi, conventions; UI sementara sederhana. | Identitas dan toolkit sementara sudah disetujui; toolchain lulus smoke build; app dapat build/install pada baseline device; test runnable; tidak mengunci desain visual final. |
-| 4. CI/CD foundation | GitHub Actions build/lint/unit tests/artifact; PR workflow dan repository protection. | PR checks jalan; APK QA dapat diunduh/ditelusuri. |
-| 5. Baseline APK | Build/test app shell minimal. | Pemilik konfirmasi startup/basic navigation. |
+| 3. Android project foundation | Implementasi shell Kotlin satu modul, Gradle config, identitas resmi dan Compose sementara pada PR #4. | **IMPLEMENTASI + CI PASS**: clean CI build, 2 unit tests, lint (8 warning triaged), merged manifest audit dan 2 instrumented tests Android 36 lulus. **EXIT BELUM DITUTUP**: uji HP fisik pemilik, review/approval PR #4 dan reproduksi lokal masih pending; minSdk 24 tetap POC-only. |
+| 4. CI/CD foundation | Dua workflow GitHub Actions untuk toolchain smoke dan app validation; artifact/report upload pada PR #4. | **BASELINE CI PASS** pada run #50067775663/#50067775676; commit, run, artifact dan APK SHA-256 dapat ditelusuri. Branch protection, required-check rules, secret scanning, release signing dan release automation belum diverifikasi. |
+| 5. Baseline APK | Debug QA APK shell minimal dan test startup/interaksi pada emulator. | **PARTIAL**: QA APK artifact `17122707448` dibangun; 2 UI tests Android 36 PASS. Pemilik belum menguji instalasi/startup/close/relaunch pada HP fisik atau memberi sign-off. |
 | 6. Blocker spike | Policy/visibility feasibility first, then Accessibility event, package detection, overlay, Activity transition. | Ada jalur policy yang layak; device report; disclosure/consent dirancang; API 24/25 diuji bila kandidat minimum dipertahankan. |
 | 7. Audio spike | Audio Focus, mic lifecycle, manual fallback. | TikTok/Instagram pada HP fisik diuji. |
 | 8. Tilawa integration | Pin SDK/model, Full tier, telemetry OFF, download/cache, event bridge. | Integration tests dan device performance test. |
@@ -29,6 +29,10 @@ POC dilakukan sebelum integrasi penuh. Mulai dari API 24/25 karena SDK Tilawa 2.
 - Jangan rilis sebelum Accessibility policy, disclosure, consent, permission, licenses, dan privacy review selesai.
 
 
-## Phase 3 preparation gate
+## Current Phase 3 verification — 19 December 2026
 
-Proposal teknis dan implementation plan telah disiapkan pada docs/PHASE_3_TECHNICAL_PROPOSAL.md dan docs/PHASE_3_IMPLEMENTATION_PLAN.md. Dokumen ini bukan bukti bahwa aplikasi telah dibuat. Rencana Fase 3 dan arah fondasi telah disetujui pemilik: applicationId/namespace `com.agasmus.quranfirst`; Compose hanya untuk shell sementara; satu modul app; pemisahan tanggung jawab; dependency awal minimal; dan tanpa izin sensitif/fitur blocker pada shell kosong. Kombinasi AGP 8.13.2 / Gradle 8.13 / KGP + Compose plugin 2.3.10 / JDK 17 harus lulus smoke build sebelum digunakan. compileSdk/targetSdk 36 menjadi baseline saat ini; minSdk API 24 tetap POC-ONLY. Target API harus diperiksa ulang sebelum rilis. Tidak boleh ada integrasi Tilawa atau permission sensitif pada shell Phase 3.
+Implementasi shell Fase 3 tersedia di branch `feat/android-project-foundation`, PR [#4](https://github.com/fsoeltonicode/quran_first/pull/4), status OPEN/DRAFT/NOT MERGED. `main` belum berisi implementasi ini. Toolchain smoke [run #50067775663](https://github.com/fsoeltonicode/quran_first/actions/runs/50067775663) dan app validation [run #50067775676](https://github.com/fsoeltonicode/quran_first/actions/runs/50067775676) berstatus SUCCESS pada head branch yang diverifikasi.
+
+Bukti: `:app:assembleDebug`, dua JVM unit tests, lint (8 warning yang ditriage), merged manifest audit, dan dua instrumented UI tests Android 36 lulus. APK QA artifact `17122707448`, SHA-256 `03d80ec3e4315edb017583e1872d29dbb58980028bba4780898097bc79e937ae`. Instrumented XML report artifact `17124991103` menunjukkan 2/2 tanpa failure.
+
+Batas status: Fase 3 belum formally CLOSED karena uji manual HP fisik dan approval/merge pemilik pending. Android Studio lokal dan reproduksi kontributor kedua belum dicatat. minSdk 24 tetap POC-ONLY. Fitur blocker, app picker, audio/microphone, Tilawa, validator, unlock dan timer belum termasuk implementasi shell.
