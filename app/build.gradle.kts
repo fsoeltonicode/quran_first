@@ -34,6 +34,26 @@ kotlin {
     }
 }
 
+/*
+ * Security-only overrides for test configurations.
+ * OSV identified vulnerable transitive versions in the unit/instrumentation test graph.
+ * Keep these overrides out of main/release configurations; validate via CI tests and SBOM.
+ */
+configurations.configureEach {
+    if (name.contains("test", ignoreCase = true)) {
+        resolutionStrategy.eachDependency {
+            when {
+                requested.group == "com.google.guava" && requested.name == "guava" ->
+                    useVersion("33.7.2-android")
+                requested.group == "com.google.protobuf" ->
+                    useVersion("3.25.5")
+                requested.group == "io.netty" ->
+                    useVersion("4.1.137.Final")
+            }
+        }
+    }
+}
+
 dependencies {
     implementation(libs.androidx.activity.compose)
 
