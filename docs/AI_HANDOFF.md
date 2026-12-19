@@ -82,12 +82,12 @@ Sebelum mengubah repository atau memberi saran teknis:
 
 - [ ] **Uji manual APK pada HP fisik pemilik.** Emulator CI bukan bukti OEM/HP nyata. Catat model, versi Android/API, instalasi, startup, background/return, relaunch, interaksi, dan permission prompt.
 - [ ] **Persetujuan dan merge PR #4.** PR masih OPEN/DRAFT; merge tetap kewenangan pemilik. `main` belum berisi implementasi ini.
-- [ ] **Verifikasi Android Studio lokal dan reproduksi oleh kontributor kedua.** Clean CI runner sudah membangun proyek, tetapi Android Studio sync pada mesin pengembang lain belum direkam.
+- Android Studio lokal dan reproduksi build oleh kontributor kedua **bukan prasyarat** alur kerja GitHub-only yang disepakati; dokumentasi lokal tetap tersedia opsional untuk kontributor teknis.
 - [ ] **Kompatibilitas API 24/25.** minSdk 24 tetap POC-ONLY; run Android 36 tidak membuktikan dukungan API 24/25.
-- [ ] **Audit dependency transitive, lisensi, dan vulnerability scanner.** Dependency langsung sudah dipin/ditinjau; scan menyeluruh belum menjadi bukti Fase 3.
+- [ ] **Review ulang dependency saat SDK, model, font, ikon, atau aset produk ditambahkan.** Audit saat ini mencakup classpath aplikasi (release runtime, unit test, instrumented test), bukan dependency internal Gradle/AGP/Kotlin build plugins.
 - [ ] **Tindak lanjut lint sebelum penyimpanan data/release:** explicit `dataExtractionRules` dan ikon aplikasi belum tersedia; target API dan toolchain harus direview saat release.
 
-**Kesimpulan posisi:** Fase 3 sudah diimplementasikan dan automated checks lulus. Status fase belum ditutup secara formal karena uji perangkat pemilik, review/approval PR, serta reproduksi lokal masih pending. Fitur blocker, app picker, audio, microphone, Tilawa, validator, unlock, timer, backend, dan analytics belum diimplementasikan.
+**Kesimpulan posisi:** Fase 3 sudah diimplementasikan dan automated checks lulus. Status fase belum ditutup secara formal karena uji perangkat pemilik dan review/approval PR masih pending. Reproduksi lokal bukan syarat model GitHub-only. Fitur blocker, app picker, audio, microphone, Tilawa, validator, unlock, timer, backend, dan analytics belum diimplementasikan.
 
 ## 3. Keputusan pemilik yang sudah disepakati — jangan ditanyakan ulang
 
@@ -207,8 +207,8 @@ Status yang digunakan:
   - **Bukti:** Tidak ada ViewModel/DI/repository/database/service yang belum dibutuhkan oleh shell satu layar.
 - [x] P3-05 — Test foundation.
   - **Bukti:** Dua JVM unit tests dan dua instrumented UI tests; [app validation run #50067775676](https://github.com/fsoeltonicode/quran_first/actions/runs/50067775676) SUCCESS.
-- [~] P3-06 — Lint, privacy dan dependency review.
-  - **Bukti:** lint task sukses dengan 8 warning yang ditriage; merged manifest audit PASS; direct dependencies dipin. Full transitive dependency/license/vulnerability scan belum dijalankan.
+- [x] P3-06 — Lint, privacy dan dependency review.
+  - **Bukti:** lint PASS dengan 8 warning yang ditriage; merged manifest audit PASS; SBOM 260 komponen; laporan lisensi 132 baris tanpa lisensi kosong; OSV scan 260 paket, exit code 0, tanpa temuan pada scan terbaru. Run PR #4: [50485620560](https://github.com/fsoeltonicode/quran_first/actions/runs/50485620560). Empat komponen lisensi non-utama hanya dependency test-only; batas cakupan build plugins/toolchain dicatat di TECHNICAL_EVIDENCE.
 - [~] P3-07 — Developer setup documentation.
   - **Bukti:** README memuat prerequisites, toolchain, command Windows/macOS/Linux dan instruksi instalasi APK. Clean CI checkout berhasil; validasi Android Studio dan reproduksi kontributor kedua belum direkam.
 - [x] APK QA dibuat, checksum diverifikasi ulang dari file APK dalam artifact, serta laporan test diperiksa.
