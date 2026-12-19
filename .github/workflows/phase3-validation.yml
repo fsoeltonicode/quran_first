@@ -13,6 +13,8 @@ on:
       - "build.gradle.kts"
       - "gradle.properties"
       - ".github/workflows/phase3-validation.yml"
+      - "README.md"
+      - "docs/**"
   pull_request:
     branches:
       - main
@@ -25,6 +27,8 @@ on:
       - "build.gradle.kts"
       - "gradle.properties"
       - ".github/workflows/phase3-validation.yml"
+      - "README.md"
+      - "docs/**"
 
 permissions:
   contents: read
