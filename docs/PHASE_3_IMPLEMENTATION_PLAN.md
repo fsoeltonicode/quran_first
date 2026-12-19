@@ -98,12 +98,12 @@ Expected output: runnable unit and device/emulator test tasks.
 **Status: PASS FOR CURRENT APP CLASSPATH — lint/manifest checks and automated dependency, license-inventory, and OSV scans completed. Scope limitations are explicit below.**
 
 Tasks:
-- [x] Run `:app:lintDebug` — PASS, with 8 warnings (details in `docs/TECHNICAL_EVIDENCE.md`).
+- [x] Run `:app:lintDebug` — PASS, with 10 warnings (details in `docs/TECHNICAL_EVIDENCE.md`).
 - [x] Review merged manifest and requested permissions — PASS.
 - [x] Confirm there is no AccessibilityService, overlay, microphone, broad package visibility, notification access, or foreground service — PASS.
 - [x] Review direct dependencies, Version Catalog and repository declarations; direct versions are pinned.
 - [x] Confirm Wrapper distribution checksum and fixed direct versions; CI Wrapper validation passed.
-- [x] Record and triage the 8 lint warnings with release/implementation follow-up.
+- [x] Record and triage the 10 lint warnings with release/implementation follow-up.
 - [x] Generate resolved app-classpath SBOM and license inventory with GitHub Actions; review missing license metadata.
 - [x] Scan the 260-component app SBOM with OSV Scanner (fail-on-vuln=true); latest PR run exited 0 with no matching vulnerability findings.
 - [x] Review and remediate the initial 83 test-only vulnerability matches by updating Guava, protobuf and Netty in test configurations only; keep release runtime versions unchanged.
@@ -176,7 +176,7 @@ Use `com.agasmus.quranfirst` in source; do not replace it with a different ident
 | P3-AC05 | PASS | Two JVM unit tests passed, 0 failures. |
 | P3-AC06 | PASS | Two instrumented tests passed, 0 skipped/failed, on Android 36 Google APIs x86_64 emulator. |
 | P3-AC07 | PASS | Merged XML manifest audit passed; only package-local AndroidX signature permission is allowlisted; no app service or `<queries>`. |
-| P3-AC08 | PASS WITH WARNINGS | `:app:lintDebug` succeeded; 8 warnings are itemized and assigned follow-up in `TECHNICAL_EVIDENCE.md`. |
+| P3-AC08 | PASS WITH WARNINGS | `:app:lintDebug` succeeded; 10 warnings are itemized and assigned follow-up in `TECHNICAL_EVIDENCE.md`. |
 | P3-AC09 | PASS | Gradle Wrapper 8.13 distribution checksum and fixed plugins/dependencies verified in CI/source review. |
 | P3-AC10 | PENDING FINAL RUN | README and DEVELOPMENT_WORKFLOW describe the GitHub-only process; Android validation is running on the current PR source SHA and must finish successfully with APK plus instrumented report artifact to close this criterion. |
 | P3-AC11 | PASS | PR #4 is open against `main`, with scope, tests and limitations documented; it remains Draft/unmerged pending owner approval. |
