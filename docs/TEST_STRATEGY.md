@@ -82,7 +82,61 @@ These test IDs apply only to the initial launchable app shell. They do not verif
 | P3-T07 | Privacy | Inspect merged manifest | No unnecessary sensitive/special permissions |
 | P3-T08 | Reproducibility | Build using documented Wrapper/JDK/SDK prerequisites | Clean checkout reproduces build |
 
-### Planned commands
+### Executed Phase 3 CI commands and evidence — 19 December 2026
+
+The following commands ran on GitHub Actions clean Ubuntu 24.04 runners using JDK 17 and Android SDK Platform 36. These are CI results, not a physical handset result.
+
+Toolchain smoke [run #50067775663](https://github.com/fsoeltonicode/quran_first/actions/runs/50067775663):
+```bash
+java -version
+./gradlew --version
+./gradlew -p tools/phase3-smoke :app:assembleDebug --no-daemon --stacktrace
+```
+
+App validation [run #50067775676](https://github.com/fsoeltonicode/quran_first/actions/runs/50067775676), verified head `b82ea1e051b55a0beb5be06677583441bd8a46fe`:
+```bash
+java -version
+./gradlew --version
+./gradlew projects
+./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --no-daemon --stacktrace
+./gradlew :app:connectedDebugAndroidTest --no-daemon --stacktrace
+```
+
+| Test ID | Result | Evidence / boundary |
+|---|---|---|
+| P3-T01 | PASS | Clean CI checkout; Wrapper validation, Gradle configuration and toolchain smoke passed. |
+| P3-T02 | PASS | Debug APK generated and uploaded; artifact `17122707448`. |
+| P3-T03 | PASS | `InteractionCounterTest`: 2 tests, 0 failures. |
+| P3-T04 | PASS WITH WARNINGS | `:app:lintDebug` succeeded with 8 warnings, no lint errors reported; see technical evidence warning triage. |
+| P3-T05 | PASS ON EMULATOR | MainActivity launched and screen assertions passed on Android 36 emulator; physical-device test remains NOT RUN. |
+| P3-T06 | PASS | Compose semantics test asserted welcome content and button interaction/counter update. |
+| P3-T07 | PASS | Merged manifest XML audit passed; no sensitive app permission, service or `<queries>` declaration. |
+| P3-T08 | PASS IN CLEAN CI | The GitHub clean runner reproduced the project build from checkout. Independent developer workstation/Android Studio sync remains NOT RUN. |
+
+Instrumented XML report artifact `17124991103` shows: **2 tests, 0 failures, 0 errors, 0 skipped**. The APK QA artifact `17122707448` contains the debug APK, SHA256SUMS, JVM test report and lint HTML report. Recomputed APK SHA-256: `03d80ec3e4315edb017583e1872d29dbb58980028bba4780898097bc79e937ae`.
+
+### Lint warning triage
+
+The lint task succeeded but emitted 8 warnings. They are not to be described as zero warnings:
+
+| Count | Issue | Treatment |
+|---:|---|---|
+| 1 | `OldTargetApi` | targetSdk 36 is the owner-approved Phase 3 baseline; recheck before release. |
+| 2 | `AndroidGradlePluginVersion` | Lint notes newer Gradle 8.14.9 and AGP 9.5.3; keep the tested approved tuple until a separate compatibility change is tested. |
+| 1 | `GradleDependency` | Compose BOM 2026.12.00 is newer but technical evidence says it requires API37/AGP9.1+; current shell remains API36/AGP8.13.2. |
+| 2 | `NewerVersionAvailable` | Kotlin Android/Compose plugins 2.5.0 are newer; do not upgrade independently of the Gradle compatibility tuple. |
+| 1 | `DataExtractionRules` | Add explicit data extraction/backup rules before meaningful local user data storage or release. |
+| 1 | `MissingApplicationIcon` | Add approved launcher icon before baseline/production distribution; visual design remains OPEN. |
+
+### Still NOT RUN
+
+- Manual install/startup/background-return/close-relaunch checks on the owner's physical phone.
+- API24/25 device test and OEM-specific behavior.
+- Android Studio sync on a separate contributor workstation.
+- Full transitive dependency license and vulnerability scan.
+- All blocker/audio/mic/Tilawa/validator/unlock/timer tests: those features are not implemented in Phase 3.
+
+### Planned commands (for local reproduction)
 
 Windows PowerShell:
 - .\gradlew.bat --version
@@ -98,4 +152,4 @@ macOS/Linux:
 - ./gradlew :app:lintDebug
 - ./gradlew :app:connectedDebugAndroidTest
 
-Commands are planned only. Mark them NOT RUN until executed. connectedDebugAndroidTest requires a connected device or running emulator; if none is available, mark BLOCKED / NOT RUN instead of claiming instrumented coverage.
+The CI command results above are executed evidence. The same local commands remain available for a developer reproduction. `connectedDebugAndroidTest` requires a running emulator or connected Android device; do not label a physical-device test as PASS based on emulator CI.
