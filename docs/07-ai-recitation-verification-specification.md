@@ -224,49 +224,212 @@ The system must use UNCERTAIN where the evidence is insufficient. A conservative
 
 ## 9. Candidate model and runtime evaluation
 
-No model or runtime is selected for production by this document.
+Quran First is intended to be a **paid commercial application**. Candidate assessment must therefore consider the rights needed to ship software, model weights, tokenizer/vocabulary, runtime libraries, and any supporting datasets/assets to paying users.
 
-### 9.1 Candidate: TajweedFormer V4
+A model is not cleared merely because its repository is public, its inference API is free, or its code is MIT/Apache licensed. The license for the actual weight files and every separately distributed dependency must be checked at the exact version to be shipped.
 
-TajweedFormer V4 is a relevant candidate for a controlled prototype because its published model card describes a streaming, on-device model for Quran recitation in Hafs 'an 'Asim. The model exposes phonetic/token and timing-related outputs, while the application is responsible for comparing those outputs with the expected passage and constructing feedback.
+### 9.1 Licensing principles for a paid Android app
 
-However, its published evidence also describes significant limitations: shadda scoring is disabled, qalqalah is experimental, ghunnah and tafkhim have no validated thresholds in the release, and phone recordings show higher false-flag rates than studio recordings. These claims are vendor-published measurements and must be independently reproduced on the Quran First target population and devices.
+For each candidate, maintain a release inventory with:
 
-The model's published **Quran-Lab No-Profit License 1.3** permits use through its SDK but prohibits charging for the model, access to it, or features it powers; it also restricts extracting, converting, or bundling the model and prohibits using the model or its outputs to train another model. The SDK downloads its model from Quran Lab's servers, requires a first connection, may update in the background, and reports anonymous usage/failure telemetry. Its documentation says recitation audio is shared only when a learner agrees to share it.
+- model/checkpoint repository, revision, and checksum;
+- weight license and permission for commercial use;
+- permission to redistribute or bundle weights in an APK/app asset package;
+- rights to quantize, convert, modify, or derive model files;
+- code/SDK/runtime license and required attribution/NOTICE files;
+- tokenizer, vocabulary, lexicon, phonemizer, reference text, and other asset licenses;
+- training-data provenance and any known restrictions or unresolved rights;
+- telemetry, model-download, license-check, and network behavior; and
+- model size, runtime memory, latency, thermal behavior, and target-device evidence.
 
-Therefore, this candidate may be evaluated in a prototype, but it MUST NOT be selected for production until all of the following are confirmed:
+The relevant distinctions are:
 
-- the no-profit license is compatible with Quran First's intended distribution and business model;
-- the SDK's optional audio sharing can be disabled or never invoked so Quran audio is never uploaded;
-- the required telemetry is compatible with Quran First's privacy requirements and can be disabled where required;
-- its first-download and update behavior is acceptable for the offline experience;
-- its performance and calibration are independently validated on adult Indonesian reciters using ordinary Android phones; and
-- its passage-reference and legal-pause assumptions can be reconciled with the selected MSI Usmani reference.
+- **Commercial use** allows the product to make money using the model, subject to its terms.
+- **Redistribution/bundling** is the permission needed to copy model files and libraries into the app and distribute them to customers.
+- **Modification/quantization** is a separate right when the deployed artifact is converted, compressed, or modified.
+- **Runtime/source license** does not automatically grant rights to model weights or third-party assets.
+- **Training-data license** does not automatically become the model-weight license, but unknown or restricted data provenance remains a diligence issue.
+- **No license or unclear scope** means permission has not been established; it is not an implied grant.
 
-A model card or an SDK's use of the words "on-device" and "free" does not, by itself, establish fitness for this product.
+Permissive licenses such as MIT and Apache-2.0 are usually compatible with paid distribution when their notice, attribution, patent, and other conditions are followed. CC-BY-4.0 can also permit commercial redistribution with attribution and license notices, but the precise asset and any upstream rights must still be checked. CC-BY-NC, non-profit-only, or no-profit terms are not compatible with the intended paid feature unless the rights holder provides a separate written commercial license.
 
-### 9.2 Runtime candidates
+### 9.2 Quran-specific candidate inventory
 
-Possible on-device runtimes include:
+The following are credible Quran-recitation candidates and alternatives identified in the research. "Candidate" means worth evaluating or tracking; it does not mean approved for production.
 
-- **LiteRT:** an Android-oriented inference runtime with CPU and hardware-acceleration options. The current documentation recommends the newer CompiledModel API for modern deployments. It is a runtime option, not a Quran recitation model.
-- **sherpa-onnx / ONNX Runtime:** supports offline inference and Android deployment for compatible models. It is a runtime/toolchain option, not proof that a suitable Hafs-specific verifier is available.
+| Candidate | Declared model/weight license and commercial status | Technical role and Quran suitability | Mobile/deployment evidence | Current assessment |
+|---|---|---|---|---|
+| **Abdou/quran-asr-tiny** | Model card declares MIT for code and weights. Commercial use and bundling are generally compatible when notices are retained. Ancillary source-data, tokenizer, and text rights still require audit. | Quran recitation ASR; card explicitly lists Hafs and Warsh. Produces bare Uthmani letters without diacritics, so it cannot assess tajwid, vowel marks, or detailed pronunciation correctness. | 16.4M parameters; about 19 MB int8 ONNX; sherpa-onnx Zipformer CTC interface documented for Android/iOS. Card reports int8 WER 7.08%, CER 2.86%; phone subset WER 18.34%, CER 5.81%. These are author-reported benchmark results, not Quran First results. | **Top compact ASR pilot** for selected-passage/content matching, subject to data/provenance and target-device validation. |
+| **Abdou/quran-asr-small** | Model card declares MIT. Commercial redistribution is potentially compatible with required notices; training data and additional assets still need review. | Quran recitation ASR; card explicitly lists Hafs and Warsh. Bare letters, not a tajwid or phoneme assessor. | 33M parameters; about 36 MB int8 ONNX; sherpa-onnx mobile interface documented. Card reports 4.49% WER and 2.17% CER on its benchmark; verify which quantized/test split those headline values represent before comparing. | **Top accuracy/size comparison** against tiny on actual Android devices. |
+| **Tarteel AI whisper-tiny-ar-quran** | Model README declares Apache-2.0. This is a positive commercial-use signal, but training corpus/provenance and full asset scope are insufficiently documented in the reviewed README. | Quran Arabic transcription baseline. The model card does not establish a validated Hafs-specific pronunciation scorer or tajwid feedback. | Whisper-tiny-derived; third-party project issue references an approximately 65 MB int8 ONNX artifact, but this packaging claim must be independently confirmed at the exact artifact revision. | **Promising independent ASR baseline**, hold shipment until provenance, model artifact, conversion, and notice audit are complete. |
+| **Tarteel AI whisper-base-ar-quran** | Model README declares Apache-2.0. Data/provenance and complete asset rights need clarification. | Quran Arabic transcription baseline; not established as a Hafs phoneme/tajwid assessor. | Whisper-base-derived; a third-party project issue references approximately 170 MB int8 ONNX. Treat as a lead, not a vendor guarantee. | Compare with tiny on accuracy and Android memory/latency. |
+| **Quran-Lab TajweedFormer V4** | Quran-Lab No-Profit License 1.3. It prohibits charging for the model, access, or a feature it powers, and restricts extraction, conversion, independent bundling, and use of outputs to train another model without permission. | The most directly relevant phonetic/tajwid-oriented architecture found: Hafs recitation, phonetic token/timing outputs, and selected articulation-related heads. It still has documented categories marked experimental or off. | 65M parameters; first download about 56.5–57 MB; SDK has Android support. The official SDK and current privacy disclosures must be checked as a whole. | **Exclude from current paid/offline-no-telemetry product scope** unless Quran Lab offers a written commercial license and a privacy-compatible integration. |
+| **Quran-Lab Zipformer Quran 3 / 3.1** | Quran-Lab No-Profit License 1.3. Commercial feature charging is not allowed under the published terms. | Earlier phoneme-level Quran recognition model line; V4 has replaced it in the official SDK. | About 65.5M parameters and roughly 63 MB iOS package in the published model overview; direct files may still exist for reference. | **Exclude for paid use** under current license. |
+| **uabbas79/quran-phoneme-w2v-bert** | Card declares MIT for model/lattice; identified stage-2 data as CC-BY-4.0 and stage-3 data as CC0. Exact included vocabulary and all referenced artifacts need a revision-pinned audit. | More directly relevant to pronunciation than plain ASR: Quran/Hafs-oriented phone/phoneme representation and auxiliary assessment heads. | About 606M parameters; no verified Android performance or memory profile. | **Research/teacher-reference candidate**, not a default phone bundle. |
+| **uabbas79/mutqin-phoneme** | Earlier release information reports an Apache-2.0 base/code path, but the exact current checkpoint and auxiliary branches require separate license confirmation. | Large Hafs-oriented phoneme/recitation research model with pronunciation-related outputs. | Around 967M parameters; reported FP32 size in the multi-gigabyte range; no validated ordinary-phone Android profile. | **Research-only pending exact artifact/license audit**; too large as a default Android candidate. |
+| **obadx Quran Muaalem / muaalem-model-v3_0** | Project uses custom QML-1.0 conditions rather than plain Apache-2.0; exact current weight terms and conditions require review. | Quran/Hafs recitation and pronunciation-oriented project. | Roughly 660M parameters and a published GPU-memory requirement; no established Android deployment profile. | **Conditional research candidate**, not unrestricted commercial clearance. |
+| **KheemP/whisper-base-quran-lora** | Adapter card declares MIT, but base model, upstream weights, and training-data rights remain separate. | Quran-domain adapter for Whisper base; it is an ASR adaptation, not a dedicated tajwid model. | Adapter is small, but the base model is still required; merging/quantizing creates another artifact whose provenance must be recorded. | **Conditional experiment** after parent model and training data are cleared. |
+| **rifartboy/mutqin-asr** | Repository declares Apache-2.0 for its export package, but conversion cannot grant rights absent from the upstream model. | Quran ASR conversion/packaging derived from upstream checkpoints. | Offers sherpa-onnx/mobile-style exports; reported int8 package sizes are around 99 MB and 153 MB. | **Packaging reference**, not an independent model license clearance. |
+| **TBOGamer22/wav2vec2-quran-phonetics** | Commercial weight and tokenizer redistribution rights not established in the reviewed evidence. | Quran phone/phonetic CTC research lead. | No verified Android package, size, or latency. | **Hold; do not ship without explicit rights.** |
+| **rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final** | Card declares CC-BY-NC-4.0, which is incompatible with paid use absent separate permission. | Quran/Arabic transcription model; not a verified Hafs pronunciation scorer. | Large XLSR family; no target Android benchmark. | **Exclude from paid use** under current declared license. |
+| **tialkan/QuranASR** | Pipeline code declares MIT, but model weights, EveryAyah audio, Quran.com reference text, and other assets need a separate clearance. Repository describes its audio use as noncommercial/educational. | Whisper-small Quran ASR training pipeline. | Primarily an iOS/CoreML/WhisperKit-oriented project; Android is not demonstrated by the reviewed source. | **Hold until all source assets and weights are cleared**; not an Android-first recommendation. |
+| **baristiran/whisper-turbo-quran** | Apache-2.0 is declared in the repository, but training data and exact model artifact still need audit. | Quran-oriented Whisper turbo fine-tune. | Around 809M parameters; no proven ordinary Android profile. | **Large research baseline**, not default phone candidate. |
+| **Naazimsnh02/whisper-large-v3-turbo-ar-quran** | Project-level Apache-2.0 declaration is a starting point; actual checkpoint and training-data rights need confirmation. | Arabic/Quran Whisper fine-tuning lead. | Turbo-scale model; no verified mobile deployment evidence. | **Hold pending artifact-level review.** |
+| **Hafs2Vec** | Paper and a MIT phonemizer do not establish that a commercial-ready checkpoint is available under a redistributable license. | Research specifically on Hafs Quran pronunciation/mispronunciation detection. | XLS-R-1B-class research scale; no validated Android release established. Paper reports research evaluation, not a production phone verifier. | **Important research reference for a future dedicated assessor**, not a cleared deployable model. |
+| **IqraEval Whisper speech-to-phoneme work** | Paper publication does not grant checkpoint redistribution rights; no cleared mobile checkpoint established. | Research on Quran pronunciation/mispronunciation detection from speech. | Whisper-large-v3 scale; no verified Android package. | **Research lead only.** |
+| **zipformer_p-arabic-v3** | Exact model archive, weight, and supporting reference-data license need confirmation; do not inherit the license of another Zipformer model. | Quran recognition/retrieval baseline appearing in Quran-Lab comparisons. | Reported 66M parameters; exact Android artifact and current support unclear. | **Hold for provenance and license review.** |
+| **qArI and other academic Quran ASR systems** | Publication/paper license is not automatically a model-weight or dataset license. | Useful alternative Quran ASR and recitation-assessment research. | No specific cleared Android model package established in this review. | **Literature leads; no production claim.** |
 
-The final runtime must be selected only after the model format, Android support range, model license, hardware compatibility, offline behavior, app size, and measured performance are known.
+**Interpretation:** the strongest compact commercial starting point is Abdou Quran-ASR tiny/small plus sherpa-onnx for content recognition. This is not equivalent to judging the phonetic accuracy of every recited sound. Quran-Lab V4 is technically more focused on pronunciation but fails the current paid-product licensing/privacy constraints.
 
-### 9.3 Model-selection rule
+### 9.3 General Arabic ASR and acoustic-model candidates
 
-A candidate model is eligible for production only if:
+General Arabic ASR can provide an independent baseline, but Arabic speech competence does not establish Hafs recitation competence. These models should not be treated as Quran verification engines until tested against the MSI Usmani/Hafs reference and recitation-specific recordings.
 
-1. its license and commercial/use restrictions are compatible with the approved product model;
-2. it can run locally without sending Quran audio to a server;
-3. its required network behavior and telemetry are transparent and acceptable;
-4. its reference assumptions match the approved Quran edition and Hafs 'an 'Asim target;
-5. its error detection is independently validated on real target users and mobile recordings;
-6. its performance fits the agreed supported-device baseline; and
-7. it can return sufficient evidence for the product to distinguish pass, fail, uncertain, and technical failure.
+| Candidate | Declared weight license / commercial status | Technical suitability and limitation | Mobile/deployment assessment | Decision |
+|---|---|---|---|---|
+| **OpenAI Whisper multilingual tiny/base/small** | Official OpenAI repository declares MIT for code and released weights; retain MIT notices. Converted third-party artifacts still need exact provenance review. | Arabic ASR baseline. Sequence generation can normalize or hallucinate expected text, so output alone must not qualify a recitation. Not a Tajweed scorer. | whisper.cpp is MIT and supports Android, CPU inference, quantization, and offline use. Approximate upstream model memory varies significantly by size; small is substantially heavier than Quran-ASR models. | **General ASR fallback/baseline**, prioritize tiny/base and evaluate Arabic/Hafs performance. |
+| **OpenAI Whisper medium/large-v3/large-v3-turbo** | Official release license is MIT; notices required. Third-party conversion and model packages need separate checks. | Strong multilingual baseline, but not Quran-specific and not a phoneme/tajwid assessor. | Large models are generally impractical as a default for ordinary Android phones due to storage and memory; use only for high-end/offline benchmarking if needed. | Research baseline, not default app model. |
+| **NVIDIA FastConformer Hybrid Large Arabic (PC)** | Hugging Face card declares CC-BY-4.0 for the model, permitting commercial use subject to attribution and license conditions. | Arabic transcription, CTC and Transducer heads; not Quran/Hafs-specific. Can be useful for CTC/alignment experiments. | About 115M parameters; non-streaming model. An int8 sherpa-onnx export exists around 174 MB, but Android runtime/memory/latency must be measured. | **Strong commercial Arabic baseline** for CTC experiments. |
+| **NVIDIA FastConformer Hybrid Large Arabic (standard)** | Card declares CC-BY-4.0. Audit exact checkpoint and any tokenizer/lexicon files. | General Arabic transcription without diacritics; card warns about word-level transcription limitations and recording variation. | About 115M parameters; no validated Quran First Android results. | Secondary Arabic baseline; prefer PCD variant if its CTC path suits the experiment. |
+| **Jais-ASR** | Official model card declares Apache-2.0 weights; preserve notices and check any plugin/dependencies independently. | Arabic MSA/dialect ASR. It is not a Quran/Hafs model and a 4B-class generative model may use language priors that obscure recitation mistakes. | About 11.4 GB bf16 as published; designed for Transformers/vLLM serving, not ordinary Android deployment. | **Commercially licensed but not a realistic phone candidate**; reference baseline only. |
+| **Cohere Transcribe Arabic** | Official model card declares Apache-2.0. Verify exact model version and dependency licenses. | Arabic-focused ASR, but general Arabic, not Quran/Hafs pronunciation assessment. | 2B parameter architecture in the reviewed release; Transformers offline inference described, but mobile packaging is not established. Newer Cohere Transcribe 2 nano/2.0 variants may be more efficient and should be checked separately at selection time. | **Potential high-end/general baseline**, not default Android. |
+| **Sabeq-ASR** | Model card declares CC-BY-4.0. Preserve attribution; training-data provenance is a separate check. | Arabic FastConformer hybrid ASR. | 113M parameters; published model memory around 0.63 GB and peak inference memory around 0.45 GB; ordinary Android feasibility not established. | Secondary Arabic baseline. |
+| **Meta Omnilingual ASR CTC 300M** | Card and project declare Apache-2.0 for model/code; dataset has its own CC-BY-4.0 license. | Multilingual CTC model including many languages; verify the exact supported Arabic locale/script, tokenizer, and decoding. No Hafs claim. | About 325M parameters and roughly 1.3 GiB FP32 published; sherpa-onnx exports exist, including int8. Still large compared with Quran-specific compact models. | **Useful multilingual CTC comparison**, not first choice. |
+| **Meta Omnilingual ASR 1B–7B / LLM variants** | Check exact model cards; family names alone are not a file-level license manifest. | Broad multilingual recognition, no Quran/Hafs assessment guarantee. LLM output may use strong text priors. | Multiple-gigabyte to tens-of-gigabytes model files, unsuitable as normal Android bundle. | Research/server comparison only. |
+| **Jonatas Grosman wav2vec2-large-xlsr-53-arabic** | Repository declares Apache-2.0. Model, tokenizer, vocabulary, and training data must still be reviewed at pinned revision. | Arabic CTC model based on XLSR-53. Useful as an independent acoustic baseline; not Quran/Hafs validated. | Large XLSR model, around 2.5 GB for the published files in the reviewed index; no practical default Android footprint. | Training/alignment baseline on desktop, not mobile default. |
+| **Nouamanetazi wav2vec2-xls-r-300m-ar** | Repository declares Apache-2.0. Check exact checkpoint and data provenance. | Arabic CTC baseline, not Quran/Hafs-specific. | 300M-class model; mobile latency/quantization NP. | Alternative acoustic baseline. |
+| **Meta XLS-R 300M** | Model card declares Apache-2.0. Training corpus and task-specific fine-tuned head retain separate checks. | Self-supervised multilingual acoustic foundation; not turnkey Arabic ASR or Quran verifier. | 300M-class; must fine-tune/export; not an out-of-box mobile app feature. | **Potential basis for a dedicated phone-CTC model** if data rights are cleared. |
+| **Meta HuBERT large** | Model card declares Apache-2.0. | General pretrained acoustic representation; no Arabic/Quran output vocabulary as released. | Large research model, no Android ready package. | Research foundation only. |
+| **Meta MMS ASR / MMS_FA** | MMS model cards use CC-BY-NC-4.0; commercial use is not established. | Supports many languages and forced alignment, but does not make it a cleared commercial Quran assessor. | Large model family; Android package would be heavy. | **Exclude from paid product** unless rights holder grants a commercial license. |
+| **SpeechBrain Arabic Whisper/wav2vec models** | Review each Hugging Face model card; licenses vary by checkpoint and base. Some are Apache-2.0, but do not infer it for the whole family. | General Arabic speech models and recipes; no automatic Hafs or Tajweed support. | Primarily research/desktop frameworks; Android deployment requires conversion and benchmarking. | Additional Arabic baselines, exact checkpoint review required. |
+| **Audar-ASR-V1-Flash** | AudarAI Open License v1.0 reportedly permits commercial use, redistribution, fine-tuning and quantization with notices; this is a custom license, so legal review must confirm all conditions. | Arabic-first general ASR, not Quran/Hafs-specific. Generative decoder may normalize expected Quran phrases. | About 0.78B total parameters; Q4 decoder reported around 0.40 GB plus a separate BF16 audio projector around 0.38 GB. Edge support is claimed but ordinary Android memory remains a concern. | **Interesting custom-license research candidate**, not first phone default. |
+| **Marmalade STT / Cohere Transcribe Nano** | Marmalade project itself is Apache-2.0, but each engine has its own license and NOTICE. Cohere Nano is declared Apache-2.0. Earlier project releases had MIT; respect the version shipped. | Offline Arabic ASR engine integration example; not Quran-specific and must not be confused with a new Quran ASR checkpoint. | Android app demonstrates offline engines; Cohere Transcribe Nano package is around 420 MB in the reviewed listing. | Useful deployment reference, not a Quran verifier. |
+| **Vosk Arabic/Arabic MGB2 models** | Runtime API is Apache-2.0, but individual acoustic model downloads may be AGPL-licensed or otherwise restricted. Check each exact model's license, not just the API. | Older general Arabic ASR; no Hafs-specific training claim. | Mature Android API and offline usage, but model accuracy and size vary by individual model. | Conditional compatibility fallback only when a specific model's license allows paid distribution. |
+| **Audar, Jais and other newer Arabic models** | Require exact custom license review; an open-weight label is not enough. | Useful Arabic benchmarks, no Hafs validation. | Many are hundreds of MB to multiple GB. | Monitor model releases; do not assume mobile readiness. |
 
-If no candidate passes, the team must reduce the verification scope, develop/train a suitable model under approved data rights, or delay automated qualification. Do not replace this decision with a generic cloud speech API.
+### 9.4 Alignment, phonemizer, and rule-data candidates
+
+Recognition, forced alignment, and pronunciation assessment are separate tasks:
+
+- **ASR** estimates what text or sound sequence was spoken.
+- **Forced alignment** estimates where a supplied reference sequence aligns with an audio recording. It can align an incorrect reading to a supplied expected sequence unless the underlying acoustic evidence and scoring are examined.
+- **Phonemization/G2P** maps a canonical Quran passage into an expected sound sequence. It does not itself hear the user.
+- **Pronunciation assessment** needs an acoustic model and a validated method to compare expected and observed sound evidence.
+
+Potential components:
+
+| Component | License/rights signal | Useful role | Limitation / action |
+|---|---|---|---|
+| **Quran-Lab MFA Quran Hafs** | Apache-2.0 declared for model | Hafs-specific forced alignment and pronunciation-rule position mapping. | Not an ASR or correctness judge by itself. Verify dictionary/lexicon and training-data provenance, and validate alignment against MSI Usmani. |
+| **Montreal Forced Aligner** | Project code license must be recorded at the exact release; model/dictionary artifacts are separately licensed. | General forced alignment framework. | A standard Arabic model/dictionary is not automatically Hafs-aware. |
+| **QUD-Technologies quranic-phonemizer** | Repository license must be checked at pinned revision and for any linked rule data. | Potential source for expected Quran phoneme sequences and tajwid-rule expansion. | Verify scholarly references, MSI Usmani compatibility, redistribution permission, and expert-reviewed outputs. |
+| **Tanzil Quran text** | Published text license allows verbatim redistribution with attribution/link/notice and prohibits changing the text. | Potential canonical Quran text/reference asset. | For phonetic/normalized derivatives, do not assume the same redistribution rights; use the selected LPMQ/MSI terms and get clarification. |
+| **NVIDIA NeMo / sherpa-onnx / ONNX Runtime** | Each runtime/toolkit has its own license; sherpa-onnx is Apache-2.0 and ONNX Runtime is MIT. | Local inference and model-export routes for compatible models. | Runtime permission does not grant model/data permission. Measure actual Android behavior. |
+
+### 9.5 Runtime and distribution candidates
+
+| Runtime | Code license signal | Platforms/role | Quran First assessment |
+|---|---|---|---|
+| **sherpa-onnx** | Apache-2.0 | Android/iOS, offline ASR and streaming/non-streaming CTC/Zipformer models. | First-choice runtime for Quran-ASR tiny/small and compatible CTC/Conformer exports; check included native binaries and notices at pinned release. |
+| **whisper.cpp** | MIT | Android/iOS and other platforms; quantized Whisper inference, CPU and supported accelerators. | First-choice runtime for Whisper-derived Quran ASR baselines; include MIT notices and verify the chosen GGML model file source/license. |
+| **ONNX Runtime** | MIT | Cross-platform inference engine, including Android. | Viable runtime where the model exports cleanly. |
+| **LiteRT** | Apache-2.0 | Android/edge inference with CPU/GPU/NPU delegates. | Potential runtime for an appropriately converted model; model conversion and numerical equivalence must be tested. |
+| **ExecuTorch** | BSD-style permissive project license; use its exact LICENSE/NOTICE at pinned version. | PyTorch mobile/edge inference. | Candidate if chosen model has a well-supported export path; benchmark before adopting. |
+| **NVIDIA NeMo** | Project code is permissively licensed, but checkpoint, tokenizer, dataset, and export assets are separately licensed. | Training/fine-tuning and model export for FastConformer models. | Useful research/training toolkit; generally not a lightweight Android runtime. |
+| **CTranslate2 / faster-whisper** | MIT declarations for project code; converted checkpoint and tokenizer terms need their own audit. | Optimized Whisper inference, primarily server/desktop/native environments. | Research or desktop conversion baseline; confirm Android build/ABI and artifact redistribution before mobile use. |
+| **Vosk API** | Apache-2.0 API code. Individual model files carry their own license. | Mature offline Android speech recognition. | Keep as an alternative only when the selected Arabic model's exact license is commercially compatible. |
+| **Picovoice Leopard/Cheetah** | Proprietary/commercial agreement and AccessKey terms, not a permissive model grant. | Offline speech recognition SDK. | Arabic model coverage, key validation/network behavior, redistribution and telemetry need written confirmation; not selected. |
+| **Marmalade STT** | App project Apache-2.0; every downloaded engine keeps its own terms and must be recorded in NOTICE. | Reference implementation for Android on-device offline engines. | Useful integration example; do not inherit app license for bundled engines. |
+
+### 9.6 Candidates that should not be used in the current paid release
+
+- **TajweedFormer V4 and Zipformer Quran 3.x:** published No-Profit License 1.3 prohibits a paid feature powered by the model and restricts extraction/conversion/bundling. The current SDK privacy documentation also describes SDK telemetry behavior that conflicts with the no-data-sharing requirement. A written commercial and privacy-compatible agreement would be required before reconsideration.
+- **MMS / MMS_FA:** reviewed model weights are CC-BY-NC-4.0, incompatible with the paid release absent a commercial grant.
+- **Quran-Lab datasets with NPL-1.2 and QuranTTS with non-commercial terms:** do not bundle or train on them in a commercial project without separate rights.
+- **SAWT V4/V5/V6 restoration models and associated datasets:** published terms are non-commercial. They are also audio-restoration models, not the core recognition/verification engine.
+- **Tashkeela GPLv2 corpus:** do not embed it into a closed paid application without legal review and a compatible licensing plan; its paper's license does not replace the corpus license.
+- **Vosk models marked AGPL:** do not assume the Apache API license changes a model's AGPL obligations.
+- **No-license or unverified-weight repositories:** hold until the rights holder grants the needed permissions.
+
+### 9.7 Commercial model-selection decision rule
+
+A model/runtime combination can be selected for production only if all the following are satisfied:
+
+1. The exact model files have an explicit commercial-use grant.
+2. The grant allows redistribution/bundling in the paid app, not only hosted use or research.
+3. The grant permits required quantization, conversion, optimization, and device packaging.
+4. All runtime, native library, tokenizer, lexicon, reference-data, and model assets have compatible licenses and recorded notices.
+5. The training-data provenance has been assessed, including unknown terms; no restricted source is silently treated as cleared.
+6. Inference can run locally without sending audio, transcripts, phoneme sequences, embeddings, or recitation-specific diagnostics to a server.
+7. The integration requires no undisclosed or non-disableable telemetry that conflicts with the privacy specification.
+8. Model downloads, license checks, and updates do not require ongoing connectivity for recitation processing after any user-approved model installation.
+9. The model is accurate for adult Indonesian users reciting Hafs against the selected MSI Usmani reference, measured on an independently reviewed dataset.
+10. It meets the approved Android storage, RAM, thermal, latency, and battery requirements.
+11. A qualified Quran reviewer has approved the enabled feedback categories and the exact language shown to users.
+12. False-accept, false-reject, uncertainty, and technical-failure rates satisfy thresholds explicitly approved by the product owner and qualified reviewers.
+
+Do not interpret “on-device inference” as proof of zero data egress. Inspect SDK behavior, dependencies, Android manifests, network permissions, and actual traffic for the exact release build. Do not bypass a model's license or SDK privacy controls to obtain a desired integration.
+
+### 9.8 Ranked recommendation for Quran First
+
+The research suggests a staged approach rather than choosing one model to do every job:
+
+1. **First pilot — Abdou Quran-ASR tiny + sherpa-onnx.** Smallest strong Quran-specific commercial-license lead found. Use it to test content matching, verse coverage, and whether selected-passage recognition works on ordinary phones. Keep its lack of diacritics/tajwid assessment explicit.
+2. **Accuracy comparison — Abdou Quran-ASR small + sherpa-onnx.** Compare on the same Indonesian-phone dataset and device matrix before selecting the shipped model.
+3. **Independent baseline — Tarteel Whisper tiny/base + whisper.cpp.** Evaluate only after data provenance and exact artifacts have been cleared. This provides an independent architecture/recognition baseline.
+4. **Arabic CTC baseline — NVIDIA FastConformer PCD in CTC mode.** Evaluate a traceable int8 export for alignment and orthographic/diacritic experiments; do not treat generated diacritics as acoustic proof.
+5. **Pronunciation assessment — dedicated smaller Hafs phone-assessment model.** Use a licensed phonemizer/rule set and a separately cleared/trained mobile-sized acoustic model. Research systems such as uabbas79/quran-phoneme-w2v-bert and Hafs2Vec can guide evaluation, but are not presently established as production-ready phone bundles.
+6. **High-end/research comparisons — Whisper medium/turbo, Jais-ASR, Cohere Transcribe Arabic, Sabeq-ASR, and Omnilingual CTC.** Their commercial license signals are promising, but the size and/or lack of Quran/Hafs specialization makes them secondary.
+7. **Alternative offline stack — Vosk.** Consider only a specific Arabic model whose own weight license permits paid redistribution.
+
+There is currently no confirmed off-the-shelf candidate in this inventory that combines a fully cleared paid-app weight bundle, independently validated Hafs pronunciation/Tajweed scoring, ordinary Android-device performance, and zero telemetry. Do not claim otherwise.
+
+### 9.9 Model and license sources
+
+The following primary sources were reviewed during candidate discovery. They are a research starting point, not legal advice or a substitute for pinning the exact release files and notices before shipment.
+
+**Quran-specific models and research**
+- [Abdou Quran-ASR tiny](https://huggingface.co/Abdou/quran-asr-tiny)
+- [Abdou Quran-ASR small](https://huggingface.co/Abdou/quran-asr-small)
+- [Tarteel Whisper tiny Arabic Quran](https://huggingface.co/tarteel-ai/whisper-tiny-ar-quran)
+- [Tarteel Whisper base Arabic Quran](https://huggingface.co/tarteel-ai/whisper-base-ar-quran)
+- [Quran-Lab model/license overview](https://quranlab.ai/models)
+- [TajweedFormer V4 model card](https://huggingface.co/Quran-Lab/tajweedformer-v4)
+- [Quran-Lab license](https://sdk.quranlab.ai/licence)
+- [Quran-Lab SDK privacy](https://sdk.quranlab.ai/privacy)
+- [uabbas79 Quran phoneme Wav2Vec2Bert](https://huggingface.co/uabbas79/quran-phoneme-w2v-bert)
+- [Hafs2Vec research](https://aclanthology.org/2025.arabicnlp-sharedtasks.62/)
+- [IqraEval speech-to-phoneme research](https://doi.org/10.18653/v1/2025.arabicnlp-sharedtasks.64)
+- [Quran Muaalem project](https://github.com/obadx/quran-muaalem)
+- [QML-1.0 license](https://github.com/obadx/quran-muaalem/blob/main/LICENSE)
+
+**General Arabic and multilingual models**
+- [OpenAI Whisper repository and license](https://github.com/openai/whisper)
+- [whisper.cpp repository and license](https://github.com/ggml-org/whisper.cpp)
+- [Tarteel tiny README](https://huggingface.co/tarteel-ai/whisper-tiny-ar-quran/blob/main/README.md)
+- [Tarteel base README](https://huggingface.co/tarteel-ai/whisper-base-ar-quran/blob/main/README.md)
+- [NVIDIA FastConformer Arabic PCD](https://huggingface.co/nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0)
+- [NVIDIA FastConformer Arabic](https://huggingface.co/nvidia/stt_ar_fastconformer_hybrid_large_pc_v1.0)
+- [Jais-ASR](https://huggingface.co/IFM/Jais-ASR)
+- [Cohere Transcribe Arabic](https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026)
+- [Sabeq-ASR](https://huggingface.co/MostafaAhmed98/Sabeq-ASR)
+- [Meta Omnilingual CTC 300M](https://huggingface.co/facebook/omniASR-CTC-300M)
+- [Meta XLS-R 300M](https://huggingface.co/facebook/wav2vec2-xls-r-300m)
+- [Arabic XLS-R fine-tune](https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-arabic)
+- [Arabic XLS-R 300M fine-tune](https://huggingface.co/nouamanetazi/wav2vec2-xls-r-300m-ar)
+- [Meta MMS weights](https://huggingface.co/facebook/mms-1b-all)
+- [Audar-ASR V1 Flash](https://huggingface.co/audarai/Audar-ASR-V1-Flash)
+
+**Runtimes and component licenses**
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)
+- [ONNX Runtime license](https://onnxruntime.ai/LICENSE)
+- [LiteRT](https://developers.google.com/edge/litert/overview)
+- [ExecuTorch license](https://github.com/pytorch/executorch/blob/main/LICENSE)
+- [NVIDIA NeMo](https://github.com/NVIDIA/NeMo)
+- [Vosk API and license](https://github.com/alphacep/vosk-api)
+- [Vosk model license list](https://alphacephei.com/vosk/models)
+- [Tanzil text license](https://tanzil.net/docs/text_license)
 
 ## 10. Validation dataset and evaluation method
 
