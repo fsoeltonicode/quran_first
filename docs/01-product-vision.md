@@ -25,7 +25,7 @@ Quran First lets users choose distracting apps and attempts to place a user-cons
 
 Quran First records completed Quran activities and presents a simple view of the user's tilawah and memorization activity over time. Users should be able to understand what they have completed and how consistently they are practicing.
 
-Progress visibility supports the Quran habit; it must not become a separate, complicated social or competition system.
+Progress visibility supports the Quran habit; it must not become a separate, complicated social or competition system. History preserves attempts and their outcomes, while verified progress is derived only from qualifying activities.
 
 ## 4. The core product loop
 
@@ -51,7 +51,7 @@ Progress and reporting are part of the product vision, not an unrelated add-on.
 
 The initial experience should include:
 
-- **Activity history:** a dated record of completed tilawah and memorization activities, including the activity type and verification outcome.
+- **Activity history:** a dated record of tilawah and memorization attempts, including activity type and outcome (qualified, not qualified, uncertain, technical failure, or cancelled) where applicable. An attempted activity is not automatically a verified completion.
 - **Progress overview:** a simple summary that helps the user see completed Quran activities over a selected period.
 - **Daily and weekly reports:** a readable summary of activity and consistency for the day and week.
 
