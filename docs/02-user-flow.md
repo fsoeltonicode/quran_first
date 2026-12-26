@@ -25,7 +25,7 @@ The main journey has three connected parts:
 4. The user chooses which apps Quran First should restrict.
 5. The user chooses the temporary access duration that will apply after a Quran task qualifies.
 6. Quran First shows the selected apps and the configured duration.
-7. Focus control is ready. The selected apps are restricted while a Quran task is pending.
+7. Focus control is ready. While a Quran task is pending, Quran First attempts to show a blocking overlay whenever a selected app is detected in the foreground. This is a best-effort screen-level barrier, not operating-system suspension of the selected app.
 
 **Important:** The duration configured here is the time the user gets to access selected apps after a successful Quran task. It is not a countdown for how long the apps remain locked.
 
@@ -57,7 +57,7 @@ Permission UX requirements:
 - **Ask only for necessary permissions.** Every permission must map to a specific product capability. Avoid permissions that are merely convenient for implementation.
 - **Offer a recovery path.** When a user declines a permission, explain the impact and allow them to continue with unaffected features where possible.
 
-The exact permission inventory is intentionally not listed yet. It must be derived from the selected platform and the actual app-restriction implementation. Android runtime permissions, Android special app access, and iOS Screen Time authorization have different system flows; they must not be presented as if one generic permission procedure applies to all platforms.
+For the Android Blocking Overlay prototype, the candidate special access includes Usage Access (to detect selected apps in the foreground) and Display over other apps (to show the overlay). Quran First must explain each access separately, open the relevant Android Settings page, and check the state again when the user returns. The final permission inventory still depends on the prototype and policy review. Android runtime permissions, Android special app access, and iOS Screen Time authorization must not be presented as if one generic permission procedure applies to all platforms.
 
 ### Permission experience as a platform-selection criterion
 
@@ -75,11 +75,14 @@ The platform evaluation must compare:
 Current direction: Android is prioritized for the first implementation; iOS remains a possible later platform. This priority does not mean app restriction has already been proven feasible:
 
 - **iOS:** Apple's Family Controls framework includes a system-provided app and website picker. Distribution requires the Family Controls entitlement to be requested and approved by Apple. This may offer a more coherent selection and authorization experience, but entitlement approval is a release dependency.
-- **Android:** Runtime permissions can be requested in context, while special app access requires a user-controlled Settings flow. Android also filters visibility of installed apps by default. Broad visibility through `QUERY_ALL_PACKAGES` is restricted by Google Play policy, so the implementation must first test whether scoped app visibility is sufficient and must not assume broad access will be approved.
+- **Android:** The first prototype will combine Usage Access with the Display over other apps special access. Usage Access is used to detect a selected app after it becomes foreground; the overlay covers that app's normal activity window while a Quran task is pending. Android also filters visibility of installed apps by default. Broad visibility through `QUERY_ALL_PACKAGES` is restricted by Google Play policy, so the implementation must first test whether scoped app visibility is sufficient and must not assume broad access will be approved. The overlay does not suspend the target app, can appear with a delay, and cannot guarantee coverage of direct notification actions that do not open the app or critical Android system screens.
 
 Official references:
 - [Android runtime permission guidance](https://developer.android.com/training/permissions/requesting)
 - [Android special permission guidance](https://developer.android.com/training/permissions/requesting-special)
+- [Android UsageStatsManager](https://developer.android.com/reference/android/app/usage/UsageStatsManager)
+- [Android overlay permission](https://developer.android.com/reference/android/Manifest.permission#SYSTEM_ALERT_WINDOW)
+- [Android application overlay behavior](https://developer.android.com/reference/android/view/WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY)
 - [Android package visibility](https://developer.android.com/training/package-visibility)
 - [Google Play QUERY_ALL_PACKAGES policy](https://support.google.com/googleplay/android-developer/answer/10158779)
 - [Apple FamilyActivityPicker](https://developer.apple.com/documentation/familycontrols/familyactivitypicker)
@@ -91,16 +94,16 @@ For Android, do not finalize the permission flow or restriction mechanism until 
 ## 4. Everyday use
 
 1. The user opens Quran First when they want to earn temporary access to their selected apps.
-2. Quran First shows that the selected apps are currently restricted.
+2. Quran First shows that focus mode is active. If a selected app is currently in the foreground, a blocking overlay should be visible over it.
 3. The user chooses the Quran activity to complete:
    - tilawah; or
    - memorization submission.
 4. The user completes the selected activity and submits the recitation for checking.
 5. Quran First displays the verification result.
-6. If the activity qualifies, Quran First records the verified activity and requests temporary access to the selected apps.
-7. When the selected apps actually become available, the configured access timer starts.
+6. If the activity qualifies, Quran First records the verified activity and hides the blocking overlay.
+7. When the overlay is hidden and the selected apps can be used normally, the configured access timer starts.
 8. The user can see the remaining temporary access time.
-9. When the timer expires, Quran First attempts to restrict the selected apps again.
+9. When the timer expires, Quran First activates focus mode again. If a selected app is already in the foreground, Quran First attempts to show the overlay immediately; otherwise it attempts to show it the next time a selected app is detected in the foreground.
 10. The activity remains available in the user's history and contributes to the relevant progress summary.
 
 ## 5. Tilawah flow
@@ -111,7 +114,7 @@ For Android, do not finalize the permission flow or restriction mechanism until 
 4. Quran First checks the submitted activity against the Quran reference and the agreed tilawah qualification rules.
 5. Quran First shows the result:
    - **Qualifies:** continue to the unlock flow.
-   - **Does not qualify:** show the result; selected apps remain restricted.
+   - **Does not qualify:** show the result; focus mode remains active and the overlay continues to appear over selected apps when they are detected in the foreground.
    - **Needs review / uncertain:** do not grant access automatically; show that the result is uncertain.
 
 The exact recitation task setup—such as whether the user chooses a surah, ayah range, or another target—is still an open product decision.
@@ -123,7 +126,7 @@ The exact recitation task setup—such as whether the user chooses a surah, ayah
 3. Quran First checks the submission against the selected Quran passage and the agreed memorization qualification rules.
 4. Quran First shows the result:
    - **Qualifies:** continue to the unlock flow.
-   - **Does not qualify:** show the result; selected apps remain restricted.
+   - **Does not qualify:** show the result; focus mode remains active and the overlay continues to appear over selected apps when they are detected in the foreground.
    - **Needs review / uncertain:** do not grant access automatically; show that the result is uncertain.
 
 The exact memorization workflow—including how the passage is selected and how much assistance or feedback is shown—is still an open product decision.
@@ -131,16 +134,16 @@ The exact memorization workflow—including how the passage is selected and how 
 ## 7. Unlock, timer, and re-lock flow
 
 1. A Quran activity receives a qualifying verification result.
-2. Quran First asks the platform to make the selected apps available.
-3. Quran First waits for confirmation or other reliable indication that access has actually taken effect.
-4. **Only when access takes effect does the configured timer start.**
+2. Quran First records the verified activity and hides its blocking overlay.
+3. Quran First checks that the overlay is no longer covering the selected app and that the user can interact with that app normally.
+4. **Only after the overlay is hidden and access is available does the configured timer start.**
 5. The user may use the selected apps while the timer is active.
-6. When the configured duration expires, Quran First asks the platform to restrict the selected apps again.
-7. Quran First displays the resulting lock status as accurately as the platform permits.
+6. When the configured duration expires, Quran First changes the focus state back to pending.
+7. If a selected app is currently in the foreground, Quran First attempts to show the overlay again. If no selected app is open, it attempts to show the overlay the next time a selected app is detected in the foreground.
 
-A successful AI verification result is not, by itself, proof that the operating system has unlocked the apps. Likewise, timer expiry is not proof that re-locking succeeded.
+A successful AI verification result is not, by itself, proof that the overlay was successfully hidden. Likewise, timer expiry is not proof that the overlay was successfully displayed again.
 
-If the platform cannot confirm whether an unlock or re-lock took effect, the product must communicate that limitation honestly. The exact recovery behavior is a technical decision for the selected platform.
+This design does not suspend or disable selected apps. It places a screen overlay above the normal app window. It cannot guarantee coverage of direct notification actions that do not open the app, nor of critical Android system screens. Detection delays, overlay interruption, permission revocation, or process stoppage must be shown honestly and included in technical testing.
 
 ## 8. Progress and report flow
 
@@ -161,29 +164,34 @@ flowchart TD
     A[Open Quran First] --> B[Choose apps to restrict]
     B --> C[Set temporary access duration]
     C --> D[Selected apps are restricted]
-    D --> E[Choose tilawah or memorization]
-    E --> F[Complete and submit Quran activity]
-    F --> G[Verify activity]
-    G --> H{Does it qualify?}
-    H -->|No or uncertain| I[Show result; keep apps restricted]
-    I --> E
-    H -->|Yes| J[Record verified activity]
-    J --> K[Request app unlock]
-    K --> L{Has access taken effect?}
-    L -->|No / unknown| M[Show access status; do not start timer]
-    L -->|Yes| N[Start configured access timer]
-    N --> O[Timer expires]
-    O --> P[Request app re-lock]
-    P --> Q[Show lock status]
-    Q --> R[Review history and progress]
+    D --> E[Wait for a selected app to come to foreground]
+    E --> F[Show Blocking Overlay]
+    F --> G[Choose tilawah or memorization]
+    G --> H[Complete and submit Quran activity]
+    H --> I[Verify activity]
+    I --> J{Does it qualify?}
+    J -->|No or uncertain| K[Show result; keep overlay behavior active]
+    K --> G
+    J -->|Yes| L[Record verified activity]
+    L --> M[Hide Blocking Overlay]
+    M --> N{Is selected app usable?}
+    N -->|No / unknown| O[Show access status; do not start timer]
+    N -->|Yes| P[Start configured access timer]
+    P --> Q[Timer expires]
+    Q --> R[Return to pending focus state]
+    R --> S[Show overlay on current or next detected selected app]
+    S --> T[Review history and progress]
 ```
 
 ## 10. What this flow does not decide
 
 The following details remain open and must not be assumed:
 
-- first-release platform and its permission flow;
-- app selection behavior and platform restrictions;
+- Android overlay detection delay and reliability across devices;
+- how selected-app launches from icons, recents, notifications, and external links behave;
+- how direct notification actions that do not open the target app are handled or explained;
+- what happens if Usage Access or Display over other apps permission is revoked;
+- app selection behavior and package-visibility restrictions;
 - when and how the user chooses a tilawah passage;
 - when and how the user chooses a memorization passage;
 - exact qualification thresholds for tilawah and memorization;
