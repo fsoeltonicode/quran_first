@@ -163,7 +163,7 @@ The selected content direction is MSI type Usmani using Hafs 'an 'Asim, with Qur
 
 ### 5.8 Progress and history
 
-Stores and presents verified Quran activity separately from focus-control events. Logical records should distinguish activity type, selected passage, attempt status, verification outcome, completion timestamp, necessary verification summary, and the relevant independent continuation position.
+Stores Quran activity attempts and their outcomes separately from focus-control events. History must preserve qualified, not-qualified, uncertain, technical-failure, and cancelled attempts according to the approved retention policy. Verified progress and continuation positions are derived only from qualified activities. Logical records should distinguish activity type, selected passage, attempt status, verification outcome, completion timestamp where applicable, necessary verification summary, and the relevant independent continuation position.
 
 Progress data is not proof that an overlay operation succeeded. An overlay operation must not create a Quran completion record. Exact metrics, report calculations, and retention periods remain open.
 
