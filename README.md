@@ -1,8 +1,13 @@
 # Quran First
 
-Quran First is a personal self-discipline app that makes access to selected distracting apps conditional on completing a Quran activity.
+Quran First is a personal self-discipline app that helps users build a consistent Quran habit while managing access to distracting apps they choose.
 
-The product loop is intentionally simple:
+The product has two connected responsibilities:
+
+- **Focus control:** selected apps stay restricted until the user completes a qualifying Quran activity, then become available for a user-configured period.
+- **Progress visibility:** Quran First records completed activities and gives the user a simple view of their tilawah and memorization progress over time.
+
+## The product loop
 
 1. The user chooses which apps should be restricted.
 2. The user sets how long those apps may be accessed **after a Quran task has been successfully verified**.
@@ -11,8 +16,19 @@ The product loop is intentionally simple:
 5. When the task qualifies, Quran First requests the platform to unlock the selected apps.
 6. The access timer starts when the unlock actually takes effect.
 7. When the configured access duration expires, the selected apps are locked again.
+8. The completed Quran activity is added to the user's history and progress summary.
 
 > The configured duration is the temporary access time **after verification**, not the amount of time the apps stay locked while the Quran task is pending.
+
+## Progress and reports
+
+The initial product should help users see their own activity without becoming a complex analytics platform:
+
+- a record of completed tilawah and memorization activities;
+- activity history with dates and verification outcomes; and
+- simple daily and weekly progress summaries.
+
+Exact metrics and report presentation remain open decisions.
 
 ## Product guardrails
 
@@ -26,10 +42,10 @@ The product loop is intentionally simple:
 
 | Document | Purpose | Status |
 |---|---|---|
-| [Product Vision](docs/01-product-vision.md) | Product purpose, core loop, scope, and guardrails | Initial draft |
+| [Product Vision](docs/01-product-vision.md) | Product purpose, focus-control loop, progress visibility, scope, and guardrails | Initial draft |
 
 Other documents will be added only when their purpose is clear and the preceding product decisions are consistent.
 
 ## Working rule
 
-Keep the product small and understandable. Record undecided items as open decisions; do not turn assumptions into requirements. Prefer the simplest design that supports the core product loop.
+Keep the product small and understandable. Record undecided items as open decisions; do not turn assumptions into requirements. Prefer the simplest design that supports the core product loop and gives users a useful view of their Quran activity.
