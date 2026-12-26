@@ -101,7 +101,7 @@ For Android, do not finalize the permission flow or restriction mechanism until 
 4. The user completes the selected activity and submits the recitation for checking.
 5. Quran First displays the verification result.
 6. If the activity qualifies, Quran First records the verified activity and hides the blocking overlay.
-7. After a qualified result, Quran First establishes the applicable access-release condition: if a selected app is foregrounded and covered, the overlay is removed and the documented best-available app-state checks pass; if no selected app is foregrounded, the controller confirms that no overlay is attached or scheduled while temporary access is active.
+7. After a qualified result, Quran First establishes the applicable access-release condition: if a selected app is foregrounded, the controller confirms that no overlay remains attached over it and none is scheduled while temporary access is active; if an overlay was attached, it must be removed and documented best-available app-state checks must pass, and if none was attached the controller confirms that state and surfaces any focus-control limitation. If no selected app is foregrounded, the controller confirms that no overlay is attached or scheduled to cover a selected app while temporary access is active.
 8. Only then does the configured access timer start. If the condition remains failed or unknown, no active countdown is shown.
 9. The user can see the remaining temporary-access time while it is active.
 10. When the timer expires, Quran First returns to pending focus and attempts to show the overlay over a selected app already in the foreground or the next time one is detected.
