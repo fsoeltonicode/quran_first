@@ -193,22 +193,21 @@ The first product build is not ready for acceptance until the following user-vis
 9. The access timer begins only after the overlay is hidden and the selected app is available for normal interaction.
 10. When a selected app is detected in the foreground while a Quran task is pending, the Blocking Overlay appears over it.
 11. The overlay has no in-overlay close, dismiss, or skip control, and normal taps do not reach the covered app.
-12. After a qualifying task, the overlay is hidden and the access timer starts only after the selected app is available.
-13. When the access duration expires, the overlay appears again over a currently open selected app or the next time a selected app is detected.
-14. Opening a selected app from an icon, recent-apps screen, or notification is tested, with detection delay recorded.
-15. Direct notification actions that do not open the selected app and critical Android system screens are documented as limitations.
-16. Overlay, Usage Access, monitoring, and recovery failures are not presented as successful restriction.
-17. Tilawah and memorization activities appear distinctly in history.
-18. A user can select a passage by surah and ayah range.
-19. A user can select a passage by page range using the supported Quran edition.
-20. A user can choose to proceed in order from the beginning through the end of the Quran.
-21. A user can freely choose another passage without being forced to follow the ordered journey.
-22. The next tilawah activity offers continuation from the last successfully verified tilawah position.
-23. The next memorization submission offers continuation from the last successfully verified memorization position.
-24. Tilawah and memorization continuation positions remain independent from each other.
-25. Failed, cancelled, or uncertain activities do not advance the saved continuation position.
-26. Daily and weekly progress summaries reflect recorded activity and distinguish attempts from verified activities.
-27. Quran audio is not uploaded for cloud inference.
+12. When the access duration expires, the overlay appears again over a currently open selected app or the next time a selected app is detected.
+13. Opening a selected app from an icon, recent-apps screen, or notification is tested, with detection delay recorded.
+14. Direct notification actions that do not open the selected app and critical Android system screens are documented as limitations.
+15. Overlay, Usage Access, monitoring, and recovery failures are not presented as successful restriction.
+16. Tilawah and memorization activities appear distinctly in history.
+17. A user can select a passage by surah and ayah range.
+18. A user can select a passage by page range using the supported Quran edition.
+19. A user can choose to proceed in order from the beginning through the end of the Quran.
+20. A user can freely choose another passage without being forced to follow the ordered journey.
+21. The next tilawah activity offers continuation from the last successfully verified tilawah position.
+22. The next memorization submission offers continuation from the last successfully verified memorization position.
+23. Tilawah and memorization continuation positions remain independent from each other.
+24. Failed, cancelled, or uncertain activities do not advance the saved continuation position.
+25. Daily and weekly progress summaries reflect recorded activity and distinguish attempts from verified activities.
+26. Quran audio is not uploaded for cloud inference.
 
 ## 13. Explicitly outside initial scope
 
