@@ -16,7 +16,7 @@ The initial product has two connected pillars:
 1. **Focus control:** users choose apps to restrict, complete a qualifying Quran activity, receive temporary access, and have the selected apps restricted again when the configured duration expires.
 2. **Progress visibility:** users can review their Quran activity history and simple daily and weekly progress summaries.
 
-The product is for adults using their own personal devices. The first release platform remains undecided.
+The product is for adults using their own personal devices. Android is prioritized for the first implementation; iOS remains a possible later platform. Android release readiness remains conditional on the feasibility gates in the platform assessment.
 
 ## 3. Requirement language
 
@@ -211,13 +211,13 @@ Unless separately approved, the initial product does not require:
 - public social feeds, public leaderboards, or community competitions;
 - complex points, reward economies, or monetization;
 - advanced analytics beyond understandable activity history and basic daily/weekly summaries; or
-- a specific mobile platform before the platform-selection decision is made.
+- iOS support in the first Android-focused implementation; iOS remains a possible later platform.
 
 ## 14. Open product decisions
 
 These decisions must be resolved in the relevant design or technical work before the affected requirements can be considered implementation-ready:
 
-1. **Platform:** first-release operating system, supported versions, and required distribution approvals.
+1. **Android platform readiness:** minimum supported version, device compatibility, target API requirements, and required distribution approvals. iOS remains a possible later platform.
 2. **Permission inventory:** the exact platform capabilities and permissions required by the selected app-restriction design.
 3. **App selection:** supported app categories and any system restrictions on which apps can be selected.
 4. **Access duration:** available choices, range, and whether duration can vary per activity.
