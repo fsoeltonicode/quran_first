@@ -1,6 +1,6 @@
 # Technical Architecture
 
-**Status:** Initial draft  
+**Status:** Approved by product owner; implementation-level decisions remain open  
 **Product:** Quran First  
 **Parent documents:** [Product Vision](01-product-vision.md) · [User Flow](02-user-flow.md) · [Product Requirements](03-product-requirements.md) · [Android-First Platform Assessment](04-android-first-platform-assessment.md)
 
@@ -79,7 +79,7 @@ Coordinates the product use cases:
 - receive a structured verification result;
 - apply the approved qualification policy;
 - request overlay release only after qualification;
-- wait for confirmation that the overlay is hidden and the selected app is usable;
+- wait for the applicable access-release condition: confirmed overlay removal and best-available app-state checks when a selected app is foregrounded, or confirmation that no overlay is attached/scheduled when none is foregrounded;
 - start and persist the temporary-access deadline;
 - request re-restriction when the deadline expires; and
 - persist verified activity and progress updates.
@@ -99,13 +99,13 @@ Proposed logical states:
 | QURAN_TASK_IN_PROGRESS | The user is completing tilawah or memorization. |
 | VERIFYING_TASK | The submitted activity is being evaluated. |
 | ACCESS_RELEASE_PENDING | The task qualifies and overlay hiding has been requested. |
-| TEMP_ACCESS_ACTIVE | The overlay is confirmed hidden, the selected app is usable, and the timer is running. |
+| TEMP_ACCESS_ACTIVE | The applicable access-release condition is established and the persisted timer deadline is active. When a selected app is foregrounded, this requires confirmed overlay removal plus documented best-available app-state checks; when none is foregrounded, it requires confirmation that no overlay is attached or scheduled while the access state is active. |
 | RESTRICTION_RESTORE_PENDING | The deadline expired and overlay restoration is being attempted. |
 | LIMITED_OR_UNKNOWN | A permission or platform operation is unavailable, failed, or cannot be confirmed. |
 
 These are proposed states. Exact transitions, retries, and user-facing wording require prototype evidence and requirements review.
 
-**Critical timing invariant:** the timer must not start when a task is submitted or merely when verification succeeds. It starts only after the overlay is confirmed hidden and the selected app is available for normal interaction. If the platform cannot confirm that condition, the app must not claim that temporary access has begun.
+**Critical timing invariant:** the timer must not start when a task is submitted or merely when verification succeeds. If a selected app is foregrounded and covered, the timer starts only after overlay removal is confirmed and the documented best-available foreground/window checks pass. If no selected app is foregrounded, the timer may start only after the controller confirms that no overlay is attached or scheduled while the temporary-access state is active. These are application-level release conditions based on observable signals, not an Android attestation that every interaction with another app is usable. If the required condition is failed or unknown, the app must not claim that temporary access has begun.
 
 ### 5.4 Android platform adapters
 
@@ -131,7 +131,7 @@ It must support the intended passage-selection model:
 
 - choose a surah;
 - choose an ayah range;
-- choose a page range based on the supported Quran edition;
+- choose a page range only when an authorized, verified page map for the selected MSI Usmani content package is installed;
 - optionally follow a sequential journey from the beginning to the end;
 - freely choose another passage at any time; and
 - keep tilawah and memorization continuation positions separate.
@@ -151,7 +151,7 @@ Proposed stages:
 5. Return a structured outcome with limited supporting diagnostics.
 6. Release temporary audio buffers according to the approved retention policy.
 
-Proposed outcomes: QUALIFIED, NOT_QUALIFIED, UNCERTAIN, and TECHNICAL_FAILURE. Their exact meanings, confidence handling, error tolerance, retries, partial completion, and qualification thresholds belong in Document 7.
+Proposed verifier outcomes: QUALIFIED, NOT_QUALIFIED, UNCERTAIN, and TECHNICAL_FAILURE. User cancellation is recorded by the Quran activity/application layer as a CANCELLED activity attempt; it is not an AI model judgement. Exact meanings, confidence handling, error tolerance, retries, partial completion, and qualification thresholds belong in Document 7.
 
 The verifier must not depend directly on the focus controller or overlay adapter. The application orchestrator receives the result and applies the approved qualification policy.
 
@@ -159,7 +159,7 @@ The verifier must not depend directly on the focus controller or overlay adapter
 
 Provides canonical Quran content and the mappings needed to identify passages by surah/ayah and page. Use stable identifiers so verification records and progress positions remain meaningful if presentation or storage formats change.
 
-The authoritative source, edition, metadata, licensing, and text/audio reference rules remain open for Document 6. Do not mix different Quran editions without an explicit mapping policy.
+The selected content direction is MSI type Usmani using Hafs 'an 'Asim, with Qur'an Kemenag API/LPMQ as the preferred provider subject to the fee, caching, paid-app use, and redistribution confirmation gates in Document 6. Exact content/API version, page-map availability/rights, and audio-reference details remain open. Do not mix different Quran editions without an explicit mapping policy.
 
 ### 5.8 Progress and history
 
@@ -195,7 +195,8 @@ The local store is the source of truth for the initial on-device experience. The
 5. The user completes a Quran task and the local verifier returns a structured outcome.
 6. If the result qualifies under the approved policy, the orchestrator asks the focus controller to release access.
 7. The focus controller requests that the overlay be hidden.
-8. Only after the overlay is confirmed hidden and the selected app is usable does the controller persist the access grant and start the timer.
+8. The controller establishes the applicable access-release condition: if a selected app is foregrounded, confirm overlay removal and the documented best-available app-state checks; if none is foregrounded, confirm that no overlay is attached or scheduled in the temporary-access state.
+9. Only after that condition is established does the controller persist the access grant/deadline and start the timer.
 9. At expiry, it attempts to restore the overlay over a selected app that is already foreground or the next time one is detected.
 10. It records whether restoration was confirmed, failed, or remains unknown.
 
@@ -204,7 +205,7 @@ The local store is the source of truth for the initial on-device experience. The
 1. The user chooses tilawah or memorization.
 2. The activity controller loads the selected passage.
 3. Audio is captured and processed locally.
-4. The verifier returns QUALIFIED, NOT_QUALIFIED, UNCERTAIN, or TECHNICAL_FAILURE.
+4. The verifier returns QUALIFIED, NOT_QUALIFIED, UNCERTAIN, or TECHNICAL_FAILURE. If the user cancels before a verifier result is produced, the activity controller records a CANCELLED attempt.
 5. The application layer records the attempt and result.
 6. Only a qualified completion updates the relevant progress position and verified progress summaries.
 7. Tilawah and memorization positions remain independent.
@@ -228,14 +229,14 @@ sequenceDiagram
     App->>Store: Save verified activity
     App->>Focus: Request temporary access
     Focus->>Overlay: Hide overlay
-    Overlay-->>Focus: Hidden and app usable confirmed
+    Overlay-->>Focus: Overlay removal confirmed; best-available app-state checks passed
     Focus->>Store: Persist grant and deadline
     Focus-->>App: Temporary access active
     App-->>UI: Show remaining access time
     Note over Focus,Overlay: At deadline, request overlay restoration
 ~~~
 
-If the adapter cannot confirm that the overlay is hidden and the selected app is usable, the Quran activity may still be recorded as verified, but the timer must not be represented as active. The recovery behavior for this case remains open.
+If the access-release condition cannot be established, the Quran activity may still be recorded as qualified, but the timer must not be represented as active. The platform adapter must document exactly which Android signals it can observe and must not imply that Android provides an authoritative test of all target-app interactions. Recovery behavior remains subject to prototype evidence.
 
 ## 7. Contracts between components
 
@@ -290,7 +291,7 @@ This is an architectural safeguard, not a complete privacy policy or security th
 
 **Contract and integration tests:** repository persistence and restoration; local verifier contract; local-audio-only behavior and network-boundary checks; capability status translation; foreground observations and overlay results.
 
-**Android device tests:** overlay display, touch consumption, supported system navigation, selected-app launch paths, timer expiry while a selected app is already open, process stop/resume, screen off/on, restart, permission revocation, representative Android versions and manufacturers, detection delay, content flash, overlay failure, and recovery.
+**Android device tests:** overlay display, touch consumption, supported system navigation, selected-app launch paths, qualified-result release both when a selected app is foregrounded and when none is foregrounded, timer expiry while a selected app is already open, process stop/resume at each release/re-lock transition, screen off/on, restart, permission revocation, representative Android versions and manufacturers, detection delay, content flash, overlay failure, and recovery.
 
 The feasibility gates in Document 4 remain mandatory. Architecture diagrams and API availability do not replace device evidence.
 
@@ -314,13 +315,13 @@ This is a suggested starting boundary, not a requirement to create a separate Gr
 
 The following choices are not approved by this document:
 
-1. Minimum Android version, target SDK, and supported device matrix.
+1. Minimum supported Android version and supported device matrix. For Google Play submissions, target SDK must meet the then-current Play requirement (currently API level 36 for new mobile apps as recorded in Document 10); re-check immediately before submission.
 2. Kotlin/Java baseline, UI toolkit, navigation, dependency injection, and exact Gradle module structure.
 3. Final foreground monitoring, overlay, and background-execution implementation after prototype and policy review.
 4. Whether a foreground service is required, which service type is valid, and the user-visible notification behavior.
 5. Timer persistence and recovery across process death, device restart, clock changes, and time-zone changes.
 6. Local database, preferences storage, encryption, backup, deletion, and export design.
-7. Quran content schema, canonical edition, page mapping, licensing, and reference-data update strategy.
+7. Quran content schema, exact MSI Usmani content/API version, authorized page mapping, licensing confirmation, and reference-data update strategy.
 8. Local speech-recognition/recitation-verification engine, model format, hardware requirements, memory use, and performance targets.
 9. Audio capture format, buffering, quality checks, and temporary-buffer cleanup.
 10. Exact verification outcomes, qualification policy, retries, and partial-completion rules.
