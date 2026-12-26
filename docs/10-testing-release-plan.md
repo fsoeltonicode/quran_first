@@ -467,9 +467,9 @@ A prototype result is evidence only for the tested OS/device/configuration. If t
 
 The implementation workflow is GitHub-first: source code, tests, build configuration, and CI workflows are maintained in the Quran First repository. This document describes the intended pipeline; it does not claim that the workflows or build artifacts already exist.
 
-- Work on feature branches and submit Pull Requests for review; protect the stable branch with required checks where repository settings allow.
+- Use `main` as the stable branch for this repository unless the repository's release strategy is deliberately changed. Work on feature branches and submit Pull Requests; protect `main` with required checks where repository settings allow.
 - On each Pull Request, GitHub Actions should run formatting/lint, static analysis, unit tests, dependency/license checks, and a debug APK build.
-- On merge to the stable branch, GitHub Actions should run the required regression suite and publish an installable debug/test APK artifact with build metadata.
+- On merge to `main`, GitHub Actions should run the required regression suite and publish an installable debug/test APK artifact with build metadata.
 - On an approved release tag, a release workflow should build a signed installable APK for direct device testing and an Android App Bundle (`.aab`) for Google Play distribution. Do not create production signing material until its storage and access controls have been configured.
 - Store signing keys and passwords only in protected GitHub Actions secrets or an appropriately controlled signing system. Never commit signing keys, passwords, access tokens, or service-account credentials to the repository.
 - Publish each artifact with the commit SHA, version name/code, build type, model/content package identifiers, and SHA-256 checksum. Record test results and link the relevant workflow run.
