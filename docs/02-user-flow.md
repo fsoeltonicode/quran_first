@@ -208,7 +208,7 @@ The following details remain open and must not be assumed:
 - the sequential-journey chunk size and how manually selected passages affect its cursor;
 - exact qualification thresholds for tilawah and memorization;
 - how many retries are allowed and whether partial attempts are saved;
-- what happens if unlock or re-lock cannot be confirmed;
+- what happens if temporary-access release or focus restoration cannot be confirmed;
 - whether access duration can be changed for each activity or only in settings;
 - exact daily and weekly progress metrics; and
 - whether reports can be exported or shared.
