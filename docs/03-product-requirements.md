@@ -7,7 +7,7 @@
 
 This document defines what Quran First must do for its initial product release and how we will know whether each capability works.
 
-It translates the agreed product vision and user flow into testable requirements. It does not select a mobile platform, prescribe a technical architecture, or invent Quran-verification thresholds that have not yet been approved.
+It translates the product vision and user flow into testable requirements. Android is the prioritized first platform direction, while implementation details remain in the platform and architecture documents. This document does not invent Quran-verification thresholds that have not yet been approved.
 
 ## 2. Product scope
 
@@ -88,11 +88,11 @@ The available duration options, minimum and maximum values, and whether the user
 | QUR-08 | MUST | The app MUST distinguish an attempted activity from an activity that passed verification. |
 | QUR-09 | MUST | Tilawah and memorization activity records MUST remain distinguishable in history and progress. |
 | QUR-10 | MUST | The user MUST be able to choose a passage by selecting a surah and a starting and ending ayah. |
-| QUR-11 | MUST | The user MUST be able to choose a passage by selecting a starting and ending page in the Quran edition supported by the app. |
+| QUR-11 | MUST, conditional on verified content availability | The user MUST be able to choose a starting and ending page only when an authorized, verified page map for the selected MSI Usmani content package is installed. If the map is unavailable, page selection MUST be disabled with an explanation; the app MUST NOT guess page boundaries or substitute another edition. |
 | QUR-12 | MUST | The user MUST be able to choose an ordered reading or memorization journey from the beginning of the Quran through to the end. |
-| QUR-13 | MUST | The user MUST be free to choose any surah, ayah range, or page range without being forced to follow the full-Quran sequence. |
+| QUR-13 | MUST | The user MUST be free to choose any valid surah/ayah range or any page range currently supported by an authorized, verified page map without being forced to follow the full-Quran sequence. |
 
-The exact Quran text edition and page numbering standard are **OPEN** decisions. Supported recording length and detailed interaction for each activity also remain to be defined.
+The selected content direction is MSI type Usmani using Hafs 'an 'Asim, as specified in Document 6. The exact content/API version, the availability and rights for the page-to-ayah map, supported recording length, and detailed interaction for each activity remain open.
 
 ## 7. Verification outcome and qualification
 
@@ -100,8 +100,8 @@ A verification result and permission to unlock apps are related but distinct con
 
 | ID | Priority | Requirement |
 |---|---|---|
-| VER-01 | MUST | Each submitted Quran activity MUST receive a clear outcome: qualifies, does not qualify, or uncertain/unable to determine. |
-| VER-02 | MUST | An activity marked does not qualify or uncertain MUST NOT trigger an automatic app unlock. |
+| VER-01 | MUST | Each activity attempt MUST have a recorded outcome: QUALIFIED, NOT_QUALIFIED, UNCERTAIN, TECHNICAL_FAILURE, or CANCELLED. The verifier produces the first four assessment outcomes; CANCELLED is recorded by the activity/application layer when the user cancels before a qualifying result is produced. |
+| VER-02 | MUST | NOT_QUALIFIED, UNCERTAIN, TECHNICAL_FAILURE, and CANCELLED outcomes MUST NOT trigger automatic app access or advance verified Quran progress. |
 | VER-03 | MUST | The user MUST receive a concise explanation of the result or the reason the app could not determine it, to the extent supported by the verifier. |
 | VER-04 | MUST | The app MUST preserve the distinction between verification outcome and unlock outcome. |
 | VER-05 | OPEN | The qualification policy for imperfect-but-mostly-correct recitation, partial completion, retries, and required completion actions must be explicitly approved before implementation is treated as complete. |
@@ -116,7 +116,7 @@ No numerical accuracy threshold or “good enough” recitation policy is establ
 | FOCUS-01 | MUST | While a Quran task is pending, when a selected app is detected in the foreground, Quran First MUST attempt to display its Blocking Overlay over that app, subject to granted permissions and Android behavior. This is a best-effort screen-level barrier; it does not suspend or disable the selected app. |
 | FOCUS-02 | MUST | Only a Quran activity that satisfies the approved qualification rules may trigger temporary access. |
 | FOCUS-03 | MUST | After qualification, Quran First MUST hide its Blocking Overlay for the selected apps. |
-| FOCUS-04 | MUST | The configured access timer MUST start only after the overlay is hidden and the selected app is available for normal interaction. |
+| FOCUS-04 | MUST | The configured access timer MUST start only after the applicable access-release condition is established: if a selected app is foregrounded and covered, the overlay-removal operation and documented best-available app-state checks must pass; if no selected app is foregrounded, the controller must confirm that no Blocking Overlay is attached or scheduled while the temporary-access state is active. If the condition is failed or unknown, the timer MUST NOT be shown as active. |
 | FOCUS-05 | MUST | The timer MUST represent elapsed access duration, not only time spent actively using one of the selected apps. |
 | FOCUS-06 | MUST | While temporary access is active, the user MUST be able to see the remaining access time in Quran First. |
 | FOCUS-07 | MUST | When the configured duration expires, Quran First MUST return to the pending focus state and attempt to display the overlay over a selected app that is currently in the foreground, or when a selected app is next detected in the foreground. |
@@ -148,12 +148,12 @@ Progress and reporting are part of the initial product, but the first version sh
 | PROG-09 | SHOULD | The progress area SHOULD make it easy to understand consistency over time without requiring the user to interpret complex analytics. |
 | PROG-10 | OPEN | Exact measures, units, date boundaries, filters, charts, and whether reports can be exported or shared must be decided separately. |
 | PROG-11 | MUST | Quran First MUST save the last successfully completed Quran position separately for tilawah and memorization. The saved position MUST identify the relevant surah and ayah range, and page range when applicable. |
-| PROG-12 | MUST | At the next activity of the same type, Quran First MUST offer a clear way to continue from the next unfinished position after the last successfully verified passage. |
+| PROG-12 | MUST | At the next activity of the same type, Quran First MUST offer the saved continuation suggestion for that activity type. The last-completed-passage record and the optional sequential-journey cursor MUST remain distinct; the app MUST NOT infer sequential completion from an arbitrary manually selected passage. |
 | PROG-13 | MUST | The user MUST remain free to choose a different passage instead of continuing from the saved position. A manual selection MUST NOT force the user into the full-Quran sequence. |
-| PROG-14 | MUST | The saved position MUST advance only after the activity meets the approved verification/qualification rules. A failed, cancelled, or uncertain activity MUST NOT advance it. |
+| PROG-14 | MUST | The last-completed passage and any sequential-journey cursor MUST advance only according to the approved qualification and journey rules. NOT_QUALIFIED, UNCERTAIN, TECHNICAL_FAILURE, or CANCELLED attempts MUST NOT advance verified progress. |
 | PROG-15 | MUST | Updating the saved position for tilawah MUST NOT change the saved position for memorization, and vice versa. |
 
-The product must not invent a single combined score that mixes tilawah and memorization without an approved and understandable definition.
+The product must not invent a single combined score that mixes tilawah and memorization without an approved and understandable definition. The last-completed activity position and the sequential-journey cursor are separate concepts, as defined in Document 6.
 
 ## 10. Privacy and data handling
 
@@ -163,7 +163,7 @@ The product must not invent a single combined score that mixes tilawah and memor
 | DATA-02 | MUST | The app MUST explain when audio is being captured and processed. |
 | DATA-03 | MUST | Any persistent storage of Quran audio requires an explicit product decision and clear user-facing disclosure. |
 | DATA-04 | MUST | The app MUST collect and retain only the data needed to provide the agreed Quran activity, history, and progress features. |
-| DATA-05 | OPEN | Exact retention, deletion, backup, export, and local data-protection rules must be defined before release. |
+| DATA-05 | MUST | The app MUST follow the baseline data-handling commitments in Document 9. Exact retention periods, deletion/export behavior, backup configuration, database encryption, and key-management implementation remain release decisions that must be closed before production. |
 
 ## 11. Usability and reliability requirements
 
@@ -199,7 +199,7 @@ The first product build is not ready for acceptance until the following user-vis
 15. Overlay, Usage Access, monitoring, and recovery failures are not presented as successful restriction.
 16. Tilawah and memorization activities appear distinctly in history.
 17. A user can select a passage by surah and ayah range.
-18. A user can select a passage by page range using the supported Quran edition.
+18. A user can select a page range only when an authorized, verified MSI Usmani page map is installed; otherwise the page-selection control is disabled with an explanation.
 19. A user can choose to proceed in order from the beginning through the end of the Quran.
 20. A user can freely choose another passage without being forced to follow the ordered journey.
 21. The next tilawah activity offers continuation from the last successfully verified tilawah position.
@@ -229,11 +229,11 @@ These decisions must be resolved in the relevant design or technical work before
 2. **Permission inventory:** the exact platform capabilities and permissions required by the selected app-restriction design.
 3. **App selection:** supported app categories and any system restrictions on which apps can be selected.
 4. **Access duration:** available choices, range, and whether duration can vary per activity.
-5. **Quran reference and passage details:** the exact Quran text edition and page-numbering standard. The user-facing selection methods (surah/ayah range, page range, ordered journey, and free selection) are required; remaining interaction details such as supported recording length still need to be specified.
+5. **Quran reference and passage details:** MSI type Usmani using Hafs 'an 'Asim is the selected direction (Document 6); exact content/API version, rights and availability of the page-to-ayah map, sequential-journey chunking, and supported recording length still need to be specified.
 6. **Qualification policy:** treatment of partial, imperfect, repeated, and uncertain recitations.
 7. **Verification references:** authoritative Quran text, audio reference, word segmentation, and licensing.
 8. **Overlay recovery:** behavior after overlay display failure, device restart, force-stop, Usage Access or overlay permission revocation, or background restrictions.
 9. **Progress metrics:** units and calculation rules for tilawah and memorization, and daily/weekly date boundaries.
-10. **Data lifecycle:** retention, deletion, backup, and export behavior.
+10. **Data lifecycle:** implement the approved baseline in Document 9; close the remaining retention periods, deletion/export details, backup implementation, encryption, and key-management decisions.
 
 Do not resolve these questions by assumption. Record the decision and its rationale before treating the related requirement as final.
