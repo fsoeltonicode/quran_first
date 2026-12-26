@@ -18,7 +18,7 @@ The primary purpose of testing is to protect the user's Quran activity, privacy,
 
 The following principles are mandatory across all test levels:
 
-1. **Never unlock on uncertainty.** Only a valid, qualified result may initiate the access-release flow. An uncertain, cancelled, incomplete, unavailable, or technical-failure result must not unlock selected apps or advance verified progress.
+1. **Never grant temporary access on uncertainty.** Only a valid, qualified result may initiate the access-release flow. An uncertain, cancelled, incomplete, unavailable, or technical-failure result must not grant temporary access or advance verified progress.
 2. **Keep verification and focus state separate.** A qualified Quran activity does not prove that access has been released.
 3. **Enforce the timer invariant.** If a selected app is foregrounded, the controller confirms no overlay remains attached over it or is scheduled; if an overlay was attached, removal and documented best-available app-state checks must pass, and if none was attached its absence and any focus-control limitation must be surfaced. If no selected app is foregrounded, the controller confirms no overlay is attached or scheduled to cover a selected app while temporary access is active. These are app-level signals, not an Android attestation of every possible target-app interaction.
 4. **Tell the truth about Android behavior.** A permission grant or overlay request is not proof that an app is covered. The app must display pending, failed, limited, or unknown states honestly.
@@ -57,7 +57,7 @@ Required areas:
 - timer start, expiry, persistence, and recovery calculations;
 - qualification decision mapping;
 - mapping of verifier outcomes to application actions;
-- the rule that uncertain, cancelled, and technical-failure outcomes cannot unlock;
+- the rule that uncertain, cancelled, and technical-failure outcomes cannot grant temporary access;
 - passage identity and surah/ayah range validation;
 - edition identity and page-to-ayah mapping validation;
 - independent tilawah and memorization continuation cursors;
@@ -273,7 +273,7 @@ Expected behavior:
 
 - each outcome is preserved as the correct outcome category;
 - only a qualified result advances verified progress;
-- uncertain, cancelled, and technical-failure results do not unlock;
+- uncertain, cancelled, and technical-failure results do not grant temporary app access;
 - poor audio is not labelled as a Quran-recitation error;
 - the verifier cannot directly change focus state;
 - local processing is explicit to the user; and
@@ -441,12 +441,12 @@ Use the following severity levels:
 
 | Severity | Meaning | Release rule |
 |---|---|---|
-| Blocker / P0 | Unauthorized access, false unlock, raw audio leakage, corrupted Quran reference, data loss, or core app unusable | Must be fixed; no release. |
+| Blocker / P0 | Unauthorized temporary access, false access grant, raw audio leakage, corrupted Quran reference, data loss, or core app unusable | Must be fixed; no release. |
 | Critical / P1 | Major flow fails, timer invariant violated, progress integrity broken, serious security/privacy defect, or widespread crash | Must be fixed; no release. |
 | Major / P2 | Important feature degraded with a safe workaround and no data/security risk | Fix before broad rollout; exception requires written owner approval and mitigation. |
 | Minor / P3 | Cosmetic or low-impact issue with no meaningful effect on task completion or safety | May be deferred with an owner and target version. |
 
-A defect cannot be downgraded solely to meet a release date. A false-qualified result, an unlock after uncertain/technical/cancelled outcome, or an audio privacy violation is always a release-blocking issue.
+A defect cannot be downgraded solely to meet a release date. A false-qualified result, a temporary-access grant after an uncertain/technical/cancelled outcome, or an audio privacy violation is always a release-blocking issue.
 
 ## 11. Release stages
 
