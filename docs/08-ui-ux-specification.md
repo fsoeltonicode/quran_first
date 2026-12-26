@@ -1,6 +1,6 @@
 # UI/UX Specification
 
-**Status:** Initial draft  
+**Status:** Approved by product owner  
 **Product:** Quran First  
 **Platform direction:** Android-first  
 **Parent documents:** [Product Vision](01-product-vision.md) · [User Flow](02-user-flow.md) · [Product Requirements](03-product-requirements.md) · [Technical Architecture](05-technical-architecture.md) · [Quran Data & Progress Specification](06-quran-data-progress-specification.md) · [AI Recitation Verification Specification](07-ai-recitation-verification-specification.md)
