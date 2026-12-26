@@ -774,6 +774,15 @@ The UI must display no test-only qualification signals, forced overlay states, s
 Use the Decision Register as the single source for open choices. Access-release wording must stay synchronized with Documents 03–05 and 10; verification-result wording must stay synchronized with Document 07; audio and app-use privacy copy must stay synchronized with Document 09.
 
 
+## Audit remediation links
+
+- [Decision Register](DECISION-REGISTER.md)
+- [Android Feasibility Prototype](PROTOTYPE-ANDROID-FEASIBILITY.md)
+- [AI Verification Prototype](PROTOTYPE-AI-VERIFICATION.md)
+- [Best-Practice Research References](RESEARCH-REFERENCES.md)
+
+The register is the single source of truth for unresolved decisions. Prototype specifications are evidence plans; they do not approve production permissions, model deployment, automatic access grants, or changes to the privacy baseline.
+
 ## 22. References
 
 - [Android edge-to-edge design guidance](https://developer.android.com/design/ui/mobile/guides/layout-and-content/edge-to-edge)
