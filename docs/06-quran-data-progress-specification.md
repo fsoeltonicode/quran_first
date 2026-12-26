@@ -1,6 +1,6 @@
 # Quran Data & Progress Specification
 
-**Status:** Initial draft  
+**Status:** Approved direction; official API cost and data-use terms must be confirmed before production integration  
 **Product:** Quran First  
 **Parent documents:** [Product Vision](01-product-vision.md) · [User Flow](02-user-flow.md) · [Product Requirements](03-product-requirements.md) · [Technical Architecture](05-technical-architecture.md)
 
@@ -8,7 +8,7 @@
 
 This document specifies how Quran First should identify Quran passages, support passage selection, preserve independent tilawah and memorization progress, and build understandable activity history and summaries.
 
-It defines the logical data model and behavior needed by the product. It does not select a Quran publisher, text edition, audio reference, license, database engine, or progress-scoring formula. Those choices remain open until they are evaluated and explicitly approved.
+It defines the logical data model and behavior needed by the product. The selected content direction is the Indonesian Mushaf Standar Indonesia (MSI) type Usmani using Hafs 'an 'Asim, with Qur'an Kemenag API as the preferred authoritative provider. API cost and app-use rights must be confirmed in writing before production integration. Audio reference, database engine, and progress-scoring formula remain open.
 
 ## 2. Scope and core principles
 
@@ -66,7 +66,17 @@ Proposed edition metadata:
 | License/attribution metadata | Stores the required attribution and usage terms. |
 | Page-layout profile | Identifies the page numbering/layout mapping associated with this edition, if supplied. |
 
-The actual edition, script representation, publisher, versioning scheme, and redistribution rights are **OPEN** decisions. Do not assume that all Quran text datasets, audio files, fonts, or page-layout data have the same license.
+**Selected standard:** Mushaf Standar Indonesia (MSI), **jenis Usmani**, for general users and using the Hafs 'an 'Asim recitation tradition. MSI is the Indonesian government-standard reference for mushaf publication and tashih. The Usmani type is the appropriate general-use variant; Bahriyah and Braille are specialized variants.
+
+**Preferred authoritative data provider:** Qur'an Kemenag API operated by Lajnah Pentashihan Mushaf Al-Qur'an (LPMQ), Kementerian Agama RI. Its official API portal describes the service as an API for Mushaf Standar Indonesia and lists Quran text in Rasm Usmani.
+
+**Access procedure:** The published process requires API registration, a formal application letter addressed to the Head of LPMQ, submission by email to LPMQ (with the stated copy to the Quran Kemenag email), and completion of a survey after activation. LPMQ then provides the token and API endpoints.
+
+**No-cost requirement:** The public API instructions do not publish a fee schedule or explicitly guarantee that API access and application use are free. Therefore, before production integration, Quran First MUST obtain written confirmation from LPMQ that the requested access, app embedding, local caching/offline use, and any redistribution needed by the app are permitted without a fee. The project MUST NOT describe the API as free until this is confirmed. If fees or conditions conflict with the product's free-source requirement, do not proceed with a paid source; return to source selection and validate an alternative before implementation.
+
+**Rights and assets:** LPMQ's published reference to PMA 44/2016 explains that Quran text itself does not have copyright, while the specific calligraphy/typesetting, reading marks, tajwid/qira'at presentation, and ornaments in a published mushaf may be protected by the relevant publisher. Do not copy page images, a publisher's font, decorative assets, or a rendered page layout on the assumption that they are automatically free. Obtain the applicable permission or use a separately cleared asset. The API's own conditions and any provider-specific rights still need written confirmation.
+
+Do not assume that all Quran text datasets, audio files, fonts, calligraphic assets, page-layout data, and translations share the same license.
 
 ### 3.3 Quran content entities
 
@@ -77,7 +87,7 @@ The logical content model should provide the following entities:
 | QuranEdition | edition ID, name, version, source, script, recitation tradition, checksum, license metadata | Defines the content package and its identity. |
 | Surah | edition ID, surah number, Arabic name, supported display names, metadata | Surah identity is scoped to a content edition. |
 | Ayah | edition ID, surah number, ayah number, canonical text reference, optional display text | Must preserve source numbering and text integrity. |
-| PageMapping | edition ID, page number, first and last canonical passage references, optional layout metadata | Page mapping is edition-specific. It may contain a partial starting or ending ayah depending on the actual page layout; the supported mapping model must represent this accurately. |
+| PageMapping | edition ID, page-layout profile, page number, first and last canonical passage references, optional layout metadata | Page mapping is edition-specific and must come from a verified, cleared MSI Usmani layout dataset. The public API portal does not describe its page-mapping endpoints; obtain confirmation/data from LPMQ rather than scraping undocumented endpoints or assuming a third-party page map matches MSI. |
 | PassageReference | edition ID, start surah/ayah, end surah/ayah | Canonical reference for a selected activity. |
 | ContentAsset | asset ID, type, version, checksum, license/attribution | May represent text, audio reference, font, or other content assets if approved. |
 
@@ -285,7 +295,7 @@ Before a content package can be used, validate at least:
 - required source attribution and license metadata are present; and
 - verifier references, if bundled, match the same approved content edition and recitation assumptions.
 
-The expected counts, exact textual validation procedure, and source reconciliation method must be derived from the selected authoritative source. Do not hard-code assumed counts before the edition is selected.
+The expected counts, exact textual validation procedure, and source reconciliation method must be derived from the approved LPMQ MSI Usmani dataset. Do not hard-code assumed counts or use an unverified third-party mirror as the production reference.
 
 A failed integrity check must prevent the affected content package or page-selection feature from being marked ready. It must not silently fall back to a different edition or text source.
 
@@ -301,7 +311,7 @@ For the initial on-device product:
 - The app should be able to identify the content edition/version associated with each history record even after a content package update.
 - Content updates must not silently rewrite the meaning of previously stored activity records.
 
-The local database, encryption, backup, deletion, export, and content-update delivery approach remain open for Documents 9 and subsequent technical design.
+The local database, encryption, backup, deletion, export, and content-update delivery approach remain open for Documents 9 and subsequent technical design. For Quran content, use the approved MSI Usmani source package and do not bundle publisher-rendered page images, fonts, or decorative assets unless the required rights are confirmed.
 
 ## 10. Functional acceptance criteria
 
@@ -332,12 +342,12 @@ The acceptance criteria do not establish verification accuracy thresholds or the
 
 The following decisions are intentionally unresolved:
 
-1. Authoritative Quran text source, publisher/provider, edition, script representation, and release version.
-2. Whether the initial app supports only one Quran text/display edition or more than one.
-3. Page numbering and page-layout standard for page-range selection.
+1. Written confirmation from LPMQ that Qur'an Kemenag API access and the required app use (including local caching/offline availability if needed) are available without a fee and under terms Quran First can satisfy. This is a release gate because the public portal does not publish pricing.
+2. The exact MSI Usmani content/API version and script representation to pin for the first release.
+3. The exact MSI Usmani page-layout profile and whether LPMQ can provide a free, authorized page-to-ayah mapping for page-range selection.
 4. Required metadata such as juz, hizb, rub', sajdah, or other navigation markers in the initial release.
 5. Whether translation, transliteration, tajwid coloring, or alternate display scripts are in scope.
-6. Audio reference source, reciter selection, licensing, segmentation, and alignment with the text edition.
+6. Audio reference source, reciter selection, licensing, segmentation, and alignment with the selected MSI Usmani text edition.
 7. Exact content package format, update process, checksum/signature strategy, and offline installation behavior.
 8. Sequential journey chunk size and the rule for advancing to the next passage.
 9. How a manually selected passage affects the separate sequential journey cursor.
