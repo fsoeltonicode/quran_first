@@ -136,7 +136,7 @@ It must support the intended passage-selection model:
 - freely choose another passage at any time; and
 - keep tilawah and memorization continuation positions separate.
 
-Only a successfully verified activity may advance its relevant continuation position. Failed, cancelled, or uncertain attempts must not silently advance it. Quran source, page mapping, licensing, and content schema belong in Document 6.
+Store two distinct progression concepts for each activity type: (1) the most recently qualified passage, which records what the user last completed in tilawah or memorization; and (2) the optional sequential-journey cursor, which identifies the next passage in the ordered journey. Keep both concepts independent for tilawah and memorization. A manually selected passage may update the last-qualified passage after qualification, but it must not silently move the sequential cursor; apply only the explicitly approved journey rule from Document 6. Failed, cancelled, uncertain, and technical-failure attempts must not advance verified progression.
 
 ### 5.6 Local recitation verification
 
@@ -177,7 +177,8 @@ Application components use repository interfaces rather than accessing storage d
 | Capability snapshot | last observed capability state; not a substitute for checking current OS state |
 | Focus session | logical state, access grant, deadline, last confirmed overlay operation |
 | Quran activity | task type, passage reference, attempt status, verification outcome, timestamp |
-| Progress position | last successfully verified tilawah and memorization positions, stored separately |
+| Progress position | last-qualified passage for tilawah and memorization, stored separately |
+| Sequential journey cursor | next ordered-journey position for tilawah and memorization, stored independently from each last-qualified passage |
 | Diagnostics | minimal technical events needed to investigate failures |
 
 Database technology, encryption, backup, deletion, and export behavior are not selected. Minimize stored data and do not persist raw Quran audio by default. Any exception requires an explicit product and privacy decision.
