@@ -194,7 +194,7 @@ The screen must label the setting clearly as:
 
 Do not label it as "lama aplikasi terkunci".
 
-The screen should show the selected duration and explain that the countdown begins only after the focus controller establishes the applicable access-release condition. If a selected app is foregrounded, this requires confirmation that no overlay remains attached or is scheduled; if an overlay was attached, confirm its removal and run the best-available app-state checks. If no selected app is foregrounded, confirm that no overlay is attached or scheduled to cover a selected app during temporary access. These are platform-observable application signals, not a guarantee that Android has verified every target-app interaction.
+The screen should show the selected duration and explain that the countdown begins only after the focus controller establishes the applicable access-release condition. If a selected app is foregrounded and a Blocking Overlay was confirmed visible during the current pending-focus session, confirm its removal and run the best-available app-state checks. If a selected app is foregrounded but no overlay was ever confirmed visible during that pending-focus session, keep the timer inactive and show focus control as limited/unknown. If no selected app is foregrounded, confirm that no overlay is attached or scheduled to cover a selected app and that required focus-control capabilities remain ready. These are platform-observable application signals, not a guarantee that Android has verified every target-app interaction.
 
 The actual duration choices, minimum/maximum, and whether activity-specific overrides are supported remain open. Do not hard-code a list of durations into this specification.
 
@@ -470,10 +470,11 @@ Record cancellation according to the approved retention policy and return the us
 After a qualified result, show a distinct transition state:
 
 1. Quran activity is verified.
-2. If a selected app is currently foregrounded, the focus controller establishes that no Quran First overlay remains attached over it or is scheduled while temporary access is active. If an overlay was attached, Quran First requests that it be hidden and confirms removal using documented best-available foreground/window checks; if none was attached, the controller confirms that state and surfaces any focus-control limitation.
-3. If no selected app is foregrounded, the focus controller confirms that no Blocking Overlay is attached or scheduled to cover a selected app while the temporary-access state is active.
-4. These checks are application-level signals, not an Android guarantee that all target-app interactions are usable.
-5. Only after the applicable condition is established does the persisted access timer begin.
+2. If a selected app is currently foregrounded and a Blocking Overlay was confirmed visible during the current pending-focus session, Quran First requests that it be hidden and confirms removal using documented best-available foreground/window checks.
+3. If a selected app is foregrounded but no overlay was ever confirmed visible during that pending-focus session, do not treat absence as successful release: keep the timer inactive and show focus control as limited/unknown.
+4. If no selected app is foregrounded, confirm that no Blocking Overlay is attached or scheduled to cover a selected app and that required focus-control capabilities remain ready.
+5. These checks are application-level signals, not an Android guarantee that all target-app interactions are usable.
+6. Only after the applicable condition is established does the persisted access timer begin.
 
 If the relevant condition cannot be confirmed, display that the Quran activity passed but temporary app access has not been confirmed. Do not show an active countdown.
 
@@ -721,7 +722,7 @@ The first UI build should pass these user-visible scenarios:
 16. Each verification outcome has distinct wording and a clear next action.
 17. A technical or uncertain outcome is not presented as a Quran-recitation mistake.
 18. A qualified verification result is shown separately from overlay/access status.
-19. The access timer is visible only after the applicable access-release condition is established: when a selected app is foregrounded, no overlay remains attached or scheduled (with removal confirmed if one was attached); when no selected app is foregrounded, no overlay is attached or scheduled to cover a selected app.
+19. The access timer is visible only after the applicable access-release condition is established: a foreground selected app must have had its overlay confirmed visible in the current pending-focus session and then removed; a foreground selected app with no confirmed overlay keeps the timer inactive; when no selected app is foregrounded, no overlay is attached or scheduled and the required focus capabilities remain ready.
 20. Timer expiry shows pending/confirmed/failed/unknown re-lock status truthfully.
 21. The Blocking Overlay has no dismiss, skip, or close control but preserves Android system navigation.
 22. History distinguishes attempts from verified completions.
