@@ -96,7 +96,7 @@ The selected content direction is MSI type Usmani using Hafs 'an 'Asim, as speci
 
 ## 7. Verification outcome and qualification
 
-A verification result and permission to unlock apps are related but distinct concepts. A technical result must not automatically grant access unless it satisfies the product's approved qualification policy.
+A verification result and the decision to grant temporary app access are related but distinct concepts. A technical result must not automatically grant access unless it satisfies the product's approved qualification policy.
 
 | ID | Priority | Requirement |
 |---|---|---|
@@ -171,9 +171,9 @@ The product must not invent a single combined score that mixes tilawah and memor
 - **USAB-02 — Clear system handoff:** When the operating system opens a system screen, Quran First should make it clear why the user is there and what to do next.
 - **USAB-03 — Automatic return handling:** Returning to Quran First should refresh the relevant permission and focus-control status automatically.
 - **USAB-04 — Honest state:** The interface must distinguish configured, active, pending, failed, and unknown states where those distinctions matter.
-- **RELY-01 — No false unlock:** An uncertain or non-qualifying verification outcome must not be treated as a qualifying result.
+- **RELY-01 — No false access grant:** An uncertain or non-qualifying verification outcome must not be treated as a qualifying result.
 - **RELY-02 — No false timer:** The access timer must not start before access actually takes effect.
-- **RELY-03 — No false re-lock:** The interface must not report re-lock success without a supported confirmation or state indication.
+- **RELY-03 — No false focus restoration:** The interface must not report that the Blocking Overlay has been restored without a supported confirmation or state indication.
 - **PRIV-01 — Local inference:** Quran audio verification remains on-device in the initial product direction.
 
 Quantitative usability, latency, and reliability targets will be set after the first platform and implementation approach are evaluated.
