@@ -93,7 +93,7 @@ Critical end-to-end paths include:
 1. first launch → explanation → capability setup → app selection → duration selection → Beranda;
 2. Beranda → Tilawah → passage selection → recording → verification;
 3. Beranda → Hafalan → passage selection → recording → verification;
-4. qualified result → overlay-hide confirmation → usable-app confirmation → timer start;
+4. qualified result → applicable access-release condition established (foreground app overlay removed/checks pass, or no target app foregrounded/no overlay attached or scheduled) → timer start;
 5. timer expiry → re-lock request → overlay status reconciliation;
 6. permission revoked → recovery explanation → return from Android Settings → refreshed capability state;
 7. app process killed or device restarted → persisted session recovery;
@@ -221,14 +221,17 @@ Verify that:
 - a non-qualified, uncertain, cancelled, or technical-failure outcome never starts an access timer;
 - a qualified result first enters the access-release transition;
 - an overlay-hide request alone does not start the timer;
-- the timer begins only after overlay-hidden and selected-app-usable confirmation;
+- if a selected app is foregrounded and covered, the timer begins only after overlay removal is confirmed and the documented best-available foreground/window checks pass;
+- if no selected app is foregrounded, the timer begins only after the controller confirms that no overlay is attached or scheduled while temporary access is active;
+- the app does not claim Android has authoritatively verified every interaction with another app;
 - the exact persisted deadline is used after navigation away and return;
 - the countdown is not restarted by process recreation;
 - expiry triggers a re-lock attempt and an honest pending/confirmed/failed/unknown state;
 - an already-open selected app is handled according to the approved foreground-detection behavior;
 - no selected app open at expiry results in an attempt at the next detected opening;
 - clock and timezone changes do not silently create extra access time or corrupt daily/weekly reporting; and
-- repeated or duplicated verifier callbacks cannot create multiple access grants or duplicate progress records.
+- repeated or duplicated verifier callbacks cannot create multiple access grants or duplicate progress records;
+- process death or a crash between overlay show/hide, persistence, and timer-state updates cannot create an unintended extra access grant, extend a deadline, or leave a stale overlay attached.
 
 The technical clock strategy must be selected during implementation. Tests must cover both normal elapsed time and recovery after process death or reboot.
 
@@ -462,11 +465,18 @@ A prototype result is evidence only for the tested OS/device/configuration. If t
 
 ### Stage 1 — Developer builds and continuous integration
 
-- Run static checks and unit tests on every change.
-- Run component/integration tests for each affected module.
-- Run focused instrumented/UI tests on pull requests or scheduled builds.
+The implementation workflow is GitHub-first: source code, tests, build configuration, and CI workflows are maintained in the Quran First repository. This document describes the intended pipeline; it does not claim that the workflows or build artifacts already exist.
+
+- Work on feature branches and submit Pull Requests for review; protect the stable branch with required checks where repository settings allow.
+- On each Pull Request, GitHub Actions should run formatting/lint, static analysis, unit tests, dependency/license checks, and a debug APK build.
+- On merge to the stable branch, GitHub Actions should run the required regression suite and publish an installable debug/test APK artifact with build metadata.
+- On an approved release tag, a release workflow should build a signed installable APK for direct device testing and an Android App Bundle (`.aab`) for Google Play distribution. Do not create production signing material until its storage and access controls have been configured.
+- Store signing keys and passwords only in protected GitHub Actions secrets or an appropriately controlled signing system. Never commit signing keys, passwords, access tokens, or service-account credentials to the repository.
+- Publish each artifact with the commit SHA, version name/code, build type, model/content package identifiers, and SHA-256 checksum. Record test results and link the relevant workflow run.
+- If a mandatory workflow fails, do not mark the build as test-ready or release-ready. Preserve logs and fix the underlying issue before distributing another candidate.
 - Keep test fixtures separate from production user data.
 - Prevent unreviewed model, dataset, permission, or SDK additions from entering the release branch.
+- The product owner downloads the APK, installs it on physical devices, and supplies observed results and revision requests. Those reports become tracked issues or reproducible test cases; fixes must add regression coverage before a new artifact is delivered.
 
 ### Stage 2 — Internal alpha
 
@@ -553,7 +563,7 @@ The app must not be released publicly until every applicable gate below is close
 |---|---|---|
 | Product scope | Approved product requirements, open decisions resolved or explicitly deferred without affecting release | Required |
 | Android focus feasibility | Physical-device evidence for app selection, foreground observation, overlay show/hide, system controls, and documented limitations | Required if Blocking Overlay is advertised |
-| Timer invariant | Automated and device tests proving timer begins only after overlay-hidden and app-usable confirmation | Required |
+| Timer invariant | Automated and device tests proving timer begins only after the applicable access-release condition is established for both foreground and no-foreground cases | Required |
 | Quran content | Written LPMQ/provider confirmation for access, paid app use, local caching/offline use, redistribution where applicable; verified MSI Usmani reference and page map | Required for selected content source/features |
 | Model and runtime rights | Commercial-use, bundling, redistribution, dataset provenance, and exact version/license evidence | Required |
 | AI quality | Expert-reviewed ground truth, held-out validation, approved thresholds, false-qualified analysis, device performance results | Required before automatic verification/unlock |
@@ -563,6 +573,7 @@ The app must not be released publicly until every applicable gate below is close
 | UX/accessibility | Critical flows, Arabic rendering, TalkBack, text scaling, contrast, system insets, and motion checks | Required |
 | Compatibility | Minimum-supported, representative, and latest Android version/device matrix completed | Required |
 | Stability/performance | No open P0/P1 issues; approved performance budgets met on the supported hardware profile | Required |
+| Build delivery | GitHub Actions build/test workflows, signed APK/AAB release process, artifact metadata, and SHA-256 checksums verified | Required before distributing release candidates |
 | Play submission | Target API, app bundle/signing, Data safety, content rating, store listing, and account-specific testing requirements checked | Required |
 | Operational readiness | Support contact, issue triage, rollback/halt plan, versioning, and release owner assigned | Required |
 
@@ -629,4 +640,6 @@ Do not set numerical thresholds or certify a release until they are supported by
 - [Google Play testing requirements for new personal developer accounts](https://support.google.com/googleplay/android-developer/answer/14151465)
 - [Google Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756)
 - [Android App Bundle overview](https://developer.android.com/guide/app-bundle)
+- [GitHub Actions documentation](https://docs.github.com/actions)
+- [GitHub Actions workflow syntax](https://docs.github.com/actions/using-workflows/workflow-syntax-for-github-actions)
 - [Google Play User Data policy](https://support.google.com/googleplay/android-developer/answer/10144311)
