@@ -104,7 +104,7 @@ The following screens form the proposed initial Android experience.
 | UX-14 | Recording state | Make active audio capture unmistakable and controllable. |
 | UX-15 | Verification processing | Explain that local processing is in progress. |
 | UX-16 | Verification result | Show qualified, not qualified, uncertain, technical failure, or cancelled outcome. |
-| UX-17 | Access-release status | Show overlay-hide and app-usability confirmation before the timer starts. |
+| UX-17 | Access-release status | Show the applicable access-release condition: overlay removal and best-available app-state checks when a selected app is foregrounded, or confirmation that no overlay is attached/scheduled when none is foregrounded. Only then may the timer start. |
 | UX-18 | Temporary-access active | Show remaining access time and current focus status. |
 | UX-19 | Blocking Overlay | Explain why the selected app is covered and route the user back to Quran First. |
 | UX-20 | Progress overview | Show separate tilawah and memorization progress summaries. |
@@ -194,7 +194,7 @@ The screen must label the setting clearly as:
 
 Do not label it as "lama aplikasi terkunci".
 
-The screen should show the selected duration and a short explanation that the countdown begins only after the overlay is hidden and the selected app is usable.
+The screen should show the selected duration and explain that the countdown begins only after the focus controller establishes the applicable access-release condition. If a selected app is foregrounded, this requires confirmed overlay removal and best-available app-state checks; if none is foregrounded, it requires confirmation that no overlay is attached or scheduled during temporary access. These are platform-observable application signals, not a guarantee that Android has verified every target-app interaction.
 
 The actual duration choices, minimum/maximum, and whether activity-specific overrides are supported remain open. Do not hard-code a list of durations into this specification.
 
@@ -237,7 +237,7 @@ Do not overload Beranda with complex analytics, long explanations, or multiple c
 | Overlay confirmed visible | "Aplikasi pilihan sedang tertutup oleh penghalang Quran First" | Continue Quran activity. |
 | Overlay requested / status not yet confirmed | "Quran First sedang mengaktifkan pembatasan" | Show honest pending status; do not claim it is already blocked. |
 | Temporary access active | "Akses sementara aktif" with remaining time | Show countdown and access details. |
-| Access release pending | "Bacaan memenuhi syarat. Menyiapkan akses..." | Wait for a confirmed overlay-hidden/usable state. |
+| Access release pending | "Bacaan memenuhi syarat. Menyiapkan akses..." | Wait for the applicable access-release condition to be established. |
 | Re-lock pending | "Waktu akses habis. Mengaktifkan kembali fokus..." | Reconcile overlay state. |
 | Limited/unavailable | Explain the missing permission or device limitation | Open relevant recovery step. |
 | Unknown | "Status pembatasan belum dapat dipastikan" | Explain what can be checked or retried. |
@@ -433,7 +433,7 @@ Show:
 - the activity's saved progress status; and
 - a separate access-release status.
 
-Do not show the access timer as running until the focus controller confirms the overlay is hidden and the selected app is usable.
+Do not show the access timer as running until the focus controller establishes the applicable access-release condition defined in Documents 3–5. Do not imply that Android provides an authoritative guarantee of every interaction with another app.
 
 ### 12.3 Not-qualified result
 
@@ -469,11 +469,12 @@ Record cancellation according to the approved retention policy and return the us
 After a qualified result, show a distinct transition state:
 
 1. Quran activity is verified.
-2. Quran First requests that the overlay be hidden.
-3. The platform adapter reports whether the overlay is hidden and the selected app is usable.
-4. Only then does the timer begin.
+2. If a selected app is currently foregrounded and covered, Quran First requests that its Blocking Overlay be hidden.
+3. The platform adapter confirms overlay removal and runs the documented best-available foreground/window checks. These checks are application-level signals, not an Android guarantee that all target-app interactions are usable.
+4. If no selected app is foregrounded, the focus controller confirms that no Blocking Overlay is attached or scheduled while the temporary-access state is active.
+5. Only after the applicable condition is established does the persisted access timer begin.
 
-If this state cannot be confirmed, display that the Quran activity passed but temporary app access has not been confirmed. Do not show an active countdown.
+If the relevant condition cannot be confirmed, display that the Quran activity passed but temporary app access has not been confirmed. Do not show an active countdown.
 
 ### 13.2 Temporary-access active
 
@@ -719,7 +720,7 @@ The first UI build should pass these user-visible scenarios:
 16. Each verification outcome has distinct wording and a clear next action.
 17. A technical or uncertain outcome is not presented as a Quran-recitation mistake.
 18. A qualified verification result is shown separately from overlay/access status.
-19. The access timer is visible only after the overlay is confirmed hidden and the selected app is usable.
+19. The access timer is visible only after the applicable access-release condition is established: confirmed overlay removal and best-available app-state checks for a foreground selected app, or no overlay attached/scheduled when no selected app is foregrounded.
 20. Timer expiry shows pending/confirmed/failed/unknown re-lock status truthfully.
 21. The Blocking Overlay has no dismiss, skip, or close control but preserves Android system navigation.
 22. History distinguishes attempts from verified completions.
