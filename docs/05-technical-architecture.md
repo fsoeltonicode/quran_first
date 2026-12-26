@@ -1,12 +1,12 @@
 # Technical Architecture
 
-**Status:** Approved by product owner; implementation-level decisions remain open  
+**Status:** Normative architecture baseline for all implementation; framework and library choices remain explicitly open unless recorded as approved  
 **Product:** Quran First  
 **Parent documents:** [Product Vision](01-product-vision.md) · [User Flow](02-user-flow.md) · [Product Requirements](03-product-requirements.md) · [Android-First Platform Assessment](04-android-first-platform-assessment.md)
 
 ## 1. Purpose
 
-This document defines the proposed high-level software architecture for Quran First: its main responsibilities, component boundaries, data flows, state ownership, and technical risks. It is a logical architecture, not a final selection of programming languages, libraries, database products, AI models, or Android service types.
+This document is the normative software architecture baseline for Quran First. It defines the required structure, component responsibilities, dependency direction, data flows, state ownership, and technical guardrails. Every AI agent and contributor must follow it. It does not silently approve framework/library choices that remain OPEN in this document or the Decision Register.
 
 ## 2. Architecture constraints and guardrails
 
@@ -357,6 +357,96 @@ The modular-monolith direction remains recommended. Follow Android's layered arc
 - The architecture must not assume a permanent background monitor. The selected execution model is an explicit Android feasibility and policy decision.
 - A model result may be recorded even if focus release fails; Quran activity outcome and access-release outcome remain separate.
 
+
+## 12B. Normative implementation baseline and architecture governance
+
+### 12B.1 Authority and mandatory conformance
+
+This document is the architecture source of truth for all prototypes and production implementation. Root `AGENTS.md` makes compliance mandatory for AI agents and contributors. The product specifications define required behavior; this document defines implementation boundaries. The Decision Register determines which unresolved choices remain unavailable for unilateral implementation.
+
+A code change that conflicts with this baseline must not be implemented as an undocumented exception. The contributor must propose an Architecture Decision Record (ADR), explain the impact, and obtain product-owner approval before adopting the change. If an urgent technical constraint requires a temporary deviation, isolate it, document it, and obtain explicit approval; do not quietly allow it to become the new baseline.
+
+### 12B.2 Binding structural decisions
+
+The following are binding now:
+
+- Start with a **native Android modular monolith**. Do not create a backend, microservices, or separately deployed services for the initial product.
+- The Android feasibility prototype uses **Kotlin**, as specified in the prototype plan.
+- Start with one Android application Gradle module and the logical package boundaries in Section 11. Add separate Gradle modules only when build isolation, testability, ownership, or build-time evidence demonstrates a benefit and an ADR approves the split.
+- Keep the dependency direction inward: presentation -> application/use cases -> domain. Data and Android platform adapters implement interfaces at the boundaries; domain rules do not import Android, UI, persistence, networking, or model-runtime APIs.
+- Use one-way UI state flow. The UI renders immutable state and sends actions to application-level state holders/use cases; it does not become a second source of business rules.
+- Keep focus/timer, Quran activity/progress, and recitation verification as separate responsibilities. The Local Recitation Verifier never controls focus access.
+- Keep Quran user data local-only. Network access for an explicitly approved inbound content/model asset download does not authorize uploading any user or device activity data.
+- Make domain state transitions and policy rules deterministic and independently testable before connecting platform side effects.
+
+### 12B.3 Layer and package ownership
+
+| Area | Owns | Must not own |
+|---|---|---|
+| presentation | screens, navigation, immutable UI state, user actions | Android special permissions, persistence, focus rules, AI scoring/qualification |
+| application | use-case orchestration, lifecycle of a user task, mapping approved policies to application outcomes | direct window-manager, usage-stats, database or model-runtime calls |
+| domain.focus | focus states, release invariant, timer/grant policy, idempotency contracts | Android framework or UI classes |
+| domain.quran | tilawah/memorization task, passage and attempt concepts | overlay or access-grant implementation |
+| domain.verification | verifier contract, supported result vocabulary, qualification-policy interface | direct focus-control decisions, network upload |
+| domain.progress | qualified activity application, separate progress/cursor rules | UI display logic or overlay event history |
+| data | repository implementations, local persistence, schema mapping and migration | deciding product qualification or platform behavior |
+| platform.android.focus | Usage Access, package visibility, overlay, capability checks, scheduler/runtime adapters | product qualification or Quran progress policy |
+| platform.android.audio | microphone acquisition and Android-specific audio plumbing | passage qualification or direct focus/timer changes |
+| verification.runtime | local inference runtime adapter and model asset loading | remote inference, user-data egress or focus control |
+
+Keep package boundaries even if the first prototype remains in one Gradle module. Do not create one module per screen or introduce a generic "Manager" that owns unrelated responsibilities.
+
+### 12B.4 Required dependency rules
+
+1. Dependencies point inward toward application/domain-owned interfaces.
+2. Domain packages are pure Kotlin and contain no `android.*`, UI toolkit, database, HTTP, or ML runtime imports.
+3. Platform adapters translate Android events/objects into app-owned values, timestamps, freshness indicators, and typed result states.
+4. Repositories are accessed through interfaces from application/domain-facing code; UI never opens a database or reads files directly.
+5. Model runtime is called only through the verifier boundary. Its output is evidence for the application policy, not a command to unlock apps.
+6. UI state is derived from state holders and observed with lifecycle-aware collection. A click/request is not success until the relevant adapter confirms an outcome.
+7. Avoid global mutable state and service locators. Prefer explicit constructor dependencies. A dependency-injection framework remains OPEN until an ADR is approved.
+8. Keep platform and model operations off the main thread, use structured concurrency, and make cancellation/lifecycle behavior explicit.
+
+### 12B.5 Decisions intentionally still open
+
+The architecture rules above do **not** approve every framework or implementation library. These choices remain OPEN until evidence and an accepted ADR are recorded:
+
+- UI toolkit and component system (Jetpack Compose/Material 3 is a candidate, not an approved dependency).
+- Navigation library and state-holder framework details.
+- Dependency injection framework (manual constructor injection is the initial default).
+- Local persistence choice and schema/migration approach (Room and DataStore are candidates, not yet approved).
+- Database encryption, Android Keystore integration, backup/restore and deletion mechanics.
+- Timer deadline persistence and recovery across reboot/clock changes.
+- Microphone capture format, preprocessing and audio-buffer lifecycle details.
+- ASR model/runtime, quantization, model asset distribution and any native libraries.
+- Minimum Android API, target API at release, and permitted foreground execution model.
+
+An AI agent must not resolve these choices by installing a dependency and coding first. It must produce a short ADR under `docs/adr/`, identify options and trade-offs, and obtain owner approval.
+
+### 12B.6 Required testing architecture
+
+- Pure domain/state-machine tests must cover access release, timer invariants, unknown/failure outcomes, idempotency, progress separation, and passage rules without Android framework dependencies.
+- Repository tests must cover persistence, migrations, corruption/recovery behavior, and data minimization.
+- Android adapter tests must cover actual permission state, foreground-observation freshness, overlay lifecycle, process death/restart, and API/OEM behavior.
+- Verifier contract tests must cover every result state and prove that verifier outcomes cannot invoke focus access.
+- AI evaluation tests must be separate from app unit tests and must use pinned assets plus controlled, speaker-disjoint validation partitions.
+- Privacy/network tests must verify that user data does not leave the device. Do not treat the absence of a backend in source code as sufficient proof.
+- A test must distinguish a prototype-only manual qualification signal from any production verifier result.
+
+### 12B.7 Architecture compliance checklist for every AI change
+
+Before completing any task, the AI agent must answer:
+
+- Which requirement and Decision Register item does this change address?
+- Which architecture layer/package owns the behavior?
+- Are dependencies pointing in the permitted direction?
+- Does this add a framework, SDK, permission, service, data store, or network path? If yes, where is its accepted ADR?
+- Does it preserve local-only user-data handling?
+- Can the domain behavior be tested without Android or model-runtime dependencies?
+- Are UNKNOWN, FAILED, UNCERTAIN, cancellation, and recovery paths handled honestly?
+- Which build/tests were actually executed, and what evidence is available?
+
+The PR description must include these answers. If any answer is unclear, stop and record an ADR or issue instead of silently changing the architecture.
 
 ## 13. References
 
