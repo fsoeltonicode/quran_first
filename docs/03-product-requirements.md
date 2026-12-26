@@ -49,7 +49,7 @@ Permission setup is a core product requirement. Users must not be left to work t
 
 ### Permission inventory
 
-The exact permission list is intentionally not defined until the first platform and app-restriction mechanism are selected. The product MUST NOT request a broad permission simply because it is convenient for implementation.
+For the Android Blocking Overlay prototype, Usage Access and Display over other apps are candidate special accesses. Quran First MUST explain each separately, request them only when the relevant focus-control feature is being configured, and verify their state when the user returns from Settings. The final permission inventory remains subject to prototype results and policy review. The product MUST NOT request a broad permission simply because it is convenient for implementation.
 
 For every permission or protected capability identified during platform design, the team must record:
 
@@ -113,19 +113,23 @@ No numerical accuracy threshold or “good enough” recitation policy is establ
 
 | ID | Priority | Requirement |
 |---|---|---|
-| FOCUS-01 | MUST | Selected apps MUST remain restricted while the required Quran task is pending, subject to the capabilities and permissions of the selected operating system. |
-| FOCUS-02 | MUST | Only a qualifying Quran activity may trigger an unlock request. |
-| FOCUS-03 | MUST | After qualification, Quran First MUST request that the platform make the selected apps available. |
-| FOCUS-04 | MUST | The configured access timer MUST start only when the selected apps have actually become available, based on the platform's reliable confirmation or supported state indication. |
+| FOCUS-01 | MUST | While a Quran task is pending, when a selected app is detected in the foreground, Quran First MUST attempt to display its Blocking Overlay over that app, subject to granted permissions and Android behavior. This is a best-effort screen-level barrier; it does not suspend or disable the selected app. |
+| FOCUS-02 | MUST | Only a Quran activity that satisfies the approved qualification rules may trigger temporary access. |
+| FOCUS-03 | MUST | After qualification, Quran First MUST hide its Blocking Overlay for the selected apps. |
+| FOCUS-04 | MUST | The configured access timer MUST start only after the overlay is hidden and the selected app is available for normal interaction. |
 | FOCUS-05 | MUST | The timer MUST represent elapsed access duration, not only time spent actively using one of the selected apps. |
 | FOCUS-06 | MUST | While temporary access is active, the user MUST be able to see the remaining access time in Quran First. |
-| FOCUS-07 | MUST | When the configured duration expires, Quran First MUST request that the selected apps be restricted again. |
-| FOCUS-08 | MUST | Quran First MUST distinguish a successful re-lock from a failed or unknown re-lock state. It MUST NOT claim that apps are locked when this has not been established. |
-| FOCUS-09 | MUST | A verification result alone MUST NOT be presented as proof that apps were successfully unlocked. |
-| FOCUS-10 | MUST | The app MUST communicate when permissions, operating-system limitations, or device state prevent reliable focus control. |
-| FOCUS-11 | OPEN | Recovery behavior for unlock failure, re-lock failure, device restart, force-stop, permission revocation, and operating-system background restrictions must be specified for the selected platform. |
+| FOCUS-07 | MUST | When the configured duration expires, Quran First MUST return to the pending focus state and attempt to display the overlay over a selected app that is currently in the foreground, or when a selected app is next detected in the foreground. |
+| FOCUS-08 | MUST | Quran First MUST distinguish an overlay that is displayed from an overlay that failed or whose state is unknown. It MUST NOT claim that the selected app is covered when this has not been established. |
+| FOCUS-09 | MUST | A verification result alone MUST NOT be presented as proof that the overlay was successfully hidden or that the selected app is available. |
+| FOCUS-10 | MUST | The app MUST communicate when Usage Access, overlay access, background execution, or device behavior prevents reliable focus control. |
+| FOCUS-11 | OPEN | Recovery behavior for overlay display failure, overlay removal failure, device restart, force-stop, permission revocation, and operating-system background restrictions must be specified for the selected Android versions. |
+| FOCUS-12 | MUST | The Blocking Overlay MUST cover the selected app's usable activity area and receive touch input so that normal taps cannot interact with the covered app while the overlay is visible. |
+| FOCUS-13 | MUST | The Blocking Overlay MUST NOT provide an in-overlay close, dismiss, or skip control while a Quran task is pending. It MUST NOT interfere with Android system navigation or prevent the user from revoking permissions, stopping, or uninstalling Quran First. |
+| FOCUS-14 | MUST | The prototype MUST test selected-app launches from the launcher, recent-apps screen, and notifications that open the selected app. Detection delay and any momentary exposure of the selected app MUST be measured. |
+| FOCUS-15 | MUST | Quran First MUST explain that direct notification actions that do not open the selected app, and critical Android system screens, are not guaranteed to be covered by the overlay. |
 
-The exact platform mechanism and the degree of enforcement are platform-specific. Quran First MUST NOT promise an absolute or unbypassable app lock.
+The Android prototype uses Usage Access to detect a selected app in the foreground and Display over other apps permission to show the Blocking Overlay. This design is not an operating-system app suspension. Quran First MUST NOT promise an absolute or unbypassable app lock.
 
 ## 9. Activity history, progress, and reports
 
@@ -187,8 +191,13 @@ The first product build is not ready for acceptance until the following user-vis
 7. A non-qualifying or uncertain Quran activity does not unlock selected apps.
 8. A qualifying Quran activity triggers an unlock request.
 9. The access timer begins only after the platform indicates that access has taken effect.
-10. The selected apps are requested to re-lock when the configured access duration expires.
-11. Unlock and re-lock failures or unknown states are not presented as successes.
+10. When a selected app is detected in the foreground while a Quran task is pending, the Blocking Overlay appears over it.
+11. The overlay has no in-overlay close, dismiss, or skip control, and normal taps do not reach the covered app.
+12. After a qualifying task, the overlay is hidden and the access timer starts only after the selected app is available.
+13. When the access duration expires, the overlay appears again over a currently open selected app or the next time a selected app is detected.
+14. Opening a selected app from an icon, recent-apps screen, or notification is tested, with detection delay recorded.
+15. Direct notification actions that do not open the selected app and critical Android system screens are documented as limitations.
+16. Overlay, Usage Access, monitoring, and recovery failures are not presented as successful restriction.
 12. Tilawah and memorization activities appear distinctly in history.
 13. A user can select a passage by surah and ayah range.
 14. A user can select a passage by page range using the supported Quran edition.
@@ -224,7 +233,7 @@ These decisions must be resolved in the relevant design or technical work before
 5. **Quran reference and passage details:** the exact Quran text edition and page-numbering standard. The user-facing selection methods (surah/ayah range, page range, ordered journey, and free selection) are required; remaining interaction details such as supported recording length still need to be specified.
 6. **Qualification policy:** treatment of partial, imperfect, repeated, and uncertain recitations.
 7. **Verification references:** authoritative Quran text, audio reference, word segmentation, and licensing.
-8. **Failure recovery:** behavior after unlock/re-lock failure, device restart, force-stop, permission revocation, or background restrictions.
+8. **Overlay recovery:** behavior after overlay display failure, device restart, force-stop, Usage Access or overlay permission revocation, or background restrictions.
 9. **Progress metrics:** units and calculation rules for tilawah and memorization, and daily/weekly date boundaries.
 10. **Data lifecycle:** retention, deletion, backup, and export behavior.
 
