@@ -163,7 +163,7 @@ The exact metrics, charts, filters, and report export options are not defined he
 flowchart TD
     A[Open Quran First] --> B[Choose apps to restrict]
     B --> C[Set temporary access duration]
-    C --> D[Selected apps are restricted]
+    C --> D[Pending focus; overlay appears when a selected app opens]
     D --> E[Wait for a selected app to come to foreground]
     E --> F[Show Blocking Overlay]
     F --> G[Choose tilawah or memorization]
