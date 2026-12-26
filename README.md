@@ -42,7 +42,8 @@ Exact metrics and report presentation remain open decisions.
 
 | Document | Purpose | Status |
 |---|---|---|
-| [Product Vision](docs/01-product-vision.md) | Product purpose, focus-control loop, progress visibility, scope, and guardrails | Initial draft |
+| [Product Vision](docs/01-product-vision.md) | Product purpose, focus-control loop, progress visibility, scope, and guardrails | Accepted |
+| [User Flow](docs/02-user-flow.md) | First-time setup, Quran activity, unlock/re-lock, and progress review journeys | Initial draft |
 
 Other documents will be added only when their purpose is clear and the preceding product decisions are consistent.
 
