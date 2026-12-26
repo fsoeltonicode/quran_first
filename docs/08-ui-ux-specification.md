@@ -11,7 +11,7 @@ This document defines the proposed information architecture, core screens, navig
 
 It is a functional UI/UX specification, not a final visual design system or a pixel-perfect mockup. The exact brand palette, typography, icon set, illustration style, UI toolkit, and final screen compositions remain open until separately reviewed.
 
-The experience should feel calm, respectful, focused, and straightforward. Users should always understand:
+The experience should feel modern, premium, sleek, sophisticated, and focused. Its visual identity should come from contemporary digital-product design—not from conventional religious visual tropes. Users should always understand:
 
 - what Quran activity they are about to perform;
 - which passage they selected;
@@ -619,19 +619,45 @@ Do not claim "no data ever leaves the device" unless every networked component, 
 
 ## 17. Visual design direction
 
-The proposed visual direction is calm, minimal, readable, and respectful of Quran content.
+The visual direction is **Modern Premium Digital**: sleek, sophisticated, elegant, and technology-forward. Quran First should feel like a carefully crafted premium productivity/wellness application—not a traditional religious app.
 
-Guidance:
+### 17.1 Visual language
 
-- prioritize the Quran passage and the next required action;
-- avoid excessive ornament, animation, gamification, and notification-like badges;
-- use clear hierarchy, generous spacing, and strong legibility;
-- avoid placing technical model terms on user-facing screens;
-- use restrained status colors with text labels;
-- keep Arabic Quran text visually distinct from Indonesian navigation and explanatory copy; and
-- avoid placing dense charts or multiple scores on Beranda.
+- Use a refined dark-first foundation, such as deep midnight, graphite, or near-black surfaces, with carefully controlled luminous gradients.
+- Explore sophisticated gradient accents—such as indigo, electric blue, violet, or teal—rather than defaulting to conventional green-and-gold religious branding.
+- Use glassmorphism selectively for meaningful surfaces: translucent cards, layered panels, subtle background blur, fine low-contrast borders, and restrained highlights. Do not make every component glass; text and controls must remain crisp and readable.
+- Prefer generous negative space, precise alignment, rounded but not overly playful geometry, subtle depth, and strong typographic hierarchy.
+- Use a clean contemporary sans-serif for Indonesian interface text. Choose the Arabic Quran font separately based on MSI text fidelity, legibility, and redistribution rights.
+- Keep the Quran passage as the visual focus during reading and memorization. Premium styling must never compromise Arabic glyph clarity, diacritics, line spacing, or reading comfort.
+- Use simple, consistent line icons. Avoid mosque silhouettes, crescents, decorative calligraphy, ornate Islamic geometric borders, and other literal religious motifs as the app's default visual identity.
+- Avoid visual clutter, excessive badges, gamified rewards, and dashboard overload.
 
-The exact brand palette, light/dark theme behavior, typography, Arabic font, illustration style, and icon family remain **OPEN** visual-design decisions. Any font, page image, calligraphy asset, or decorative resource must have appropriate redistribution rights.
+### 17.2 Gradient and surface treatment
+
+- Gradients should create atmosphere and hierarchy, not compete with content. Use them on selected hero areas, primary actions, progress highlights, or ambient backgrounds.
+- Glass surfaces should use restrained transparency and blur with sufficient contrast in every supported theme and device condition.
+- Use subtle shadows, edge highlights, and layered elevation rather than heavy drop shadows or thick borders.
+- Avoid placing small text over busy gradient regions. Provide stable, high-contrast content surfaces behind important information.
+- Keep status colors semantically consistent and always pair them with text labels or icons.
+
+### 17.3 Motion and interaction
+
+Motion should feel elegant, fluid, and purposeful—not flashy or game-like.
+
+- Use short, smooth transitions for navigation, card expansion, state changes, and progress updates.
+- Use subtle opacity, scale, and position transitions to communicate hierarchy and continuity.
+- Use restrained animated gradient or ambient background movement only where it does not distract from reading or recording.
+- Make recording state unmistakable through a clear, purposeful indicator; never rely on decorative ambient animation.
+- Use motion to explain the transition between qualified recitation, overlay release, active access, and re-lock states.
+- Avoid long blocking animations, excessive parallax, bouncing, confetti, flashing, or motion that delays an essential action.
+- Respect Android system animation settings and reduced-motion preferences. Provide an equivalent non-animated state wherever motion is reduced or disabled.
+- Keep transitions responsive and lightweight on ordinary Android devices; do not make blur or animation performance a prerequisite for usability.
+
+### 17.4 Brand and theme direction
+
+The recommended starting point is a dark premium theme with restrained luminous gradient accents, while retaining a carefully designed light theme if product testing supports it. The exact palette, gradient tokens, typography, corner radii, elevation, animation timings, and light-theme treatment remain **OPEN** until a visual design system is reviewed.
+
+The final design must be distinctive without relying on religious ornament. Any font, page image, calligraphy asset, or decorative resource must have appropriate redistribution rights.
 
 ## 18. Accessibility, localization, and adaptive layout
 
@@ -705,7 +731,7 @@ The first UI build should pass these user-visible scenarios:
 
 ## 21. Decisions still open
 
-1. Final visual brand direction, color palette, typography, icon system, and illustration style.
+1. Detailed visual design system: exact palette and gradient tokens, typography, icon system, corner radii, elevation, glass treatments, animation timings, and light-theme treatment.
 2. Final Arabic Quran font and rendering approach, subject to license and MSI text fidelity.
 3. Whether dark theme follows the system, is manually selectable, or both.
 4. Final wording for onboarding, overlay, verification results, and error/recovery messages.
