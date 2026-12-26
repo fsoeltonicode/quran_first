@@ -388,6 +388,15 @@ Document 03 must define, before implementation:
 Until these are approved, store both the last-qualified passage and optional sequential cursor separately, but do not fabricate a percentage, streak, khatam completion, or next sequential passage.
 
 
+## Audit remediation links
+
+- [Decision Register](DECISION-REGISTER.md)
+- [Android Feasibility Prototype](PROTOTYPE-ANDROID-FEASIBILITY.md)
+- [AI Verification Prototype](PROTOTYPE-AI-VERIFICATION.md)
+- [Best-Practice Research References](RESEARCH-REFERENCES.md)
+
+The register is the single source of truth for unresolved decisions. Prototype specifications are evidence plans; they do not approve production permissions, model deployment, automatic access grants, or changes to the privacy baseline.
+
 ## 12. Relationship to following documents
 
 - **Document 7 — AI Recitation Verification Specification:** defines local audio handling, verifier outcomes, qualification policy, retries, uncertainty, and the relationship between Quran reference content and model evaluation.
