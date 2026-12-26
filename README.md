@@ -85,7 +85,3 @@ The audit remediations are maintained on the draft branch until the pull request
 - Do not convert an API capability, public model card, emulator result or assumed license into a production approval.
 - Do not claim a test passed unless an evidence artifact exists.
 - Keep the main branch unchanged until the draft pull request has been reviewed and merged.
-
-## Working rule
-
-Keep the product small and understandable. Record undecided items as open decisions; do not turn assumptions into requirements. Prefer the simplest design that supports the core product loop and gives users a useful view of their Quran activity.
