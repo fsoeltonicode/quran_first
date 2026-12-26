@@ -40,6 +40,20 @@
 | [Abdou Quran-ASR small model card](https://huggingface.co/Abdou/quran-asr-small) | Larger accuracy/size comparator. | Compare on identical local partitions and target Android devices. |
 | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | Local inference runtime candidate with mobile support. | Pin exact runtime release/native binaries and inspect for network behaviour. |
 
+## Framework and runtime selection
+
+| Source | Why it matters | Application to Quran First |
+|---|---|---|
+| [Android architecture recommendations](https://developer.android.com/topic/architecture/recommendations) | Current official UI/data architecture recommendations. | Compose, UDF, ViewModel, repositories, coroutines/Flow, lifecycle-aware collection. |
+| [Compose UDF architecture](https://developer.android.com/develop/ui/compose/architecture) | State-down/events-up guidance. | Keep UI state and domain policy outside composables. |
+| [Offline-first data architecture](https://developer.android.com/topic/architecture/data-layer/offline-first) | Local source-of-truth guidance. | Local data drives user-visible data and core offline reads. |
+| [Room](https://developer.android.com/training/data-storage/room) and [DataStore](https://developer.android.com/topic/libraries/architecture/datastore) | Structured SQL versus small typed/key-value preferences. | Room + DataStore candidate split. |
+| [Hilt for Android](https://developer.android.com/training/dependency-injection/hilt-android) and [Koin vs Hilt](https://insert-koin.io/docs/intro/koin-vs-hilt/) | DI graph construction, scopes and compile-time validation differences. | Manual constructor injection first; Hilt if complexity warrants; Koin alternative. |
+| [sherpa-onnx Android](https://k2-fsa.github.io/sherpa/onnx/android/index.html) and [upstream source](https://github.com/k2-fsa/sherpa-onnx) | Android offline ASR integration and runtime source. | First local ASR runtime candidate; pin exact artifact and ABI. |
+| [ONNX Runtime Mobile](https://onnxruntime.ai/docs/tutorials/mobile/) | Model optimization, execution providers and binary-size guidance. | CPU/XNNPACK baseline; hardware execution providers only after measurement. |
+| [LiteRT Android](https://ai.google.dev/edge/litert/android) | Alternative Android inference runtime and delegates. | Compare only if model conversion and numerical parity are demonstrated. |
+| [Abdou Quran-ASR tiny](https://huggingface.co/Abdou/quran-asr-tiny) and [small](https://huggingface.co/Abdou/quran-asr-small) | Direct ONNX artifacts compatible with sherpa-onnx Zipformer CTC; publisher model cards document limits. | Candidate models; bare Uthmani letters are not tajwid/harakat assessment. |
+
 ## Indonesian privacy law and compliance
 
 | Source | Why it matters | Application to Quran First |
