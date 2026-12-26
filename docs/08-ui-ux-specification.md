@@ -451,7 +451,7 @@ Avoid shaming or religious verdict language.
 
 Show that the app could not assess the recitation confidently. Explain possible technical or audio reasons when supported, and provide a retry option.
 
-An uncertain outcome must not unlock selected apps or advance verified Quran progress.
+An uncertain outcome must not grant temporary app access or advance verified Quran progress.
 
 ### 12.5 Technical failure
 
@@ -694,7 +694,7 @@ Every screen that loads data or depends on a platform capability must define its
 | Microphone unavailable | Explain the permission/device issue and provide a supported recovery action. |
 | Poor recording quality | Ask the user to retry; do not mark it as a Quran-reading mistake. |
 | Model unavailable | Explain that local verification is unavailable; do not fall back to cloud inference. |
-| Verification uncertain | Show uncertainty and offer retry; do not unlock apps. |
+| Verification uncertain | Show uncertainty and offer retry; do not grant temporary app access. |
 | Overlay hide/show unconfirmed | Show access/re-lock as pending or unknown; do not claim success. |
 | Timer expired while app is open | Show re-lock pending/confirmed state based on actual platform status. |
 | History unavailable/corrupt | Explain the problem; do not show fabricated zero progress. |
