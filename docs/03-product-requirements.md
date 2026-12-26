@@ -13,7 +13,7 @@ It translates the product vision and user flow into testable requirements. Andro
 
 The initial product has two connected pillars:
 
-1. **Focus control:** users choose apps to restrict, complete a qualifying Quran activity, receive temporary access, and have the selected apps restricted again when the configured duration expires.
+1. **Focus control:** users choose apps for best-effort Blocking Overlay coverage, complete a qualifying Quran activity, receive temporary access after the applicable release condition is established, and have the overlay attempted again over a selected app at expiry.
 2. **Progress visibility:** users can review their Quran activity history and simple daily and weekly progress summaries.
 
 The product is for adults using their own personal devices. Android is prioritized for the first implementation; iOS remains a possible later platform. Android release readiness remains conditional on the feasibility gates in the platform assessment.
@@ -115,7 +115,7 @@ No numerical accuracy threshold or “good enough” recitation policy is establ
 |---|---|---|
 | FOCUS-01 | MUST | While a Quran task is pending, when a selected app is detected in the foreground, Quran First MUST attempt to display its Blocking Overlay over that app, subject to granted permissions and Android behavior. This is a best-effort screen-level barrier; it does not suspend or disable the selected app. |
 | FOCUS-02 | MUST | Only a Quran activity that satisfies the approved qualification rules may trigger temporary access. |
-| FOCUS-03 | MUST | After qualification, Quran First MUST hide its Blocking Overlay for the selected apps. |
+| FOCUS-03 | MUST | After qualification, Quran First MUST request removal of any active Blocking Overlay. If no selected app is foregrounded and no overlay is attached, the controller MUST verify that no overlay is attached or scheduled while temporary access is active. |
 | FOCUS-04 | MUST | The configured access timer MUST start only after the applicable access-release condition is established: if a selected app is foregrounded and covered, the overlay-removal operation and documented best-available app-state checks must pass; if no selected app is foregrounded, the controller must confirm that no Blocking Overlay is attached or scheduled while the temporary-access state is active. If the condition is failed or unknown, the timer MUST NOT be shown as active. |
 | FOCUS-05 | MUST | The timer MUST represent elapsed access duration, not only time spent actively using one of the selected apps. |
 | FOCUS-06 | MUST | While temporary access is active, the user MUST be able to see the remaining access time in Quran First. |
@@ -188,9 +188,9 @@ The first product build is not ready for acceptance until the following user-vis
 4. Returning from system settings refreshes permission status automatically.
 5. A declined or revoked permission is shown honestly, with a clear recovery path where available.
 6. A user can select supported apps and configure temporary access duration.
-7. A non-qualifying or uncertain Quran activity does not hide the Blocking Overlay or grant temporary access.
-8. A qualifying Quran activity causes Quran First to hide the Blocking Overlay.
-9. The access timer begins only after the overlay is hidden and the selected app is available for normal interaction.
+7. A NOT_QUALIFIED, UNCERTAIN, TECHNICAL_FAILURE, or CANCELLED activity does not grant temporary access or advance verified progress.
+8. A QUALIFIED activity initiates the access-release flow: remove an active overlay if a selected app is foregrounded, or verify that no overlay is attached or scheduled if no selected app is foregrounded.
+9. The access timer begins only after the applicable access-release condition is established; if failed or unknown, no active timer is shown.
 10. When a selected app is detected in the foreground while a Quran task is pending, the Blocking Overlay appears over it.
 11. The overlay has no in-overlay close, dismiss, or skip control, and normal taps do not reach the covered app.
 12. When the access duration expires, the overlay appears again over a currently open selected app or the next time a selected app is detected.
@@ -205,7 +205,7 @@ The first product build is not ready for acceptance until the following user-vis
 21. The next tilawah activity offers continuation from the last successfully verified tilawah position.
 22. The next memorization submission offers continuation from the last successfully verified memorization position.
 23. Tilawah and memorization continuation positions remain independent from each other.
-24. Failed, cancelled, or uncertain activities do not advance the saved continuation position.
+24. NOT_QUALIFIED, CANCELLED, UNCERTAIN, or TECHNICAL_FAILURE attempts do not advance verified continuation positions or the sequential-journey cursor.
 25. Daily and weekly progress summaries reflect recorded activity and distinguish attempts from verified activities.
 26. Quran audio is not uploaded for cloud inference.
 
