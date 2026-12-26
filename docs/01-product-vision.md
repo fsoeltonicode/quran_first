@@ -170,6 +170,25 @@ The following items are intentionally not decided in this document:
 
 Do not silently fill these gaps with assumptions. Resolve each decision in the relevant product or technical document.
 
+
+## 11A. Delivery and evidence gates
+
+The Android-first direction is a priority for investigation, not a claim that Android focus restriction is feasible or approved for Play distribution. The first engineering investment is a bounded Android feasibility prototype and an independent on-device AI evaluation prototype.
+
+Full focus-control implementation remains conditional on measured real-device behaviour, package-visibility review, special-permission and foreground-service policy review, and the access-release state invariant. Automatic AI qualification remains disabled until model/data rights, a pre-registered held-out validation protocol, qualified Quran-reviewer approval and privacy review all pass.
+
+See [Decision Register](DECISION-REGISTER.md), [Android Feasibility Prototype](PROTOTYPE-ANDROID-FEASIBILITY.md), [AI Verification Prototype](PROTOTYPE-AI-VERIFICATION.md), and [Research References](RESEARCH-REFERENCES.md). The baseline privacy commitments in Document 9 remain unchanged.
+
+
+## Audit remediation links
+
+- [Decision Register](DECISION-REGISTER.md)
+- [Android Feasibility Prototype](PROTOTYPE-ANDROID-FEASIBILITY.md)
+- [AI Verification Prototype](PROTOTYPE-AI-VERIFICATION.md)
+- [Best-Practice Research References](RESEARCH-REFERENCES.md)
+
+The register is the single source of truth for unresolved decisions. Prototype specifications are evidence plans; they do not approve production permissions, model deployment, automatic access grants, or changes to the privacy baseline.
+
 ## 12. Success definition for the initial product
 
 The initial product is successful when a user can:

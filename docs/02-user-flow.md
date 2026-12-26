@@ -196,6 +196,31 @@ flowchart TD
     X --> Y[Review history and progress]
 ```
 
+
+## 9A. Product flow release gates
+
+The flow is conditional on the Android and AI evidence gates. Until those gates pass, describe app restriction as best-effort and show its state as unavailable/limited/unknown when it cannot be confirmed.
+
+A qualified Quran task and temporary app access are separate events:
+- A qualified result is recorded in Quran activity history.
+- The Focus Controller then evaluates the applicable release condition.
+- If a selected app is foregrounded, a previously confirmed overlay from the current pending-focus session must be removed and pass best-available app-state checks.
+- If a selected app is foregrounded but no overlay was ever confirmed visible in that session, the timer remains inactive and focus status is limited/unknown.
+- If no selected app is foregrounded, the controller must confirm that no overlay is attached or scheduled and the required capabilities remain ready.
+- Failed or unknown release state means no active countdown is shown.
+
+The AI prototype uses test-only outcomes and cannot unlock apps or advance production progress. See the [Android feasibility prototype](PROTOTYPE-ANDROID-FEASIBILITY.md) and [AI verification prototype](PROTOTYPE-AI-VERIFICATION.md).
+
+
+## Audit remediation links
+
+- [Decision Register](DECISION-REGISTER.md)
+- [Android Feasibility Prototype](PROTOTYPE-ANDROID-FEASIBILITY.md)
+- [AI Verification Prototype](PROTOTYPE-AI-VERIFICATION.md)
+- [Best-Practice Research References](RESEARCH-REFERENCES.md)
+
+The register is the single source of truth for unresolved decisions. Prototype specifications are evidence plans; they do not approve production permissions, model deployment, automatic access grants, or changes to the privacy baseline.
+
 ## 10. What this flow does not decide
 
 The following details remain open and must not be assumed:

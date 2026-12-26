@@ -631,6 +631,44 @@ A model, dataset, permission, SDK, analytics component, or remote service change
 
 Do not set numerical thresholds or certify a release until they are supported by implementation measurements, approved product rules, and documented evaluation evidence.
 
+
+## 16A. Prototype validation gates
+
+Before a full application implementation is committed, execute:
+- [Android Feasibility Prototype](PROTOTYPE-ANDROID-FEASIBILITY.md)
+- [AI Verification Prototype](PROTOTYPE-AI-VERIFICATION.md)
+
+Treat these as evidence-producing experiments, not production features. Their outputs must be versioned reports with build/commit, exact OS/API/device/model/reference versions, test sample counts, expected/actual outcomes and limitations.
+
+### Android focus experiment
+
+- Pre-register latency/reliability target definitions and sampling plan before the final device run.
+- Include emulator tests for repeatability and physical devices from multiple Android OEMs for real background/overlay behavior.
+- Measure event-to-overlay latency, overlay visibility, target-content exposure, touch consumption, foreground miss/false-positive, unknown-state rate, and permission/lifecycle recovery.
+- Test Android 15 and Android 16 background-start/job behaviour, FGS declarations and user-visible notification requirements.
+- A mock or test-only manual qualification signal may be used. It must not appear in production variants or issue an actual app-access grant.
+- Any reliance on specialUse, SYSTEM_ALERT_WINDOW FGS exemption, QUERY_ALL_PACKAGES, or other sensitive capability requires written policy assessment, not assumption.
+- A failed or inconclusive gate means focus control is marked unavailable/limited, revised, or removed from launch messaging.
+
+### AI experiment
+
+- Maintain speaker-disjoint train and final test sets, with session/passage separation where feasible.
+- Separate development, calibration, final held-out test, and a locked critical false-qualified challenge set.
+- Ensure challenge-set size and statistical risk method are pre-registered; zero observed errors in a small set must not be presented as zero risk.
+- Evaluate tiny/small candidate models on the same data and devices; do not equate WER/CER with recitation correctness.
+- Report false-qualified, false-not-qualified, uncertainty, technical-failure, class-wise precision/recall/false-flag rate, calibration, confidence intervals, subgroup and device results.
+- Validate natural learner recordings, accepted variants, waqf/resumption, incomplete passage and difficult audio.
+- Tajwid/pronunciation feedback remains disabled until each class has qualified review and class-specific evidence.
+- If thresholds fail or evidence is insufficient, automatic qualification and app access remain disabled.
+
+### Release evidence integrity
+
+- A policy, legal, license or permission review must identify reviewer, date, source version and decision; an engineering assumption is not a review outcome.
+- Each model/data/SDK/runtime update invalidates relevant license, privacy, quality and device evidence until rerun.
+- Unexecuted tests stay BLOCKED or NOT RUN; do not convert missing evidence to PASS.
+- No raw audio, transcript, phoneme, embedding, selected-app inventory, app-usage timeline, or voice-derived diagnostic may enter GitHub issues, CI artifacts, or public test fixtures.
+
+
 ## 17. References
 
 - [Android testing fundamentals](https://developer.android.com/training/testing/fundamentals)

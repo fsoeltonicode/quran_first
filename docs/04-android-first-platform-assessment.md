@@ -238,6 +238,44 @@ The following items remain open and must be resolved through prototype evidence 
 
 Do not resolve these items by assuming that a documented API is automatically available to a normal consumer app or approved for the intended distribution channel.
 
+
+## 9A. Android 15+ and 16 execution constraints
+
+The original Usage Access + overlay direction remains a prototype hypothesis. It does not establish that a consumer app can continuously observe foreground transitions under all background conditions.
+
+Additional constraints to prove before implementation:
+
+- On Android 15 targets, the background-start exemption associated with `SYSTEM_ALERT_WINDOW` is narrower: the app must already have a visible `TYPE_APPLICATION_OVERLAY` before relying on that particular foreground-service start exemption, unless another documented exemption applies. Do not assume permission grant alone qualifies.
+- Android 16 changes background-job execution behavior and quotas; validate any JobScheduler/WorkManager reliance under the chosen target API and current OS.
+- `specialUse` is not a generic permission or guaranteed Play approval. If considered, document why the actual user-visible function fits the service type, declare the exact subtype purpose, and obtain Play policy review before relying on it.
+- A foreground service must remain user-visible with the required notification and must not be used to disguise indefinite or unnecessary background polling.
+- Do not use exact alarms, AccessibilityService, overlay tricks, or repeated service restarts to evade background restrictions.
+- If no compliant observation lifecycle meets agreed reliability, mark focus control unavailable/limited or revise the product promise. Do not weaken Android user control.
+
+References:
+- [Android 15 behavior changes](https://developer.android.com/about/versions/15/behavior-changes-15)
+- [Android 16 behavior changes](https://developer.android.com/about/versions/16/behavior-changes-16)
+- [Foreground service types](https://developer.android.com/develop/background-work/services/fgs/service-types)
+- [Foreground service background-start restrictions](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start)
+- [Google Play foreground service requirements](https://support.google.com/googleplay/android-developer/answer/13392821?hl=en)
+
+## 9B. Prototype execution ownership and evidence
+
+Execute [Prototype Android Feasibility](PROTOTYPE-ANDROID-FEASIBILITY.md) as a separate, developer-only experiment. The production app must not contain its test-only qualification signal, package allowlist, verbose instrumentation, or bypass toggles.
+
+Minimum exit evidence:
+- exact device/OEM, Android/API, target SDK and build identifiers;
+- permission journey and denial/revocation recovery;
+- app-selection coverage under the reviewed package-visibility method;
+- event detection and overlay attach/remove latency distributions (p50/p90/p95/max) and sample counts;
+- false positive, missed detection and unknown-state counts;
+- touch/system-control behavior and app-content exposure duration;
+- process death/reboot/OEM battery policy outcomes;
+- Play policy review for every special permission, service type and manifest declaration;
+- privacy audit showing no app-usage history, screen capture, package-level egress, telemetry or crash uploads.
+
+No numeric acceptance threshold is to be invented after testing. Product and engineering must approve target thresholds and a statistical rationale before the final run.
+
 ## 10. Official references
 
 - [Android package visibility](https://developer.android.com/training/package-visibility/declaring)

@@ -562,6 +562,44 @@ Before a production release, the verification implementation must demonstrate:
 
 These decisions must be resolved through prototype evidence, licensing review, privacy review, and qualified Quran review. Do not infer a decision from a model's default behavior.
 
+
+## 14A. Mandatory prototype protocol
+
+Use the separate [AI Verification Prototype Plan](PROTOTYPE-AI-VERIFICATION.md). The plan is the controlling protocol for model comparison and must be versioned with each evaluation run.
+
+Additional requirements:
+- Pin exact checkpoint, tokenizer/vocabulary, decoder, runtime, native binaries, preprocessing, reference edition and checksums before scoring.
+- Compare compact Quran-ASR tiny and small using identical speaker/session-disjoint partitions. A general Arabic/Whisper model is an independent baseline only after exact assets and data rights are cleared.
+- ASR output is evidence of estimated content, not a pronunciation or tajwid verdict. Bare-letter output without diacritics cannot establish detailed vowel, madd, or tajwid correctness by itself.
+- Forced alignment is not proof that the supplied reference was actually spoken. Preserve acoustic evidence and test omission/substitution challenge samples.
+- Separate train, development, calibration, final held-out test and critical false-qualified challenge sets. No speaker may occur in both training and final test; report session/passage overlap.
+- Include naturally occurring consented learner recordings and hard valid variants. Planted-error examples may add coverage but must not dominate the final test distribution.
+- Report false-qualified and false-not-qualified rates, uncertainty and technical-failure rates, class-wise errors, calibration, confidence intervals, sample counts, subgroup/device/condition results, quantization impact and latency/memory/thermal/battery use.
+- Freeze challenge-set size, statistical design and release thresholds before the final run. A small test set with zero observed false accepts is not evidence of zero risk; report the upper confidence bound and whether it meets the pre-registered risk target.
+- A prototype result must never update progress, release app access, or be displayed as religious validation.
+
+## 14B. Commercial and data-rights controls
+
+A model card's project license does not clear weights, datasets, tokenizer, vocabulary, phonemizer, lexicon, runtime, native binaries, converted/quantized artifacts, or upstream model. Maintain an exact version/checksum/notice inventory and obtain legal review where scope is unclear. Non-commercial or no-profit terms are excluded from a paid product absent written permission.
+
+Reference source and output rules:
+- Prefer official LPMQ/MSI reference data only after written permission covers the intended commercial app, local cache/offline operation and redistribution where applicable.
+- Do not scrape undocumented API endpoints or generate a page map from an unverified edition.
+- No transcript, phoneme, embedding, audio or recitation diagnostic may be sent to remote analytics, crash reporting, model providers or license-check services.
+- Test network behavior of the exact production-like binary and all model/runtime dependencies.
+
+
+
+## 14C. Prototype result vocabulary
+
+The isolated feasibility prototype MUST use only:
+- PROTOTYPE_MATCH
+- PROTOTYPE_MISMATCH
+- PROTOTYPE_UNCERTAIN
+- TECHNICAL_FAILURE
+
+These values must never be serialized into production activity outcome fields as `QUALIFIED` or used to trigger focus-controller transitions. Production `QUALIFIED` remains reserved for the approved product qualification policy after every applicable human, model, rights, privacy and release gate has passed.
+
 ## 15. References
 
 - [Quran Kemenag API — LPMQ](https://quran-api.lpmqkemenag.id/)

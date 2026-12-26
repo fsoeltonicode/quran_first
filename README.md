@@ -10,15 +10,14 @@ The product has two connected responsibilities:
 ## The product loop
 
 1. The user chooses which apps should be restricted.
-2. The user sets how long those apps may be accessed **after a Quran task has been successfully verified**.
-3. When a selected app is opened while a Quran task is pending, Quran First attempts to display a Blocking Overlay over it.
-4. The user completes a supported Quran task: tilawah or memorization submission. AI assists with Quran verification; it does not manage the overlay or the timer.
-5. When the task qualifies, Quran First hides the overlay.
-6. The access timer starts when the overlay is hidden and the selected app is available for normal interaction.
-7. When the configured access duration expires, Quran First attempts to show the overlay again over a selected app that is open, or on its next detected opening.
-8. The completed Quran activity is added to the user's history and progress summary.
-
-> The configured duration is the temporary access time **after verification**, not the amount of time the apps stay locked while the Quran task is pending.
+2. The user sets how long those apps may be accessed after a Quran activity satisfies the approved qualification policy.
+3. When a selected app is detected in the foreground while a Quran task is pending, Quran First attempts to display a Blocking Overlay.
+4. The user completes tilawah or a memorization submission. Audio verification is intended to run locally and remains separate from focus control.
+5. A qualified Quran activity is recorded. It does not by itself prove temporary access is available.
+6. The Focus Controller evaluates the applicable access-release condition. When a selected app is foregrounded, any overlay confirmed visible during the current pending-focus session must be removed and pass the documented app-state checks. If no overlay was ever confirmed visible in that session while a selected app is foregrounded, access remains limited/unknown and the timer does not start. If no selected app is foregrounded, the controller must confirm no overlay is attached or scheduled and required capabilities remain ready.
+7. The persisted access timer starts only after the applicable release condition is confirmed. If the condition is failed or unknown, no active countdown is shown.
+8. When the configured access duration expires, Quran First attempts to restore the overlay on a selected app already in the foreground or at the next detected opening.
+9. Activity history and verified progress are updated from the Quran activity outcome, not from overlay operations.
 
 ## Progress and reports
 
@@ -35,7 +34,7 @@ Exact metrics and report presentation remain open decisions.
 - The initial audience is adults using their own personal devices.
 - Quran recitation verification initially targets Hafs 'an 'Asim.
 - Audio processing and AI inference are intended to run on-device. Quran audio is not uploaded for cloud inference.
-- The Android-first prototype uses Usage Access and Display over other apps permission as candidate mechanisms for detecting a selected app and showing a Blocking Overlay. This does not disable or suspend the selected app.
+- The Android-first prototype evaluates Usage Access and Display over other apps as candidate mechanisms only. Their foreground reliability, background execution model and Google Play distribution suitability have not yet been proven. This does not disable or suspend the selected app.
 - App restriction is best-effort. Direct notification actions that do not open the selected app, critical Android system screens, permission revocation, stopping the app, or device behavior may limit the overlay. Quran First must not promise an absolute or unbypassable lock.
 - Android is prioritized for the first implementation; iOS remains a possible later platform. Android app-restriction feasibility must be proven before release commitment.
 
@@ -43,12 +42,46 @@ Exact metrics and report presentation remain open decisions.
 
 | Document | Purpose | Status |
 |---|---|---|
-| [Product Vision](docs/01-product-vision.md) | Product purpose, focus-control loop, progress visibility, scope, and guardrails | Accepted |
-| [User Flow](docs/02-user-flow.md) | First-time setup, Quran activity, unlock/re-lock, and progress review journeys | Initial draft |
-| [Product Requirements](docs/03-product-requirements.md) | Testable product, permission, Quran activity, focus-control, progress, and privacy requirements | Initial draft |\n| [Android-First Platform Assessment](docs/04-android-first-platform-assessment.md) | Android capabilities, policy risks, prototype plan, and feasibility gates; iOS remains a later possibility | Initial draft |
+| [01 — Product Vision](docs/01-product-vision.md) | Product purpose, focus-control loop, progress visibility, scope and guardrails | Working baseline |
+| [02 — User Flow](docs/02-user-flow.md) | Setup, Quran activity, access-release and progress journeys | Working baseline |
+| [03 — Product Requirements](docs/03-product-requirements.md) | Testable product, permission, activity, focus, progress and privacy requirements | Working baseline |
+| [04 — Android Platform Assessment](docs/04-android-first-platform-assessment.md) | Android capabilities, policy risks, platform constraints and feasibility gates | Prototype required |
+| [05 — Technical Architecture](docs/05-technical-architecture.md) | Modular-monolith architecture, component boundaries, state machine and data flows | Architecture direction |
+| [06 — Quran Data & Progress](docs/06-quran-data-progress-specification.md) | MSI Usmani content identity, passage mapping, history and progress rules | Rights/data gates open |
+| [07 — AI Recitation Verification](docs/07-ai-recitation-verification-specification.md) | On-device recitation evaluation, model candidates, privacy and validation | No production model approved |
+| [08 — UI/UX Specification](docs/08-ui-ux-specification.md) | Screens, interactions, accessibility and honest operational states | Functional specification |
+| [09 — Data & Privacy](docs/09-data-privacy-specification.md) | Data inventory, local processing, storage, user rights and compliance gates | Privacy baseline |
+| [10 — Testing & Release Plan](docs/10-testing-release-plan.md) | Test strategy, device coverage, AI validation, release gates and rollout | Release plan |
+| [Decision Register](docs/DECISION-REGISTER.md) | Source of truth for open decisions, owners, evidence and gates | Working register |
+| [Android Feasibility Prototype](docs/PROTOTYPE-ANDROID-FEASIBILITY.md) | Experimental plan for app selection, Usage Access, overlay and background limits | Prototype specification |
+| [AI Verification Prototype](docs/PROTOTYPE-AI-VERIFICATION.md) | Local model comparison, dataset governance, evaluation and false-qualified risk | Prototype specification |
+| [Research References](docs/RESEARCH-REFERENCES.md) | Best-practice sources and how they inform the product | Research record |
 
-Other documents will be added only when their purpose is clear and the preceding product decisions are consistent.
+## Audit and source references
 
-## Working rule
+The complete documentation set, decision register, prototype specifications and external best-practice sources are linked above. See [Research References](docs/RESEARCH-REFERENCES.md) for the official Android, Google Play, LPMQ, AI evaluation and Indonesian privacy-law sources used in this revision.
 
-Keep the product small and understandable. Record undecided items as open decisions; do not turn assumptions into requirements. Prefer the simplest design that supports the core product loop and gives users a useful view of their Quran activity.
+The audit remediations are maintained on the draft branch until the pull request is reviewed. No Android or AI production source code has been added, and no prototype result is represented as passing.
+
+## Delivery status
+
+- Repository currently contains product/design documentation and prototype plans. It does not yet contain an Android application source tree, runnable Android prototype, AI model package, automated tests, or CI workflow.
+- The next implementation gate is to approve and execute the Android and AI feasibility prototypes; production development remains conditional on their evidence and the decisions in the register.
+- The product remains local-first: no cloud audio inference, no audio/transcript/phoneme/embedding upload, no hidden recording, no app-usage timeline, and no remote analytics/crash/advertising SDK in the baseline.
+- A qualified Quran activity does not itself prove temporary app access. The timer starts only after the applicable access-release condition has been established; failed or unknown release state means no active countdown.
+- Blocking Overlay remains a best-effort screen-level barrier, not OS package suspension or an unbypassable lock. Android user controls remain available.
+
+## Recommended delivery sequence
+
+1. Approve the decision owners and close the decisions that block the prototypes.
+2. Execute the Android feasibility prototype on emulators and physical OEM devices.
+3. Execute the AI comparison and validation protocol with qualified review and legally governed datasets.
+4. Close Quran content rights, security, privacy and Play distribution reviews.
+5. Freeze implementation architecture and start the product MVP only for features whose gates have passed.
+
+## Working rules
+
+- Treat the Decision Register as the single source of truth for undecided items.
+- Do not convert an API capability, public model card, emulator result or assumed license into a production approval.
+- Do not claim a test passed unless an evidence artifact exists.
+- Keep the main branch unchanged until the draft pull request has been reviewed and merged.

@@ -749,6 +749,40 @@ The first UI build should pass these user-visible scenarios:
 
 These decisions must be made explicitly before the corresponding visual or interaction details are treated as final.
 
+
+## 21A. UX acceptance gate for access release
+
+A Quran verification result and access availability are two separate facts. The qualified result screen must remain visible and truthful even when the focus controller cannot establish release.
+
+Use these states consistently:
+- **Bacaan memenuhi ketentuan sesi** — only after the approved qualification policy returns QUALIFIED.
+- **Menyiapkan akses sementara** — release operation is in progress; countdown is not active.
+- **Akses sementara aktif** — only after the correct release condition is confirmed and deadline is persisted.
+- **Akses belum dapat dipastikan** — relevant platform signal/capability is failed, stale or unknown; no countdown.
+- **Fokus terbatas/tidak tersedia** — app selection, foreground observation, overlay permission or execution capability is unavailable.
+
+Never use "aplikasi sudah terbuka" based only on a hide request or permission grant. Never imply the OS has guaranteed that every interaction with a selected app is accessible.
+
+The initial visual/interaction prototype must use simulated focus states only in a developer-labelled build; any fake/forced result must be impossible to enable in production.
+
+
+
+## 21B. Cross-document traceability and prototype boundary
+
+The UI must display no test-only qualification signals, forced overlay states, sample package allowlists, model-debug values, or fake countdowns in production variants. Prototype-only screens must be isolated from production navigation and cannot write verified progress or request access grants.
+
+Use the Decision Register as the single source for open choices. Access-release wording must stay synchronized with Documents 03–05 and 10; verification-result wording must stay synchronized with Document 07; audio and app-use privacy copy must stay synchronized with Document 09.
+
+
+## Audit remediation links
+
+- [Decision Register](DECISION-REGISTER.md)
+- [Android Feasibility Prototype](PROTOTYPE-ANDROID-FEASIBILITY.md)
+- [AI Verification Prototype](PROTOTYPE-AI-VERIFICATION.md)
+- [Best-Practice Research References](RESEARCH-REFERENCES.md)
+
+The register is the single source of truth for unresolved decisions. Prototype specifications are evidence plans; they do not approve production permissions, model deployment, automatic access grants, or changes to the privacy baseline.
+
 ## 22. References
 
 - [Android edge-to-edge design guidance](https://developer.android.com/design/ui/mobile/guides/layout-and-content/edge-to-edge)

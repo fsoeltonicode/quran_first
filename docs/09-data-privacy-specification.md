@@ -1,6 +1,6 @@
 # Data & Privacy Specification
 
-**Status:** Approved by product owner  
+**Status:** Approved product privacy baseline; legal and regulatory approval pending  
 **Product:** Quran First  
 **Platform direction:** Android-first, local-first  
 **Parent documents:** [Product Vision](01-product-vision.md) · [Product Requirements](03-product-requirements.md) · [Technical Architecture](05-technical-architecture.md) · [Quran Data & Progress Specification](06-quran-data-progress-specification.md) · [AI Recitation Verification Specification](07-ai-recitation-verification-specification.md) · [UI/UX Specification](08-ui-ux-specification.md)
@@ -436,6 +436,35 @@ The first production candidate must pass all of the following:
 14. Incident-response owner, escalation contacts, and notification runbook.
 
 No unresolved decision may be silently converted into a data collection feature or a cloud service. Any material change to the data flow requires an update to this document and explicit product approval.
+
+
+## 19A. Prototype research-data boundary
+
+The privacy commitments above apply to both production and prototype work. A technical feasibility study is not permission to relax them.
+
+For Android focus experiments:
+- Package identifiers that the tester explicitly selects remain local; do not export the full installed-app inventory or app-by-app usage history.
+- Foreground observations are transient and must not be copied into analytics or defect reports.
+- Prototype diagnostics may include OS/API/OEM, sample counts, aggregate timing buckets, and error codes only.
+- A test package allowlist must remain a developer-only fixture and must not be mistaken for production user app discovery.
+
+For AI experiments:
+- Audio datasets are separate research assets, collected only with explicit informed consent, defined purpose, access controls, deletion date, and lawful use rights.
+- Dataset access is restricted to named evaluators; raw recordings and voice-derived artifacts are not placed in the application repository or sent to an online annotation/AI service.
+- Dataset reuse for training, publishing, demonstrations, or third-party evaluation requires separate permission and legal/privacy review.
+- Final challenge/test samples remain held out from model tuning; access to the challenge set is logged locally without recording user identities in public artifacts.
+- Test outputs and model diagnostics stay local; no transcript, phoneme, embedding, score or recitation-linked result is uploaded.
+
+## 19B. Legal and policy timing
+
+The legal baseline must be checked against official Indonesian legal texts effective on the product's actual release date. As at 27 December 2026, the project's secondary-source research reports that PP No. 33 Tahun 2026 is scheduled to take effect on 16 January 2027. Before that date and again at release:
+- retrieve the final State Gazette / official JDIH text and confirm promulgation, effective date, transitional clauses and amendments;
+- have Indonesian counsel/privacy owner map the actual app processing and automated decision consequences to UU PDP and implementing rules;
+- document the controller, lawful basis for each purpose, information/consent, user-rights and objection handling, DPIA determination, retention, processors and incident runbook;
+- do not treat this engineering specification or a secondary legal update as a compliance certification.
+
+Reference for monitoring only: https://www.pwc.com/id/en/pwc-publications/services-publications/digital-publications/government-regulation-33-2026-personal-data-protection.html
+
 
 ## 20. References
 
