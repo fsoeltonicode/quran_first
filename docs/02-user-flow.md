@@ -212,6 +212,15 @@ A qualified Quran task and temporary app access are separate events:
 The AI prototype uses test-only outcomes and cannot unlock apps or advance production progress. See the [Android feasibility prototype](PROTOTYPE-ANDROID-FEASIBILITY.md) and [AI verification prototype](PROTOTYPE-AI-VERIFICATION.md).
 
 
+## Audit remediation links
+
+- [Decision Register](DECISION-REGISTER.md)
+- [Android Feasibility Prototype](PROTOTYPE-ANDROID-FEASIBILITY.md)
+- [AI Verification Prototype](PROTOTYPE-AI-VERIFICATION.md)
+- [Best-Practice Research References](RESEARCH-REFERENCES.md)
+
+The register is the single source of truth for unresolved decisions. Prototype specifications are evidence plans; they do not approve production permissions, model deployment, automatic access grants, or changes to the privacy baseline.
+
 ## 10. What this flow does not decide
 
 The following details remain open and must not be assumed:
