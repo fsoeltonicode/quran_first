@@ -10,15 +10,14 @@ The product has two connected responsibilities:
 ## The product loop
 
 1. The user chooses which apps should be restricted.
-2. The user sets how long those apps may be accessed **after a Quran task has been successfully verified**.
-3. When a selected app is opened while a Quran task is pending, Quran First attempts to display a Blocking Overlay over it.
-4. The user completes a supported Quran task: tilawah or memorization submission. AI assists with Quran verification; it does not manage the overlay or the timer.
-5. When the task qualifies, Quran First hides the overlay.
-6. The access timer starts when the overlay is hidden and the selected app is available for normal interaction.
-7. When the configured access duration expires, Quran First attempts to show the overlay again over a selected app that is open, or on its next detected opening.
-8. The completed Quran activity is added to the user's history and progress summary.
-
-> The configured duration is the temporary access time **after verification**, not the amount of time the apps stay locked while the Quran task is pending.
+2. The user sets how long those apps may be accessed after a Quran activity satisfies the approved qualification policy.
+3. When a selected app is detected in the foreground while a Quran task is pending, Quran First attempts to display a Blocking Overlay.
+4. The user completes tilawah or a memorization submission. Audio verification is intended to run locally and remains separate from focus control.
+5. A qualified Quran activity is recorded. It does not by itself prove temporary access is available.
+6. The Focus Controller evaluates the applicable access-release condition. When a selected app is foregrounded, any overlay confirmed visible during the current pending-focus session must be removed and pass the documented app-state checks. If no overlay was ever confirmed visible in that session while a selected app is foregrounded, access remains limited/unknown and the timer does not start. If no selected app is foregrounded, the controller must confirm no overlay is attached or scheduled and required capabilities remain ready.
+7. The persisted access timer starts only after the applicable release condition is confirmed. If the condition is failed or unknown, no active countdown is shown.
+8. When the configured access duration expires, Quran First attempts to restore the overlay on a selected app already in the foreground or at the next detected opening.
+9. Activity history and verified progress are updated from the Quran activity outcome, not from overlay operations.
 
 ## Progress and reports
 
@@ -35,7 +34,7 @@ Exact metrics and report presentation remain open decisions.
 - The initial audience is adults using their own personal devices.
 - Quran recitation verification initially targets Hafs 'an 'Asim.
 - Audio processing and AI inference are intended to run on-device. Quran audio is not uploaded for cloud inference.
-- The Android-first prototype uses Usage Access and Display over other apps permission as candidate mechanisms for detecting a selected app and showing a Blocking Overlay. This does not disable or suspend the selected app.
+- The Android-first prototype evaluates Usage Access and Display over other apps as candidate mechanisms only. Their foreground reliability, background execution model and Google Play distribution suitability have not yet been proven. This does not disable or suspend the selected app.
 - App restriction is best-effort. Direct notification actions that do not open the selected app, critical Android system screens, permission revocation, stopping the app, or device behavior may limit the overlay. Quran First must not promise an absolute or unbypassable lock.
 - Android is prioritized for the first implementation; iOS remains a possible later platform. Android app-restriction feasibility must be proven before release commitment.
 
