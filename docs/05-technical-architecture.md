@@ -336,6 +336,28 @@ The following choices are not approved by this document:
 
 Resolve these decisions in the relevant follow-on documents or through prototype evidence. Do not add technology or infrastructure merely because it is familiar or convenient.
 
+
+## 12A. Prototype and architecture decision gates
+
+Before full implementation, execute:
+- [Android Feasibility Prototype](PROTOTYPE-ANDROID-FEASIBILITY.md)
+- [AI Verification Prototype](PROTOTYPE-AI-VERIFICATION.md)
+- [Decision Register](DECISION-REGISTER.md)
+
+The modular-monolith direction remains recommended. Follow Android's layered architecture, repository boundary and unidirectional data-flow guidance. Keep data/domain rules testable without Android framework objects. Add Gradle modules only when build/test isolation or ownership warrants them.
+
+### Explicit architecture constraints
+
+- `ForegroundAppMonitor` returns observation + timestamp/freshness + source status; stale or unavailable observations are UNKNOWN, not "no selected app".
+- `OverlayController` returns requested/attached/visible/removed/failed/unknown; no call alone is treated as proof of user-visible success.
+- `FocusSessionController` owns the only access-grant transition. Grant creation is idempotent and operation-ID based; process recovery never creates a fresh full-duration grant when previous side-effect state is unknown.
+- `PrototypeQualificationPort` exists only in a developer-only prototype variant. It cannot be linked into the production app or mutate production progress.
+- `LocalRecitationVerifier` has no dependency on focus control, Android window manager, notification manager or timer implementation.
+- The production verifier cannot send audio, transcript, phoneme, embeddings, model scores or recitation diagnostics to a network endpoint.
+- The architecture must not assume a permanent background monitor. The selected execution model is an explicit Android feasibility and policy decision.
+- A model result may be recorded even if focus release fails; Quran activity outcome and access-release outcome remain separate.
+
+
 ## 13. References
 
 - [Android app architecture guide](https://developer.android.com/topic/architecture)
