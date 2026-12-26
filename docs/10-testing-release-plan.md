@@ -20,7 +20,7 @@ The following principles are mandatory across all test levels:
 
 1. **Never unlock on uncertainty.** Only a valid, qualified result may initiate the access-release flow. An uncertain, cancelled, incomplete, unavailable, or technical-failure result must not unlock selected apps or advance verified progress.
 2. **Keep verification and focus state separate.** A qualified Quran activity does not prove that access has been released.
-3. **Enforce the timer invariant.** If a selected app is foregrounded and covered, the timer starts only after overlay removal is confirmed and documented best-available app-state checks pass. If no selected app is foregrounded, the timer starts only after the controller confirms no overlay is attached or scheduled while temporary access is active. These are app-level signals, not an Android attestation of every possible target-app interaction.
+3. **Enforce the timer invariant.** If a selected app is foregrounded, the controller confirms no overlay remains attached over it or is scheduled; if an overlay was attached, removal and documented best-available app-state checks must pass, and if none was attached its absence and any focus-control limitation must be surfaced. If no selected app is foregrounded, the controller confirms no overlay is attached or scheduled to cover a selected app while temporary access is active. These are app-level signals, not an Android attestation of every possible target-app interaction.
 4. **Tell the truth about Android behavior.** A permission grant or overlay request is not proof that an app is covered. The app must display pending, failed, limited, or unknown states honestly.
 5. **Treat Blocking Overlay as best-effort.** Test expected supported paths and known limitations. Do not test or advertise it as an unbypassable device lock.
 6. **Protect recitation audio.** Capture and inference must remain on-device. Test the exact release build and all bundled libraries for unexpected network transmission.
@@ -221,8 +221,8 @@ Verify that:
 - a non-qualified, uncertain, cancelled, or technical-failure outcome never starts an access timer;
 - a qualified result first enters the access-release transition;
 - an overlay-hide request alone does not start the timer;
-- if a selected app is foregrounded and covered, the timer begins only after overlay removal is confirmed and the documented best-available foreground/window checks pass;
-- if no selected app is foregrounded, the timer begins only after the controller confirms that no overlay is attached or scheduled while temporary access is active;
+- if a selected app is foregrounded, the timer begins only after the controller confirms no overlay remains attached or scheduled; if an overlay was attached, its removal and the documented best-available foreground/window checks must pass, and if none was attached its absence and any focus-control limitation must be surfaced;
+- if no selected app is foregrounded, the timer begins only after the controller confirms that no overlay is attached or scheduled to cover a selected app while temporary access is active;
 - the app does not claim Android has authoritatively verified every interaction with another app;
 - the exact persisted deadline is used after navigation away and return;
 - the countdown is not restarted by process recreation;
@@ -563,7 +563,7 @@ The app must not be released publicly until every applicable gate below is close
 |---|---|---|
 | Product scope | Approved product requirements, open decisions resolved or explicitly deferred without affecting release | Required |
 | Android focus feasibility | Physical-device evidence for app selection, foreground observation, overlay show/hide, system controls, and documented limitations | Required if Blocking Overlay is advertised |
-| Timer invariant | Automated and device tests proving timer begins only after the applicable access-release condition is established for both foreground and no-foreground cases | Required |
+| Timer invariant | Automated and device tests proving timer begins only after the applicable access-release condition is established for a foreground app whether or not an overlay was previously attached, and for the no-foreground case | Required |
 | Quran content | Written LPMQ/provider confirmation for access, paid app use, local caching/offline use, redistribution where applicable; verified MSI Usmani reference and page map | Required for selected content source/features |
 | Model and runtime rights | Commercial-use, bundling, redistribution, dataset provenance, and exact version/license evidence | Required |
 | AI quality | Expert-reviewed ground truth, held-out validation, approved thresholds, false-qualified analysis, device performance results | Required before automatic verification/unlock |
