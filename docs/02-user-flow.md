@@ -116,7 +116,7 @@ Before recording, the user selects or accepts a continuation passage using the r
 3. The user submits the recitation for verification.
 4. Quran First checks the submitted activity against the Quran reference and the agreed tilawah qualification rules.
 5. Quran First shows the result:
-   - **Qualifies:** continue to the unlock flow.
+   - **Qualifies:** continue to the access-release flow.
    - **Does not qualify:** show the result; focus mode remains active and the overlay continues to appear over selected apps when they are detected in the foreground.
    - **Needs review / uncertain:** do not grant access automatically; show that the result is uncertain.
    - **Technical failure:** explain the technical issue and offer a supported retry or recovery path; do not treat it as a recitation error.
@@ -136,7 +136,7 @@ Before recording, the user selects or accepts a memorization passage using the s
    - **Technical failure:** explain the technical issue and offer a supported retry or recovery path; do not treat it as a recitation error.
    - **Cancelled:** record the cancelled attempt; do not advance verified progress or grant access.
 
-## 7. Unlock, timer, and re-lock flow
+## 7. Temporary access and focus-restoration flow
 
 1. A Quran activity receives a qualifying verification result.
 2. Quran First records the qualified activity and requests release of the focus restriction. If a selected app is currently covered, it requests that the Blocking Overlay be hidden. If no selected app is currently in the foreground, there may be no overlay to remove; the controller must still establish that the temporary-access state has been applied.
