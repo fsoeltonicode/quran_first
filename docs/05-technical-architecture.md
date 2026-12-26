@@ -448,6 +448,17 @@ Before completing any task, the AI agent must answer:
 
 The PR description must include these answers. If any answer is unclear, stop and record an ADR or issue instead of silently changing the architecture.
 
+## 12C. Architecture Decision Records (ADRs)
+
+The following candidate choices are documented separately. All remain **PROPOSED** until product-owner acceptance and the validation evidence in each ADR are recorded:
+
+- [ADR-0001 — UI: Jetpack Compose + Material 3](adr/0001-ui-framework-jetpack-compose.md) — PROPOSED
+- [ADR-0002 — Local persistence: Room + DataStore](adr/0002-local-persistence-room-datastore.md) — PROPOSED
+- [ADR-0003 — Dependency injection: Manual constructor injection first](adr/0003-dependency-injection-manual-constructor.md) — PROPOSED
+- [ADR-0004 — Local AI runtime: sherpa-onnx / ONNX Runtime](adr/0004-on-device-ai-runtime-sherpa-onnx.md) — PROPOSED
+
+An ADR does not become ACCEPTED merely because its file exists or a prototype imports the library. Record owner approval, exact version and evidence in the ADR and Decision Register. Keep architecture boundaries unchanged if a candidate fails validation.
+
 ## 13. References
 
 - [Android app architecture guide](https://developer.android.com/topic/architecture)
