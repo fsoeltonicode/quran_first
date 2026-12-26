@@ -101,12 +101,15 @@ For Android, do not finalize the permission flow or restriction mechanism until 
 4. The user completes the selected activity and submits the recitation for checking.
 5. Quran First displays the verification result.
 6. If the activity qualifies, Quran First records the verified activity and hides the blocking overlay.
-7. When the overlay is hidden and the selected apps can be used normally, the configured access timer starts.
-8. The user can see the remaining temporary access time.
-9. When the timer expires, Quran First activates focus mode again. If a selected app is already in the foreground, Quran First attempts to show the overlay immediately; otherwise it attempts to show it the next time a selected app is detected in the foreground.
-10. The activity remains available in the user's history and contributes to the relevant progress summary.
+7. After a qualified result, Quran First establishes the applicable access-release condition: if a selected app is foregrounded and covered, the overlay is removed and the documented best-available app-state checks pass; if no selected app is foregrounded, the controller confirms that no overlay is attached or scheduled while temporary access is active.
+8. Only then does the configured access timer start. If the condition remains failed or unknown, no active countdown is shown.
+9. The user can see the remaining temporary-access time while it is active.
+10. When the timer expires, Quran First returns to pending focus and attempts to show the overlay over a selected app already in the foreground or the next time one is detected.
+11. The activity attempt and its outcome remain in history; only a qualified activity contributes to verified progress.
 
 ## 5. Tilawah flow
+
+Before recording, the user selects or accepts a continuation passage using the rules in Document 6: a surah/ayah range, an authorized page range when a verified MSI Usmani page map is installed, or the optional sequential journey. Free passage selection remains available.
 
 1. The user selects **Tilawah**.
 2. The user performs the intended recitation activity.
@@ -116,10 +119,12 @@ For Android, do not finalize the permission flow or restriction mechanism until 
    - **Qualifies:** continue to the unlock flow.
    - **Does not qualify:** show the result; focus mode remains active and the overlay continues to appear over selected apps when they are detected in the foreground.
    - **Needs review / uncertain:** do not grant access automatically; show that the result is uncertain.
-
-Before recording, the user selects or accepts a continuation passage using the rules in Document 6: a surah/ayah range, an authorized page range when a verified MSI Usmani page map is installed, or the optional sequential journey. Free passage selection remains available.
+   - **Technical failure:** explain the technical issue and offer a supported retry or recovery path; do not treat it as a recitation error.
+   - **Cancelled:** record the cancelled attempt; do not advance verified progress or grant access.
 
 ## 6. Memorization submission flow
+
+Before recording, the user selects or accepts a memorization passage using the same passage-reference rules in Document 6. Whether the selected text is hidden during the attempt, revealed after submission, or offered as a study aid remains open in Document 8.
 
 1. The user selects **Memorization**.
 2. The user submits a recitation from memory.
@@ -128,8 +133,8 @@ Before recording, the user selects or accepts a continuation passage using the r
    - **Qualifies:** continue to the unlock flow.
    - **Does not qualify:** show the result; focus mode remains active and the overlay continues to appear over selected apps when they are detected in the foreground.
    - **Needs review / uncertain:** do not grant access automatically; show that the result is uncertain.
-
-The user selects or accepts a memorization passage using the same passage-reference rules in Document 6. Whether the selected text is hidden during the attempt, revealed after submission, or offered as a study aid remains open in Document 8.
+   - **Technical failure:** explain the technical issue and offer a supported retry or recovery path; do not treat it as a recitation error.
+   - **Cancelled:** record the cancelled attempt; do not advance verified progress or grant access.
 
 ## 7. Unlock, timer, and re-lock flow
 
@@ -138,9 +143,9 @@ The user selects or accepts a memorization passage using the same passage-refere
 3. If a selected app is in the foreground, Quran First verifies the overlay-removal operation and uses the documented best-available foreground/window signals to determine that no Quran First overlay remains over that app. These signals are not an Android guarantee that every interaction path will work.
 4. If no selected app is in the foreground, the controller verifies that no Blocking Overlay is attached or scheduled to cover an app while the temporary-access state is active.
 5. **Only after the applicable release condition is established does the configured timer start.** If the condition remains unknown or failed, the Quran activity stays qualified but the timer is not shown as active.
-5. The user may use the selected apps while the timer is active.
-6. When the configured duration expires, Quran First changes the focus state back to pending.
-7. If a selected app is currently in the foreground, Quran First attempts to show the overlay again. If no selected app is open, it attempts to show the overlay the next time a selected app is detected in the foreground.
+6. The user may use the selected apps while the timer is active.
+7. When the configured duration expires, Quran First changes the focus state back to pending.
+8. If a selected app is currently in the foreground, Quran First attempts to show the overlay again. If no selected app is open, it attempts to show the overlay the next time a selected app is detected in the foreground.
 
 A successful AI verification result is not, by itself, proof that the overlay was successfully hidden. Likewise, timer expiry is not proof that the overlay was successfully displayed again.
 
@@ -164,24 +169,31 @@ The exact metrics, charts, filters, and report export options are not defined he
 flowchart TD
     A[Open Quran First] --> B[Choose apps to restrict]
     B --> C[Set temporary access duration]
-    C --> D[Pending focus; overlay appears when a selected app opens]
-    D --> E[Wait for a selected app to come to foreground]
-    E --> F[Show Blocking Overlay]
-    F --> G[Choose tilawah or memorization]
-    G --> H[Complete and submit Quran activity]
-    H --> I[Verify activity]
-    I --> J{Does it qualify?}
-    J -->|No or uncertain| K[Show result; keep overlay behavior active]
-    K --> G
-    J -->|Yes| L[Record verified activity]
-    L --> M[Hide Blocking Overlay]
-    M --> N{Is selected app usable?}
-    N -->|No / unknown| O[Show access status; do not start timer]
-    N -->|Yes| P[Start configured access timer]
-    P --> Q[Timer expires]
-    Q --> R[Return to pending focus state]
-    R --> S[Show overlay on current or next detected selected app]
-    S --> T[Review history and progress]
+    C --> D[Focus pending; overlay is attempted when a selected app is detected]
+    D --> E{Is a selected app currently foregrounded?}
+    E -->|Yes| F[Show Blocking Overlay]
+    E -->|No| G[Open Quran First directly]
+    F --> H[Open Quran First from overlay]
+    G --> I[Choose tilawah or memorization]
+    H --> I
+    I --> J[Select or continue passage]
+    J --> K[Record and submit Quran activity]
+    K --> L[Verify activity locally]
+    L --> M{Does it qualify?}
+    M -->|No, uncertain, technical failure or cancelled| N[Show outcome; no access grant; keep pending focus behavior]
+    N --> I
+    M -->|Yes| O[Record qualified activity]
+    O --> P{Is a selected app foregrounded and covered?}
+    P -->|Yes| Q[Hide overlay and run app-state checks]
+    P -->|No| R[Confirm no overlay is attached or scheduled]
+    Q --> S{Is the release condition established?}
+    R --> S
+    S -->|No / unknown| T[Show access pending; do not start timer]
+    S -->|Yes| U[Start configured access timer]
+    U --> V[Timer expires]
+    V --> W[Return to pending focus state]
+    W --> X[Show overlay on current or next detected selected app]
+    X --> Y[Review history and progress]
 ```
 
 ## 10. What this flow does not decide
