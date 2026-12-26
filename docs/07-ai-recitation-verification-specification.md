@@ -589,6 +589,17 @@ Reference source and output rules:
 - Test network behavior of the exact production-like binary and all model/runtime dependencies.
 
 
+
+## 14C. Prototype result vocabulary
+
+The isolated feasibility prototype MUST use only:
+- PROTOTYPE_MATCH
+- PROTOTYPE_MISMATCH
+- PROTOTYPE_UNCERTAIN
+- TECHNICAL_FAILURE
+
+These values must never be serialized into production activity outcome fields as `QUALIFIED` or used to trigger focus-controller transitions. Production `QUALIFIED` remains reserved for the approved product qualification policy after every applicable human, model, rights, privacy and release gate has passed.
+
 ## 15. References
 
 - [Quran Kemenag API — LPMQ](https://quran-api.lpmqkemenag.id/)
