@@ -180,6 +180,15 @@ Full focus-control implementation remains conditional on measured real-device be
 See [Decision Register](DECISION-REGISTER.md), [Android Feasibility Prototype](PROTOTYPE-ANDROID-FEASIBILITY.md), [AI Verification Prototype](PROTOTYPE-AI-VERIFICATION.md), and [Research References](RESEARCH-REFERENCES.md). The baseline privacy commitments in Document 9 remain unchanged.
 
 
+## Audit remediation links
+
+- [Decision Register](DECISION-REGISTER.md)
+- [Android Feasibility Prototype](PROTOTYPE-ANDROID-FEASIBILITY.md)
+- [AI Verification Prototype](PROTOTYPE-AI-VERIFICATION.md)
+- [Best-Practice Research References](RESEARCH-REFERENCES.md)
+
+The register is the single source of truth for unresolved decisions. Prototype specifications are evidence plans; they do not approve production permissions, model deployment, automatic access grants, or changes to the privacy baseline.
+
 ## 12. Success definition for the initial product
 
 The initial product is successful when a user can:
