@@ -195,8 +195,8 @@ The local store is the source of truth for the initial on-device experience. The
 4. The overlay adapter reports confirmed, failed, or unknown status.
 5. The user completes a Quran task and the local verifier returns a structured outcome.
 6. If the result qualifies under the approved policy, the orchestrator asks the focus controller to release access.
-7. The focus controller requests that the overlay be hidden.
-8. The controller establishes the applicable access-release condition: if a selected app is foregrounded, confirm overlay removal and the documented best-available app-state checks; if none is foregrounded, confirm that no overlay is attached or scheduled in the temporary-access state.
+7. If a Blocking Overlay is attached, the focus controller requests that it be hidden.
+8. The controller establishes the applicable access-release condition: if a selected app is foregrounded, confirm that no overlay remains attached or scheduled; if one was attached, confirm its removal and run the documented best-available app-state checks, and if none was attached confirm that state and surface any focus-control limitation. If no selected app is foregrounded, confirm that no overlay is attached or scheduled to cover a selected app in the temporary-access state.
 9. Only after that condition is established does the controller persist the access grant/deadline and start the timer.
 10. At expiry, it attempts to restore the overlay over a selected app that is already foreground or the next time one is detected.
 11. It records whether restoration was confirmed, failed, or remains unknown.
@@ -297,7 +297,7 @@ This is an architectural safeguard, not a complete privacy policy or security th
 
 **Contract and integration tests:** repository persistence and restoration; local verifier contract; local-audio-only behavior and network-boundary checks; capability status translation; foreground observations and overlay results.
 
-**Android device tests:** overlay display, touch consumption, supported system navigation, selected-app launch paths, qualified-result release both when a selected app is foregrounded and when none is foregrounded, timer expiry while a selected app is already open, process stop/resume at each release/re-lock transition, screen off/on, restart, permission revocation, representative Android versions and manufacturers, detection delay, content flash, overlay failure, and recovery.
+**Android device tests:** overlay display, touch consumption, supported system navigation, selected-app launch paths, qualified-result release when a selected app is foregrounded with an overlay attached and when it is foregrounded without an overlay attached, release when no selected app is foregrounded, timer expiry while a selected app is already open, process stop/resume at each release/re-lock transition, screen off/on, restart, permission revocation, representative Android versions and manufacturers, detection delay, content flash, overlay failure, and recovery.
 
 The feasibility gates in Document 4 remain mandatory. Architecture diagrams and API availability do not replace device evidence.
 
