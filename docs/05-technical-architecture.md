@@ -229,8 +229,13 @@ sequenceDiagram
     Verifier-->>App: QUALIFIED
     App->>Store: Save verified activity
     App->>Focus: Request temporary access
-    Focus->>Overlay: Hide overlay
-    Overlay-->>Focus: Overlay removal confirmed; best-available app-state checks passed
+    alt Selected app is foregrounded and covered
+        Focus->>Overlay: Hide overlay
+        Overlay-->>Focus: Overlay removal confirmed; best-available app-state checks passed
+    else No selected app is foregrounded
+        Focus->>Overlay: Confirm no overlay is attached or scheduled
+        Overlay-->>Focus: No overlay attached/scheduled confirmed
+    end
     Focus->>Store: Persist grant and deadline
     Focus-->>App: Temporary access active
     App-->>UI: Show remaining access time
