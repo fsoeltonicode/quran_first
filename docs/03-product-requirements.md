@@ -221,6 +221,39 @@ Unless separately approved, the initial product does not require:
 - advanced analytics beyond understandable activity history and basic daily/weekly summaries; or
 - iOS support in the first Android-focused implementation; iOS remains a possible later platform.
 
+
+## 13A. MVP implementation and acceptance gating
+
+The delivery order is:
+1. Close or explicitly defer product decisions in the [Decision Register](DECISION-REGISTER.md).
+2. Execute the [Android feasibility prototype](PROTOTYPE-ANDROID-FEASIBILITY.md).
+3. Execute the [AI verification prototype](PROTOTYPE-AI-VERIFICATION.md), with all test-only outcomes isolated from production.
+4. Close Quran content and privacy/legal gates.
+5. Freeze the implementation architecture and only then begin the full MVP.
+
+The following are not production-ready merely because a prototype compiles:
+- app selection under actual Play package-visibility rules;
+- foreground observation and overlay lifecycle;
+- background/foreground service strategy;
+- AI automatic qualification;
+- pronunciation/Tajweed feedback;
+- page selection where authorized page map is not available;
+- access timer and reboot recovery.
+
+**Prototype-only requirement:** Any manual test qualification signal, fixed package allowlist, mock overlay result, synthetic score, debug setting or instrumentation MUST be excluded from production variants and MUST NOT grant access or update production verified progress.
+
+## 13B. Traceability
+
+Every MUST requirement must map to:
+- a user-visible or system behavior;
+- an owning component/interface;
+- at least one test case in Document 10;
+- a privacy/data category in Document 9 where data is involved;
+- an evidence artifact or explicit NOT RUN/BLOCKED state.
+
+The decision register is the source of truth for open decisions. Do not create conflicting duplicate decisions across documents.
+
+
 ## 14. Open product decisions
 
 These decisions must be resolved in the relevant design or technical work before the affected requirements can be considered implementation-ready:
