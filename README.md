@@ -36,7 +36,7 @@ Exact metrics and report presentation remain open decisions.
 - Quran recitation verification initially targets Hafs 'an 'Asim.
 - Audio processing and AI inference are intended to run on-device. Quran audio is not uploaded for cloud inference.
 - App blocking is best-effort and depends on the capabilities and permissions of the chosen operating system. Quran First must not promise an absolute or unbypassable lock.
-- The first release platform has not been selected yet.
+- Android is prioritized for the first implementation; iOS remains a possible later platform. Android app-restriction feasibility must be proven before release commitment.
 
 ## Documentation
 
@@ -44,7 +44,7 @@ Exact metrics and report presentation remain open decisions.
 |---|---|---|
 | [Product Vision](docs/01-product-vision.md) | Product purpose, focus-control loop, progress visibility, scope, and guardrails | Accepted |
 | [User Flow](docs/02-user-flow.md) | First-time setup, Quran activity, unlock/re-lock, and progress review journeys | Initial draft |
-| [Product Requirements](docs/03-product-requirements.md) | Testable product, permission, Quran activity, focus-control, progress, and privacy requirements | Initial draft |
+| [Product Requirements](docs/03-product-requirements.md) | Testable product, permission, Quran activity, focus-control, progress, and privacy requirements | Initial draft |\n| [Android-First Platform Assessment](docs/04-android-first-platform-assessment.md) | Android capabilities, policy risks, prototype plan, and feasibility gates; iOS remains a later possibility | Initial draft |
 
 Other documents will be added only when their purpose is clear and the preceding product decisions are consistent.
 
