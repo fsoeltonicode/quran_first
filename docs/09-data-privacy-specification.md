@@ -1,6 +1,6 @@
 # Data & Privacy Specification
 
-**Status:** Approved by product owner  
+**Status:** Approved product privacy baseline; legal and regulatory approval pending  
 **Product:** Quran First  
 **Platform direction:** Android-first, local-first  
 **Parent documents:** [Product Vision](01-product-vision.md) · [Product Requirements](03-product-requirements.md) · [Technical Architecture](05-technical-architecture.md) · [Quran Data & Progress Specification](06-quran-data-progress-specification.md) · [AI Recitation Verification Specification](07-ai-recitation-verification-specification.md) · [UI/UX Specification](08-ui-ux-specification.md)
