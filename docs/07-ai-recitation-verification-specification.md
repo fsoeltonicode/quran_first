@@ -533,7 +533,7 @@ Before a production release, the verification implementation must demonstrate:
 5. The activity history distinguishes QUALIFIED, NOT_QUALIFIED, UNCERTAIN, TECHNICAL_FAILURE, and CANCELLED. CANCELLED is recorded by the activity/application layer, not emitted as an AI assessment.
 6. The verifier cannot directly control the focus controller, overlay, timer, or progress state.
 7. Only the application layer applies the approved qualification policy.
-8. A qualified result does not start the app-access timer until the focus controller establishes the applicable access-release condition defined in Documents 3–5: overlay removal plus best-available app-state checks when a selected app is foregrounded, or no overlay attached/scheduled when no selected app is foregrounded.
+8. A qualified result does not start the app-access timer until the focus controller establishes the applicable access-release condition defined in Documents 3–5: when a selected app is foregrounded, confirm no overlay remains attached or is scheduled (and confirm removal/app-state checks if an overlay was attached); when no selected app is foregrounded, confirm that no overlay is attached or scheduled to cover a selected app.
 9. Failed, uncertain, technical-failure, and cancelled attempts do not advance verified Quran progress.
 10. Each result can be traced to the exact model, reference content, and qualification-policy versions.
 11. The enabled feedback categories pass the approved validation gate on representative adult Indonesian phone recordings.
