@@ -29,7 +29,7 @@ The main journey has three connected parts:
 
 **Important:** The duration configured here is the time the user gets to access selected apps after a successful Quran task. It is not a countdown for how long the apps remain locked.
 
-The exact permission screens and setup sequence depend on the first-release platform and will be specified after that platform is selected.
+Android is prioritized for the first implementation. Exact permission screens and setup sequence will be specified after the Android app-restriction mechanism has passed feasibility testing. iOS remains a possible later platform.
 
 ### Permission setup experience
 
@@ -72,7 +72,7 @@ The platform evaluation must compare:
 - whether the chosen APIs require special entitlements, declarations, or store approval; and
 - how the experience behaves when a user declines, revokes, or cannot grant a permission.
 
-Early research signals—not a platform decision:
+Current direction: Android is prioritized for the first implementation; iOS remains a possible later platform. This priority does not mean app restriction has already been proven feasible:
 
 - **iOS:** Apple's Family Controls framework includes a system-provided app and website picker. Distribution requires the Family Controls entitlement to be requested and approved by Apple. This may offer a more coherent selection and authorization experience, but entitlement approval is a release dependency.
 - **Android:** Runtime permissions can be requested in context, while special app access requires a user-controlled Settings flow. Android also filters visibility of installed apps by default. Broad visibility through `QUERY_ALL_PACKAGES` is restricted by Google Play policy, so the implementation must first test whether scoped app visibility is sufficient and must not assume broad access will be approved.
@@ -85,7 +85,7 @@ Official references:
 - [Apple FamilyActivityPicker](https://developer.apple.com/documentation/familycontrols/familyactivitypicker)
 - [Apple Family Controls entitlement](https://developer.apple.com/documentation/familycontrols/requesting-the-family-controls-entitlement)
 
-Do not conclude that one platform is easier until a small permission-flow prototype has tested the actual setup journey on current supported devices.
+For Android, do not finalize the permission flow or restriction mechanism until a prototype has tested the actual setup journey and selected-app restriction on current supported devices.
 
 
 ## 4. Everyday use
