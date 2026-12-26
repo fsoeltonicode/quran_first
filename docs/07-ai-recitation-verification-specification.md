@@ -154,17 +154,17 @@ The minimum completion behavior for short pauses, breathing, interrupted recordi
 
 The system should separate raw model output, assessment findings, and the final application qualification decision.
 
-### 7.1 Required top-level outcomes
+### 7.1 Activity outcome model and verifier assessment outcomes
 
 | Outcome | Meaning | Can unlock selected apps? |
 |---|---|---|
-| **QUALIFIED** | The activity meets the approved qualification policy with sufficient evidence. | Yes, subject to the separate focus-controller confirmation that the overlay has been hidden and the app is usable. |
+| **QUALIFIED** | The activity meets the approved qualification policy with sufficient evidence. | May initiate access release only after application orchestration applies the approved policy and the focus controller establishes the applicable access-release condition defined in Documents 3–5. |
 | **NOT_QUALIFIED** | The available evidence shows that the activity did not meet the approved task policy. | No. |
 | **UNCERTAIN** | The system cannot reliably determine whether the activity qualifies. | No. |
 | **TECHNICAL_FAILURE** | Capture, audio quality, model execution, reference loading, or another technical step prevented a valid assessment. | No. |
 | **CANCELLED** | The user cancelled the activity before a qualifying result was produced. This is an activity/application-layer terminal status, not an AI verifier assessment outcome. | No. |
 
-The verifier returns only QUALIFIED, NOT_QUALIFIED, UNCERTAIN, or TECHNICAL_FAILURE. If the user cancels before a verifier result is produced, the activity/application layer records CANCELLED. The verifier must not return QUALIFIED solely because it recognized some of the selected passage. Passage completion and the approved qualification policy must also be satisfied.
+The verifier returns only QUALIFIED, NOT_QUALIFIED, UNCERTAIN, or TECHNICAL_FAILURE. The activity history may also contain CANCELLED as a terminal activity status. If the user cancels before a verifier result is produced, the activity/application layer records CANCELLED. The verifier must not return QUALIFIED solely because it recognized some of the selected passage. Passage completion and the approved qualification policy must also be satisfied.
 
 ### 7.2 Supporting assessment fields
 
