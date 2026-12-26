@@ -1,6 +1,6 @@
 # AI Handoff — Quran First
 
-**Last updated:** 27 December 2026  
+**Last updated:** 27 December 2026 — architecture governance added  
 **Purpose:** Persistent handoff for the next AI/developer session. Read this file first, then verify the live GitHub state before changing anything.
 
 ---
@@ -16,6 +16,22 @@ The two technical questions are deliberately separated:
 
 Do not jump directly to a production app. Prove feasibility with small, isolated prototypes first.
 
+## 1A. Mandatory architecture governance
+
+Every AI agent and contributor must read the repository-root `AGENTS.md` before working. It is mandatory, not optional context. The normative architecture is `docs/05-technical-architecture.md`.
+
+- Follow modular-monolith and layered boundaries.
+- Keep dependencies pointing inward; domain logic stays pure Kotlin.
+- Keep presentation, focus, Quran activity/progress, local verification, data, and Android adapters separate.
+- The verifier must never directly unlock selected apps or control overlays/timers.
+- Keep all user-generated and user-linked data on-device.
+- Do not choose open frameworks/libraries by installing them first. Use an ADR under `docs/adr/` and obtain owner approval.
+- Every implementation PR must include the architecture compliance checklist from Document 05.
+- Do not claim a build, test, specialist review, legal approval, licence clearance, or device result without evidence.
+
+If the next AI environment does not auto-read `AGENTS.md`, explicitly direct it to read `AGENTS.md`, `README.md`, `docs/05-technical-architecture.md`, `docs/DECISION-REGISTER.md`, and this handoff before any work.
+
+
 ## 2. Repository and verified Git state
 
 Repository: https://github.com/fsoeltonicode/quran_first  
@@ -29,6 +45,10 @@ Default branch: `main`
 - Checked relative Markdown links across all 15 files in PR #1; no broken internal file links were found.
 - Added a technical-documentation review note to PR #1. This was an AI-assisted review, not an external human specialist sign-off.
 - Squash-merged PR #1 into `main`.
+- Added root `AGENTS.md` as mandatory instructions for every AI agent/contributor.
+- Promoted `docs/05-technical-architecture.md` to the normative architecture baseline, including layer ownership, dependency rules, open technology choices, ADR governance, testing requirements, and a compliance checklist.
+- Recorded DEC-021 in the Decision Register: every AI and contributor must follow the agreed architecture; deviations require an approved ADR.
+- Updated README and this handoff to point future AI sessions to the mandatory architecture instructions.
 
 PR #1: https://github.com/fsoeltonicode/quran_first/pull/1  
 Merge commit: `e6c8641b15063a909edfbd2d790b8d03baf390c2`  
@@ -118,21 +138,21 @@ The overlay is a **best-effort screen-level barrier**, not OS package suspension
 
 Read these before implementation:
 
-1. `README.md` — product summary and current delivery status.
-2. `docs/01-product-vision.md`
-3. `docs/02-user-flow.md`
-4. `docs/03-product-requirements.md`
-5. `docs/04-android-first-platform-assessment.md`
-6. `docs/05-technical-architecture.md`
-7. `docs/06-quran-data-progress-specification.md`
-8. `docs/07-ai-recitation-verification-specification.md`
-9. `docs/08-ui-ux-specification.md`
-10. `docs/09-data-privacy-specification.md`
-11. `docs/10-testing-release-plan.md`
-12. `docs/DECISION-REGISTER.md` — single source of truth for open decisions.
-13. `docs/PROTOTYPE-ANDROID-FEASIBILITY.md` — Android experiment plan.
-14. `docs/PROTOTYPE-AI-VERIFICATION.md` — AI evaluation plan.
-15. `docs/RESEARCH-REFERENCES.md` — official Android, Play, LPMQ, evaluation, and legal references.
+1. `AGENTS.md` — mandatory instructions for every AI agent/contributor.\n2. `README.md` — product summary and current delivery status.
+3. `docs/05-technical-architecture.md` — normative architecture source; mandatory conformance.\n4. `docs/01-product-vision.md`
+5. `docs/02-user-flow.md`
+6. `docs/03-product-requirements.md`
+7. `docs/04-android-first-platform-assessment.md`
+8. `docs/05-technical-architecture.md`
+9. `docs/06-quran-data-progress-specification.md`
+10. `docs/07-ai-recitation-verification-specification.md`
+11. `docs/08-ui-ux-specification.md`
+12. `docs/09-data-privacy-specification.md`
+13. `docs/10-testing-release-plan.md`
+14. `docs/DECISION-REGISTER.md` — single source of truth for open decisions.
+15. `docs/PROTOTYPE-ANDROID-FEASIBILITY.md` — Android experiment plan.
+16. `docs/PROTOTYPE-AI-VERIFICATION.md` — AI evaluation plan.
+17. `docs/RESEARCH-REFERENCES.md` — official Android, Play, LPMQ, evaluation, and legal references.
 
 Do not silently override a product requirement or close a Decision Register item without its stated evidence and owner decision.
 
@@ -224,7 +244,7 @@ AI prototype done criteria:
 
 ## 8. First actions when resuming
 
-1. Read this file and `README.md`.
+1. Read `AGENTS.md`, `README.md`, `docs/05-technical-architecture.md`, `docs/DECISION-REGISTER.md`, and this file.
 2. Verify the live GitHub state; do not assume branch refs are unchanged.
 3. Confirm whether `docs/audit-remediation-prototype-plan` has been deleted. If not, it is safe to remove because PR #1 is merged; use a supported branch-delete operation or give the user the GitHub UI steps.
 4. Sync both feature branches with the latest `main` without discarding work.
