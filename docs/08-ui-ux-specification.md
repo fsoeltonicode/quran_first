@@ -283,7 +283,7 @@ The passage-selection screen should provide three clear methods:
 2. **Halaman:** select starting and ending page, only when a verified MSI Usmani page map is installed and authorized.
 3. **Lanjutkan urutan:** continue the optional sequential journey or start it from the beginning when no saved cursor exists.
 
-A separate continuation suggestion may also be offered based on the last successfully verified activity of that same type.
+Keep two concepts distinct for each activity type: (1) continuing from the last successfully verified passage of that activity type, and (2) continuing the optional sequential Quran journey from its own saved cursor. The Beranda cards "Lanjutkan Tilawah" and "Lanjutkan Hafalan" refer to the last verified passage; the separate "Lanjutkan urutan" option uses the sequential-journey cursor. Do not infer one position from the other.
 
 The app must always allow the user to choose another passage manually.
 
@@ -321,8 +321,9 @@ The user may choose to follow an ordered journey from the beginning to the end o
 
 The screen should show:
 
-- the saved sequential position, if available;
+- the saved sequential-journey cursor, if available;
 - the suggested next passage, once the journey chunking rule is approved;
+- the last successfully verified passage for the current activity type, shown separately from the ordered-journey suggestion;
 - an option to start from the beginning when no cursor exists; and
 - an option to choose a different passage manually.
 
