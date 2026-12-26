@@ -136,23 +136,24 @@ The overlay is a **best-effort screen-level barrier**, not OS package suspension
 
 ## 4. Source-of-truth documents
 
-Read these before implementation:
+Read these before implementation, in this order:
 
-1. `AGENTS.md` — mandatory instructions for every AI agent/contributor.\n2. `README.md` — product summary and current delivery status.
-3. `docs/05-technical-architecture.md` — normative architecture source; mandatory conformance.\n4. `docs/01-product-vision.md`
+1. `AGENTS.md` — mandatory instructions for every AI agent/contributor.
+2. `README.md` — product summary and current delivery status.
+3. `docs/05-technical-architecture.md` — normative architecture source; mandatory conformance.
+4. `docs/01-product-vision.md`
 5. `docs/02-user-flow.md`
 6. `docs/03-product-requirements.md`
 7. `docs/04-android-first-platform-assessment.md`
-8. `docs/05-technical-architecture.md`
-9. `docs/06-quran-data-progress-specification.md`
-10. `docs/07-ai-recitation-verification-specification.md`
-11. `docs/08-ui-ux-specification.md`
-12. `docs/09-data-privacy-specification.md`
-13. `docs/10-testing-release-plan.md`
-14. `docs/DECISION-REGISTER.md` — single source of truth for open decisions.
-15. `docs/PROTOTYPE-ANDROID-FEASIBILITY.md` — Android experiment plan.
-16. `docs/PROTOTYPE-AI-VERIFICATION.md` — AI evaluation plan.
-17. `docs/RESEARCH-REFERENCES.md` — official Android, Play, LPMQ, evaluation, and legal references.
+8. `docs/06-quran-data-progress-specification.md`
+9. `docs/07-ai-recitation-verification-specification.md`
+10. `docs/08-ui-ux-specification.md`
+11. `docs/09-data-privacy-specification.md`
+12. `docs/10-testing-release-plan.md`
+13. `docs/DECISION-REGISTER.md` — single source of truth for open decisions.
+14. `docs/PROTOTYPE-ANDROID-FEASIBILITY.md` — Android experiment plan.
+15. `docs/PROTOTYPE-AI-VERIFICATION.md` — AI evaluation plan.
+16. `docs/RESEARCH-REFERENCES.md` — external sources and research provenance.
 
 Do not silently override a product requirement or close a Decision Register item without its stated evidence and owner decision.
 
