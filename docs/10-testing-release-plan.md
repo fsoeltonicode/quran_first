@@ -19,8 +19,8 @@ The primary purpose of testing is to protect the user's Quran activity, privacy,
 The following principles are mandatory across all test levels:
 
 1. **Never unlock on uncertainty.** Only a valid, qualified result may initiate the access-release flow. An uncertain, cancelled, incomplete, unavailable, or technical-failure result must not unlock selected apps or advance verified progress.
-2. **Keep verification and focus state separate.** A qualified Quran activity does not prove that the overlay has been hidden or that the selected app is usable.
-3. **Enforce the timer invariant.** The temporary-access timer starts only after the platform adapter confirms that the overlay is hidden and the selected app is usable.
+2. **Keep verification and focus state separate.** A qualified Quran activity does not prove that access has been released.
+3. **Enforce the timer invariant.** If a selected app is foregrounded and covered, the timer starts only after overlay removal is confirmed and documented best-available app-state checks pass. If no selected app is foregrounded, the timer starts only after the controller confirms no overlay is attached or scheduled while temporary access is active. These are app-level signals, not an Android attestation of every possible target-app interaction.
 4. **Tell the truth about Android behavior.** A permission grant or overlay request is not proof that an app is covered. The app must display pending, failed, limited, or unknown states honestly.
 5. **Treat Blocking Overlay as best-effort.** Test expected supported paths and known limitations. Do not test or advertise it as an unbypassable device lock.
 6. **Protect recitation audio.** Capture and inference must remain on-device. Test the exact release build and all bundled libraries for unexpected network transmission.
