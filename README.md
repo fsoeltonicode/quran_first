@@ -58,6 +58,12 @@ Exact metrics and report presentation remain open decisions.
 | [AI Verification Prototype](docs/PROTOTYPE-AI-VERIFICATION.md) | Local model comparison, dataset governance, evaluation and false-qualified risk | Prototype specification |
 | [Research References](docs/RESEARCH-REFERENCES.md) | Best-practice sources and how they inform the product | Research record |
 
+## Audit and source references
+
+The complete documentation set, decision register, prototype specifications and external best-practice sources are linked above. See [Research References](docs/RESEARCH-REFERENCES.md) for the official Android, Google Play, LPMQ, AI evaluation and Indonesian privacy-law sources used in this revision.
+
+The audit remediations are maintained on the draft branch until the pull request is reviewed. No Android or AI production source code has been added, and no prototype result is represented as passing.
+
 ## Delivery status
 
 - Repository currently contains product/design documentation and prototype plans. It does not yet contain an Android application source tree, runnable Android prototype, AI model package, automated tests, or CI workflow.
