@@ -130,7 +130,7 @@ Before recording, the user selects or accepts a memorization passage using the s
 2. The user submits a recitation from memory.
 3. Quran First checks the submission against the selected Quran passage and the agreed memorization qualification rules.
 4. Quran First shows the result:
-   - **Qualifies:** continue to the unlock flow.
+   - **Qualifies:** continue to the access-release flow.
    - **Does not qualify:** show the result; focus mode remains active and the overlay continues to appear over selected apps when they are detected in the foreground.
    - **Needs review / uncertain:** do not grant access automatically; show that the result is uncertain.
    - **Technical failure:** explain the technical issue and offer a supported retry or recovery path; do not treat it as a recitation error.
