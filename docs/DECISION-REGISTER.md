@@ -36,12 +36,17 @@
 | DEC-018 | Minimum OS / device hardware | Set minSdk and hardware floor separately from targetSdk. Target API must be rechecked at submission. | Android + Product | Device matrix and model performance measurements on lowest supported device. | Before implementation freeze | OPEN |
 | DEC-019 | iOS timing | Keep iOS as a later, separate feasibility assessment; do not assume Android permissions or enforcement transfer. | Product | Android decision and separate Family Controls entitlement/UX assessment. | Later platform | DEFERRED |
 | DEC-020 | MVP monetization / price | Commercial distribution intent is assumed in model rights review but the exact price/subscription model is not decided here. | Product + Business | Product-owner decision; commercial use cannot be inferred as free. | Before public store listing | OPEN |
+| DEC-021 | Architecture conformance for all AI agents and contributors | Make Document 05 the normative architecture source; require root AGENTS.md, inward dependency direction, local-only user data, and an approved ADR before any deviation or unresolved framework choice is implemented. | Product owner + Android lead | Root AGENTS.md and Document 05 updated; every implementation PR includes architecture compliance checklist. | Every implementation change | DECIDED — 27 Dec 2026 |
 
 ## Recorded product-owner direction
 
 **27 December 2026 — DEC-017 (local-data boundary):** The product owner confirms the product direction that user-generated and user-linked data must remain on the user's device. This includes recitation audio and temporary buffers, transcripts, phoneme/embedding representations, verification outcomes, Quran activity/progress history, selected-app identifiers, focus state, and usage observations. The baseline excludes cloud inference, remote analytics, crash reporting, advertising SDKs, and remote diagnostics. Any future proposal to transmit user data requires a new explicit product decision, threat-model review, and privacy/security assessment; it is not implicitly permitted by asset downloads or content updates.
 
 This records product direction only. It is **not** a legal opinion, a regulatory sign-off, or evidence that a future build has been network-audited. DEC-016 remains BLOCKED until the release-stage obligations and applicable Indonesian legal requirements are reviewed by the responsible owner.
+
+### Recorded architecture instruction
+
+**27 December 2026 — DEC-021:** The product owner directs that every AI agent and contributor must follow the architecture defined in `docs/05-technical-architecture.md`. Root `AGENTS.md` is mandatory task guidance. Architectural deviations and unresolved framework/library selections require a documented ADR and owner approval before implementation.
 
 ## Approval record template
 
