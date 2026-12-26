@@ -361,6 +361,33 @@ The following decisions are intentionally unresolved:
 
 These decisions must be made explicitly with content, licensing, product, verification, and privacy evidence. Do not fill them by assumption.
 
+
+## 11A. Content acquisition and validation gates
+
+Do not begin production integration from public-page descriptions alone. Obtain written provider confirmation from LPMQ covering:
+- API access and commercial application use;
+- fees or explicit no-fee terms;
+- local caching and offline use;
+- redistribution/bundling, attribution and update rights;
+- permitted request volume and token lifecycle;
+- availability, rights and versioning of the exact MSI Usmani page-to-ayah map.
+
+Do not call undocumented endpoints, scrape pages to reconstruct page mappings, or substitute a third-party mushaf layout. If a verified authorized page map is unavailable, keep page selection disabled and explain why. Surah/ayah selection may proceed only with the approved content source/version.
+
+For every imported package, keep a manifest with provider, edition, script, recitation tradition, content version, retrieval date, checksum, license/terms and attribution. Validate canonical identifiers, exact text integrity, surah ordering, duplicate/missing ayat, page boundary references, and compatibility with the verifier reference. A content update must be reviewed as a new immutable edition; historical activity records retain the edition/version originally used.
+
+## 11B. Journey and progress decision dependencies
+
+Document 03 must define, before implementation:
+- the sequential chunk unit and how it resolves to a contiguous canonical passage;
+- what happens when a user manually selects an out-of-order passage;
+- whether journey completion means full verified coverage, how gaps/repeats are handled, and whether a cursor advances by the next unverified canonical passage;
+- progress units separately for tilawah and memorization;
+- local day/week boundary, week-start, and timezone-change grouping rule.
+
+Until these are approved, store both the last-qualified passage and optional sequential cursor separately, but do not fabricate a percentage, streak, khatam completion, or next sequential passage.
+
+
 ## 12. Relationship to following documents
 
 - **Document 7 — AI Recitation Verification Specification:** defines local audio handling, verifier outcomes, qualification policy, retries, uncertainty, and the relationship between Quran reference content and model evaluation.
