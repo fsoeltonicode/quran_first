@@ -25,7 +25,7 @@ The main journey has three connected parts:
 4. The user chooses which apps Quran First should restrict.
 5. The user chooses the temporary access duration that will apply after a Quran task qualifies.
 6. Quran First shows the selected apps and the configured duration.
-7. Focus control is ready. While a Quran task is pending, Quran First attempts to show a blocking overlay whenever a selected app is detected in the foreground. This is a best-effort screen-level barrier, not operating-system suspension of the selected app.
+7. Setup is complete when the required capabilities have been checked. While a Quran task is pending, Quran First attempts to show a Blocking Overlay whenever a selected app is detected in the foreground. Setup completion does not guarantee that the overlay is currently visible or that every launch path is covered. This is a best-effort screen-level barrier, not operating-system suspension of the selected app.
 
 **Important:** The duration configured here is the time the user gets to access selected apps after a successful Quran task. It is not a countdown for how long the apps remain locked.
 
@@ -117,7 +117,7 @@ For Android, do not finalize the permission flow or restriction mechanism until 
    - **Does not qualify:** show the result; focus mode remains active and the overlay continues to appear over selected apps when they are detected in the foreground.
    - **Needs review / uncertain:** do not grant access automatically; show that the result is uncertain.
 
-The exact recitation task setup—such as whether the user chooses a surah, ayah range, or another target—is still an open product decision.
+Before recording, the user selects or accepts a continuation passage using the rules in Document 6: a surah/ayah range, an authorized page range when a verified MSI Usmani page map is installed, or the optional sequential journey. Free passage selection remains available.
 
 ## 6. Memorization submission flow
 
@@ -129,14 +129,15 @@ The exact recitation task setup—such as whether the user chooses a surah, ayah
    - **Does not qualify:** show the result; focus mode remains active and the overlay continues to appear over selected apps when they are detected in the foreground.
    - **Needs review / uncertain:** do not grant access automatically; show that the result is uncertain.
 
-The exact memorization workflow—including how the passage is selected and how much assistance or feedback is shown—is still an open product decision.
+The user selects or accepts a memorization passage using the same passage-reference rules in Document 6. Whether the selected text is hidden during the attempt, revealed after submission, or offered as a study aid remains open in Document 8.
 
 ## 7. Unlock, timer, and re-lock flow
 
 1. A Quran activity receives a qualifying verification result.
-2. Quran First records the verified activity and hides its blocking overlay.
-3. Quran First checks that the overlay is no longer covering the selected app and that the user can interact with that app normally.
-4. **Only after the overlay is hidden and access is available does the configured timer start.**
+2. Quran First records the qualified activity and requests release of the focus restriction. If a selected app is currently covered, it requests that the Blocking Overlay be hidden. If no selected app is currently in the foreground, there may be no overlay to remove; the controller must still establish that the temporary-access state has been applied.
+3. If a selected app is in the foreground, Quran First verifies the overlay-removal operation and uses the documented best-available foreground/window signals to determine that no Quran First overlay remains over that app. These signals are not an Android guarantee that every interaction path will work.
+4. If no selected app is in the foreground, the controller verifies that no Blocking Overlay is attached or scheduled to cover an app while the temporary-access state is active.
+5. **Only after the applicable release condition is established does the configured timer start.** If the condition remains unknown or failed, the Quran activity stays qualified but the timer is not shown as active.
 5. The user may use the selected apps while the timer is active.
 6. When the configured duration expires, Quran First changes the focus state back to pending.
 7. If a selected app is currently in the foreground, Quran First attempts to show the overlay again. If no selected app is open, it attempts to show the overlay the next time a selected app is detected in the foreground.
@@ -192,8 +193,7 @@ The following details remain open and must not be assumed:
 - how direct notification actions that do not open the target app are handled or explained;
 - what happens if Usage Access or Display over other apps permission is revoked;
 - app selection behavior and package-visibility restrictions;
-- when and how the user chooses a tilawah passage;
-- when and how the user chooses a memorization passage;
+- the sequential-journey chunk size and how manually selected passages affect its cursor;
 - exact qualification thresholds for tilawah and memorization;
 - how many retries are allowed and whether partial attempts are saved;
 - what happens if unlock or re-lock cannot be confirmed;
