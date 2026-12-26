@@ -59,6 +59,34 @@ Permission UX requirements:
 
 The exact permission inventory is intentionally not listed yet. It must be derived from the selected platform and the actual app-restriction implementation. Android runtime permissions, Android special app access, and iOS Screen Time authorization have different system flows; they must not be presented as if one generic permission procedure applies to all platforms.
 
+### Permission experience as a platform-selection criterion
+
+The first-release platform must be evaluated not only for whether it can restrict apps, but also for how much permission friction it creates for an ordinary user.
+
+The platform evaluation must compare:
+
+- whether app selection can use a native system picker;
+- how many separate system prompts or Settings visits are required;
+- whether Quran First can open the most specific supported system page;
+- whether permission status can be checked reliably when the user returns;
+- whether the chosen APIs require special entitlements, declarations, or store approval; and
+- how the experience behaves when a user declines, revokes, or cannot grant a permission.
+
+Early research signals—not a platform decision:
+
+- **iOS:** Apple's Family Controls framework includes a system-provided app and website picker. Distribution requires the Family Controls entitlement to be requested and approved by Apple. This may offer a more coherent selection and authorization experience, but entitlement approval is a release dependency.
+- **Android:** Runtime permissions can be requested in context, while special app access requires a user-controlled Settings flow. Android also filters visibility of installed apps by default. Broad visibility through `QUERY_ALL_PACKAGES` is restricted by Google Play policy, so the implementation must first test whether scoped app visibility is sufficient and must not assume broad access will be approved.
+
+Official references:
+- [Android runtime permission guidance](https://developer.android.com/training/permissions/requesting)
+- [Android special permission guidance](https://developer.android.com/training/permissions/requesting-special)
+- [Android package visibility](https://developer.android.com/training/package-visibility)
+- [Google Play QUERY_ALL_PACKAGES policy](https://support.google.com/googleplay/android-developer/answer/10158779)
+- [Apple FamilyActivityPicker](https://developer.apple.com/documentation/familycontrols/familyactivitypicker)
+- [Apple Family Controls entitlement](https://developer.apple.com/documentation/familycontrols/requesting-the-family-controls-entitlement)
+
+Do not conclude that one platform is easier until a small permission-flow prototype has tested the actual setup journey on current supported devices.
+
 
 ## 4. Everyday use
 
