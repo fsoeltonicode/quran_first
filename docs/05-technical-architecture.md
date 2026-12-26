@@ -88,7 +88,7 @@ This layer owns the application sequence. It does not implement Android overlay 
 
 ### 5.3 Focus session controller
 
-Owns the focus-control state machine and is the only application component that makes focus-session decisions. It coordinates selected apps, foreground-app observations, capability status, overlay show/hide requests and results, access-grant state, timer expiry, and lifecycle recovery.
+Owns the focus-control state machine and is the only application component that makes focus-session decisions. It coordinates selected apps, foreground-app observations, capability status, overlay show/hide requests and results, access-grant state, timer expiry, and lifecycle recovery. Overlay show/hide and access-grant transitions must be idempotent: each transition should have a stable operation identifier and persisted intent so process recreation cannot create duplicate grants, reset a deadline, or leave an untracked overlay operation. If a process stops between a platform side effect and persistence of its confirmation, recovery must reconcile actual overlay/capability state before continuing. If the state cannot be established, move to limited/unknown and do not issue a fresh full-duration grant automatically.
 
 Proposed logical states:
 
@@ -197,8 +197,8 @@ The local store is the source of truth for the initial on-device experience. The
 7. The focus controller requests that the overlay be hidden.
 8. The controller establishes the applicable access-release condition: if a selected app is foregrounded, confirm overlay removal and the documented best-available app-state checks; if none is foregrounded, confirm that no overlay is attached or scheduled in the temporary-access state.
 9. Only after that condition is established does the controller persist the access grant/deadline and start the timer.
-9. At expiry, it attempts to restore the overlay over a selected app that is already foreground or the next time one is detected.
-10. It records whether restoration was confirmed, failed, or remains unknown.
+10. At expiry, it attempts to restore the overlay over a selected app that is already foreground or the next time one is detected.
+11. It records whether restoration was confirmed, failed, or remains unknown.
 
 ### 6.2 Quran activity and progress
 
@@ -264,7 +264,7 @@ No contract should expose raw Android framework objects to the domain layer. Pla
 | Foreground detection is delayed or missed | Record the limitation; do not report an overlay as shown unless confirmed. |
 | Overlay display or hiding fails | Preserve truthful state; do not start the timer until the release condition is confirmed. |
 | Verification is uncertain or fails technically | Do not grant temporary access based on that result; retain enough task state for an approved retry/recovery flow. |
-| Process stops or device restarts | Reconcile persisted focus state, permissions, deadlines, and foreground observations when execution resumes. Exact reboot semantics remain open. |
+| Process stops or device restarts | Reconcile persisted operation intent, focus state, permissions, deadlines, overlay state, and foreground observations when execution resumes. Transitions must be idempotent; if the state of a side effect is unknown, do not create a new full-duration grant or claim a successful re-lock. Exact reboot and uncertain-transition recovery behavior remain open. |
 | Timer callback is delayed | Reconcile against the persisted deadline on relevant lifecycle and foreground events; do not silently extend access because a callback ran late. |
 | Quran reference data is unavailable | Do not verify against an unknown or mismatched reference; show an unavailable state. |
 | Local model or audio pipeline is unavailable | Report technical failure; never convert it into successful verification. |
