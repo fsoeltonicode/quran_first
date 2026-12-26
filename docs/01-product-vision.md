@@ -34,9 +34,9 @@ Progress visibility supports the Quran habit; it must not become a separate, com
 3. **Apply focus restriction.** While a Quran task is pending, Quran First attempts to display a touch-consuming Blocking Overlay when a selected app is detected in the foreground. The selected app itself is not suspended, and detection/display may be delayed or unavailable on some devices.
 4. **Complete a Quran task.** The user performs tilawah or submits a memorization recitation.
 5. **Verify the task.** Quran First evaluates whether the submitted activity meets the qualification rules. AI may assist with Quran-content and recitation checking.
-6. **Unlock selected apps.** If the task qualifies, Quran First asks the operating system to make the selected apps available.
+6. **Release the focus restriction.** If the task qualifies, Quran First asks its focus controller to release the Blocking Overlay and enter temporary-access state. This is not an operating-system unlock or package suspension.
 7. **Start the access timer.** The configured duration begins only after the focus controller has confirmed the overlay-release condition using the approved platform signals. It does not count down while the user is completing the Quran task or while access release remains unconfirmed.
-8. **Lock again.** When the access duration expires, Quran First attempts to restrict the selected apps again.
+8. **Restore focus restriction.** When the access duration expires, Quran First attempts to show the Blocking Overlay over a selected app that is already foreground or at its next detected opening.
 9. **Record progress.** The Quran activity and its outcome are saved to the user's activity history and reflected in progress summaries.
 
 ### Important timing rule
@@ -81,12 +81,13 @@ The initial product should support the capabilities needed for focus control and
 - attempting the best-effort Blocking Overlay over selected apps detected in the foreground while a Quran task is pending;
 - completing tilawah or memorization submission;
 - evaluating whether the Quran task qualifies;
-- unlocking selected apps after qualification;
-- starting the timer when unlock takes effect; and
-- automatically attempting to re-lock selected apps when the timer expires.
+- releasing the focus restriction after qualification, subject to the applicable access-release condition;
+- starting the timer only after that condition is established; and
+- attempting to restore the Blocking Overlay after the timer expires.
 
 **Progress visibility**
-- recording completed Quran activities;
+- recording Quran activity attempts and their outcomes;
+- deriving verified progress only from qualifying activities;
 - viewing dated activity history and verification outcomes; and
 - viewing simple daily and weekly progress summaries.
 
@@ -121,7 +122,7 @@ Setting up Quran First must not feel like a technical chore. The app should requ
 
 ### Quran task before temporary access
 
-Selected apps remain restricted until the required Quran task qualifies under the agreed verification rules.
+While a Quran task is pending, Quran First attempts to display the Blocking Overlay when a selected app is detected in the foreground. This does not suspend the selected app, and overlay coverage may be delayed or unavailable on some Android paths or devices.
 
 ### Progress should be understandable
 
@@ -129,7 +130,7 @@ Show users what they actually completed. Keep tilawah and memorization records d
 
 ### Separate responsibilities
 
-AI assists with Quran verification. The app-lock controller handles platform restrictions, unlock requests, timing, and re-lock requests. Progress records reflect activity and verification results; they do not control the lock unless an explicit product rule says so.
+AI assists with Quran verification. The focus controller handles capability state, Blocking Overlay requests, access-release conditions, timing, and re-lock attempts. Progress records reflect Quran activity and verification results; overlay operations do not create Quran completion records.
 
 ### Honest platform behavior
 
