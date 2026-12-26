@@ -53,10 +53,6 @@ References:
 - [UsageStatsManager API](https://developer.android.com/reference/android/app/usage/UsageStatsManager)
 - [Android special permission guidance](https://developer.android.com/training/permissions/requesting-special)
 
-References:
-- [UsageStatsManager API](https://developer.android.com/reference/android/app/usage/UsageStatsManager)
-- [Android special permission guidance](https://developer.android.com/training/permissions/requesting-special)
-
 ### 3.3 Suspending other packages
 
 Android's `DevicePolicyManager.setPackagesSuspended()` can suspend packages, but the API is limited to a device owner, profile owner, or an appropriately delegated package-access role.
@@ -130,7 +126,7 @@ Quran First must not assume that a background process can run forever or that a 
 
 The prototype must test what happens when Quran First is backgrounded, the screen is turned off, the process is stopped, the device restarts, or battery-management rules affect the app. It must also validate which foreground-service type, if any, is appropriate for the actual implementation.
 
-The access timer begins only after the overlay has been successfully hidden and selected apps are available for normal interaction. When time expires, the app must update the focus state and attempt to show the overlay on a currently foreground selected app, or on its next detected opening. The implementation must restore the correct state after app resume, process restart, device restart, or permission change.
+The access timer begins only after the applicable access-release condition is established. If a selected app is foregrounded and covered, the overlay-removal operation and documented best-available foreground/window checks must pass; Android does not provide an app-level guarantee that every possible interaction with another app is usable. If no selected app is foregrounded, the controller must confirm that no Blocking Overlay is attached or scheduled while temporary access is active. If the condition is failed or unknown, the timer must not be shown as active. When time expires, the app must update the focus state and attempt to show the overlay on a currently foreground selected app, or on its next detected opening. The implementation must restore the correct state after app resume, process restart, device restart, or permission change.
 
 Do not request exact-alarm access unless the final user-facing behavior genuinely requires it and the applicable Android version and policy conditions are satisfied.
 
@@ -138,9 +134,6 @@ References:
 - [Foreground service overview](https://developer.android.com/develop/background-work/services/fgs)
 - [Restrictions on starting foreground services from the background](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start)
 - [Android background task overview](https://developer.android.com/develop/background-work/background-tasks)
-
-References:
-- [Android background tasks overview](https://developer.android.com/develop/background-work/background-tasks)
 - [Android exact-alarm permission changes](https://developer.android.com/about/versions/14/changes/schedule-exact-alarms)
 - [Android schedule alarms guidance](https://developer.android.com/develop/background-work/services/alarms)
 
@@ -159,7 +152,7 @@ The setup experience must:
 7. Avoid bundling unrelated permissions into one initial request.
 8. Never imply that a permission has been granted or that app restriction is active until the state has been verified.
 
-The exact permission checklist must be derived from the selected, policy-reviewed implementation. It is intentionally not prescribed here.
+`SYSTEM_ALERT_WINDOW` is an Android special permission and is treated as a restricted permission under Google Play's sensitive-information policy. The app must use a clear, in-context explanation, direct the user to system Settings, respect denial without manipulation, and keep unaffected Quran features available. Usage Access and any data read through it must also be treated as sensitive: use it only for the selected-app focus function, minimize observations, and do not retain app-usage history. The exact permission checklist must be derived from the selected, policy-reviewed implementation. It is intentionally not prescribed here.
 
 ## 5. Platform-specific risks to prove
 
@@ -193,7 +186,8 @@ The first prototype should be deliberately small. It should answer the highest-r
 - When a selected app becomes foreground during a pending task, show a full-screen, touch-consuming overlay with no in-overlay dismiss or skip control.
 - Test whether the overlay appears quickly enough and record any delay or momentary exposure of the target app.
 - Test touch behavior: taps must not reach the covered app, while Android navigation and critical system controls remain available.
-- Simulate a qualifying Quran task, hide the overlay, and confirm the timer starts only after the selected app is available.
+- Simulate a qualifying Quran task while a selected app is foregrounded; verify overlay removal and the documented app-state proxy before starting the timer.
+- Simulate a qualifying Quran task while no selected app is foregrounded; verify that no overlay is attached or scheduled in the temporary-access state before starting the timer.
 - Let the timer expire while a selected app is already open; confirm the overlay returns without requiring the user to relaunch the app.
 - Also confirm that the overlay appears on the next detected opening of a selected app.
 - Test a notification action that opens the selected app and document that inline notification actions that do not open the app are outside the overlay's guaranteed coverage.
@@ -210,7 +204,7 @@ Android remains the prioritized platform only if the following gates can be pass
 - **Gate A — Consumer setup:** An adult using their own personal device can complete setup through a clear, reasonable, user-controlled permission flow.
 - **Gate B — App selection:** The user can select the intended apps without depending on an unapproved or unjustified broad app-inventory permission.
 - **Gate C — Blocking Overlay behavior:** The prototype reliably detects the agreed selected-app launch paths and displays a touch-consuming overlay over the selected app during a pending task. The overlay has no in-app dismiss or skip control, but system navigation and user control of Android remain available.
-- **Gate D — Unlock and re-lock:** A qualifying task hides the overlay, the access timer begins only after the selected app is available, and timer expiry restores the overlay on a currently open selected app or at the next detected opening. Delays and unsupported entry paths are documented.
+- **Gate D — Unlock and re-lock:** A qualifying task establishes the documented access-release condition (overlay removal plus best-available app-state checks when a selected app is foregrounded, or no attached/scheduled overlay when none is foregrounded). Only then does the timer begin, and timer expiry restores the overlay on a currently open selected app or at the next detected opening. Delays and unsupported entry paths are documented.
 - **Gate E — Reliability:** The core experience survives the agreed background, restart, permission-revocation, and device-compatibility tests to an explicitly approved level.
 - **Gate F — Distribution and privacy:** The selected capabilities have a credible path to distribution and satisfy the relevant permission, disclosure, consent, and data-handling requirements.
 
