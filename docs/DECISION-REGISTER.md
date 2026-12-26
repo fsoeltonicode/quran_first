@@ -1,7 +1,7 @@
 # Quran First — Decision Register
 
 **Baseline date:** 27 December 2026  
-**Status:** Working register for product-owner decision; recommendations are not approval until owner and evidence are recorded.  
+**Status:** Working register for product-owner decision; recommendations are not approval until owner and evidence are recorded. Product-owner intent for fully local user-data handling is recorded under DEC-017.  
 **Rule:** An unresolved item remains OPEN. Do not implement a preferred option as if it were approved.
 
 ## Decision states
@@ -36,6 +36,12 @@
 | DEC-018 | Minimum OS / device hardware | Set minSdk and hardware floor separately from targetSdk. Target API must be rechecked at submission. | Android + Product | Device matrix and model performance measurements on lowest supported device. | Before implementation freeze | OPEN |
 | DEC-019 | iOS timing | Keep iOS as a later, separate feasibility assessment; do not assume Android permissions or enforcement transfer. | Product | Android decision and separate Family Controls entitlement/UX assessment. | Later platform | DEFERRED |
 | DEC-020 | MVP monetization / price | Commercial distribution intent is assumed in model rights review but the exact price/subscription model is not decided here. | Product + Business | Product-owner decision; commercial use cannot be inferred as free. | Before public store listing | OPEN |
+
+## Recorded product-owner direction
+
+**27 December 2026 — DEC-017 (local-data boundary):** The product owner confirms the product direction that user-generated and user-linked data must remain on the user's device. This includes recitation audio and temporary buffers, transcripts, phoneme/embedding representations, verification outcomes, Quran activity/progress history, selected-app identifiers, focus state, and usage observations. The baseline excludes cloud inference, remote analytics, crash reporting, advertising SDKs, and remote diagnostics. Any future proposal to transmit user data requires a new explicit product decision, threat-model review, and privacy/security assessment; it is not implicitly permitted by asset downloads or content updates.
+
+This records product direction only. It is **not** a legal opinion, a regulatory sign-off, or evidence that a future build has been network-audited. DEC-016 remains BLOCKED until the release-stage obligations and applicable Indonesian legal requirements are reviewed by the responsible owner.
 
 ## Approval record template
 
