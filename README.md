@@ -58,6 +58,15 @@ Exact metrics and report presentation remain open decisions.
 | [AI Verification Prototype](docs/PROTOTYPE-AI-VERIFICATION.md) | Local model comparison, dataset governance, evaluation and false-qualified risk | Prototype specification |
 | [Research References](docs/RESEARCH-REFERENCES.md) | Best-practice sources and how they inform the product | Research record |
 
+## Architecture decision proposals
+
+- [ADR-0001 — Jetpack Compose + Material 3](docs/adr/0001-ui-framework-jetpack-compose.md)
+- [ADR-0002 — Room + DataStore](docs/adr/0002-local-persistence-room-datastore.md)
+- [ADR-0003 — Manual constructor injection first](docs/adr/0003-dependency-injection-manual-constructor.md)
+- [ADR-0004 — sherpa-onnx / ONNX Runtime evaluation path](docs/adr/0004-on-device-ai-runtime-sherpa-onnx.md)
+
+All four are **PROPOSED**, not yet approved for production adoption. See each ADR for validation gates.
+
 ## Instructions for AI agents and contributors
 
 - Read the repository-root [AGENTS.md](AGENTS.md) before performing any task.
