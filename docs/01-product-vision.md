@@ -5,17 +5,29 @@
 
 ## 1. The problem
 
-People may want to reduce time spent in selected distracting apps, but a generic time limit does not connect that access to a meaningful personal priority.
+People may want to reduce time spent in selected distracting apps, but a generic time limit does not connect that access to a meaningful personal priority. At the same time, completing Quran activities is more motivating when users can see their consistency and progress over time.
 
-Quran First makes access to apps chosen by the user conditional on completing a Quran activity first.
+Quran First connects these needs: access to apps chosen by the user is conditional on completing a Quran activity, and completed activities contribute to a simple personal progress record.
 
 ## 2. Product vision
 
-Help adults build a consistent Quran habit by temporarily restricting access to apps they choose, then granting a user-configured period of access after a Quran task has been completed and verified.
+Help adults build a consistent Quran habit by temporarily restricting access to apps they choose, granting a user-configured period of access after a Quran task has been completed and verified, and showing users a clear record of their Quran activities and progress.
 
-The product should feel like one clear, repeatable loop—not a complex productivity platform.
+The product should feel like one understandable habit-building experience—not a complex productivity or analytics platform.
 
-## 3. The core product loop
+## 3. The two product pillars
+
+### A. Focus control
+
+Quran First lets users choose distracting apps, keep those apps restricted while a Quran task is pending, and grant temporary access after the task qualifies.
+
+### B. Progress visibility
+
+Quran First records completed Quran activities and presents a simple view of the user's tilawah and memorization activity over time. Users should be able to understand what they have completed and how consistently they are practicing.
+
+Progress visibility supports the Quran habit; it must not become a separate, complicated social or competition system.
+
+## 4. The core product loop
 
 1. **Choose apps.** The user selects the apps that Quran First should restrict.
 2. **Set access duration.** The user chooses how long the selected apps may be used after a successful Quran task.
@@ -25,6 +37,7 @@ The product should feel like one clear, repeatable loop—not a complex producti
 6. **Unlock selected apps.** If the task qualifies, Quran First asks the operating system to make the selected apps available.
 7. **Start the access timer.** The configured duration begins when the unlock actually takes effect—not when the user starts reciting or submits audio.
 8. **Lock again.** When the access duration expires, Quran First attempts to restrict the selected apps again.
+9. **Record progress.** The Quran activity and its outcome are saved to the user's activity history and reflected in progress summaries.
 
 ### Important timing rule
 
@@ -32,21 +45,37 @@ The configured duration is **temporary access time after successful verification
 
 For example, if the user chooses 30 seconds, the 30-second timer starts when the selected apps become available. It does not count down while the user is still completing the Quran task.
 
-## 4. Intended users
+## 5. Progress and reporting
+
+Progress and reporting are part of the product vision, not an unrelated add-on.
+
+The initial experience should include:
+
+- **Activity history:** a dated record of completed tilawah and memorization activities, including the activity type and verification outcome.
+- **Progress overview:** a simple summary that helps the user see completed Quran activities over a selected period.
+- **Daily and weekly reports:** a readable summary of activity and consistency for the day and week.
+
+The first version should prioritize accurate, understandable records over elaborate charts, scores, or analytics. A report must distinguish an activity that was attempted from one that was successfully verified.
+
+Exact progress metrics—such as how to measure quantity, duration, consistency, or memorization progress—must be decided in the requirements document after the task types and verification rules are defined. Do not invent a single score that mixes tilawah and memorization.
+
+## 6. Intended users
 
 The initial audience is adults who:
 
 - use their own personal devices;
 - want to reduce access to apps that distract them;
-- want Quran recitation or memorization to be part of their daily routine; and
+- want Quran recitation or memorization to be part of their daily routine;
+- want to review their Quran activity and consistency; and
 - are willing to grant the operating-system permissions needed for app restriction.
 
 The first release platform is still an open decision. Having an Android test device does not, by itself, make Android the selected launch platform.
 
-## 5. Initial product scope
+## 7. Initial product scope
 
-The initial product should support only the capabilities needed for the core loop:
+The initial product should support the capabilities needed for focus control and basic progress visibility:
 
+**Focus control**
 - selecting apps to restrict;
 - configuring the temporary access duration;
 - keeping selected apps restricted while a Quran task is pending;
@@ -56,9 +85,14 @@ The initial product should support only the capabilities needed for the core loo
 - starting the timer when unlock takes effect; and
 - automatically attempting to re-lock selected apps when the timer expires.
 
-## 6. Product boundaries
+**Progress visibility**
+- recording completed Quran activities;
+- viewing dated activity history and verification outcomes; and
+- viewing simple daily and weekly progress summaries.
 
-Quran First is not intended to become a general-purpose device-management or productivity suite.
+## 8. Product boundaries
+
+Quran First is not intended to become a general-purpose device-management, social, or business analytics platform.
 
 The following are outside the initial product scope unless explicitly approved later:
 
@@ -67,14 +101,15 @@ The following are outside the initial product scope unless explicitly approved l
 - claiming that app blocking is impossible to bypass;
 - social feeds, public leaderboards, or community competitions;
 - complex reward economies, points, or monetization mechanics;
+- advanced analytics or elaborate scoring systems;
 - cloud-based audio inference or uploading Quran recordings for verification; and
 - unrelated device-monitoring features.
 
-## 7. Product principles
+## 9. Product principles
 
 ### Simple before extensive
 
-Every feature must support the core loop. Do not add layers of configuration or infrastructure without a demonstrated need.
+Every feature must support the focus-control loop or help users understand their Quran activity. Do not add layers of configuration or infrastructure without a demonstrated need.
 
 ### User-controlled restrictions
 
@@ -84,9 +119,13 @@ The user chooses which apps to restrict and the temporary access duration.
 
 Selected apps remain restricted until the required Quran task qualifies under the agreed verification rules.
 
+### Progress should be understandable
+
+Show users what they actually completed. Keep tilawah and memorization records distinct when their units or success criteria differ.
+
 ### Separate responsibilities
 
-AI assists with Quran verification. The app-lock controller handles platform restrictions, unlock requests, timing, and re-lock requests. A verification result alone must not be treated as proof that the operating system has successfully unlocked the apps.
+AI assists with Quran verification. The app-lock controller handles platform restrictions, unlock requests, timing, and re-lock requests. Progress records reflect activity and verification results; they do not control the lock unless an explicit product rule says so.
 
 ### Honest platform behavior
 
@@ -94,9 +133,9 @@ App restriction depends on operating-system APIs, permissions, lifecycle behavio
 
 ### Privacy by design
 
-The initial direction is on-device audio processing and inference, with no cloud upload of Quran audio for inference.
+The initial direction is on-device audio processing and inference, with no cloud upload of Quran audio for inference. Progress data should be kept only as needed for the user's history and summaries; detailed retention rules remain to be decided.
 
-## 8. Confirmed starting points
+## 10. Confirmed starting points
 
 These are the current product guardrails carried into the new documentation:
 
@@ -105,11 +144,12 @@ These are the current product guardrails carried into the new documentation:
 - Audio processing and AI inference: intended to run locally on the device.
 - Quran audio: not uploaded for cloud inference.
 - App restriction: best-effort, subject to operating-system capabilities.
+- Product includes basic activity history and daily/weekly progress summaries.
 - Platform for the first release: not yet selected.
 
 These points should be revisited only when new evidence or an explicit product decision requires it.
 
-## 9. Open decisions
+## 11. Open decisions
 
 The following items are intentionally not decided in this document:
 
@@ -118,15 +158,19 @@ The following items are intentionally not decided in this document:
 - authoritative Quran text, audio reference, and licensing source;
 - exact qualification rules for tilawah and memorization, including how imperfect or uncertain recitations are handled;
 - available duration choices and their minimum/maximum values;
-- the precise platform mechanism for restricting selected apps; and
+- precise platform mechanism for restricting selected apps;
+- exact progress metrics and units for tilawah and memorization;
+- whether progress summaries need export or sharing in the initial release; and
 - what user data, if any, is retained on the device and for how long.
 
 Do not silently fill these gaps with assumptions. Resolve each decision in the relevant product or technical document.
 
-## 10. Success definition for the initial product
+## 12. Success definition for the initial product
 
-The initial product is successful when a user can reliably complete this understandable cycle on the selected platform:
+The initial product is successful when a user can:
 
-**Choose apps → complete a qualifying Quran task → receive temporary access → have access restricted again when the chosen duration expires.**
+- complete a qualifying Quran task before receiving temporary access to selected apps;
+- have those apps restricted again when the chosen access duration expires; and
+- review an accurate history and simple daily/weekly summary of Quran activities.
 
-The experience must clearly show whether the Quran task qualified, whether access was actually granted, how much temporary access remains, and whether re-locking succeeded.
+The experience must clearly show whether the Quran task qualified, whether access was actually granted, how much temporary access remains, whether re-locking succeeded, and what Quran activities have been recorded.
