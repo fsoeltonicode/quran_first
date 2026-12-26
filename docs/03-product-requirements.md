@@ -87,8 +87,12 @@ The available duration options, minimum and maximum values, and whether the user
 | QUR-07 | MUST | The app MUST show the verification outcome in language understandable to a non-technical user. |
 | QUR-08 | MUST | The app MUST distinguish an attempted activity from an activity that passed verification. |
 | QUR-09 | MUST | Tilawah and memorization activity records MUST remain distinguishable in history and progress. |
+| QUR-10 | MUST | The user MUST be able to choose a passage by selecting a surah and a starting and ending ayah. |
+| QUR-11 | MUST | The user MUST be able to choose a passage by selecting a starting and ending page in the Quran edition supported by the app. |
+| QUR-12 | MUST | The user MUST be able to choose an ordered reading or memorization journey from the beginning of the Quran through to the end. |
+| QUR-13 | MUST | The user MUST be free to choose any surah, ayah range, or page range without being forced to follow the full-Quran sequence. |
 
-How users choose a passage, whether a task is assigned or self-selected, supported recording length, and the detailed interaction for each activity are **OPEN** decisions.
+The exact Quran text edition and page numbering standard are **OPEN** decisions. Supported recording length and detailed interaction for each activity also remain to be defined.
 
 ## 7. Verification outcome and qualification
 
@@ -139,6 +143,11 @@ Progress and reporting are part of the initial product, but the first version sh
 | PROG-08 | MUST | Reports MUST be based on recorded activity and MUST NOT imply that an attempted activity passed verification. |
 | PROG-09 | SHOULD | The progress area SHOULD make it easy to understand consistency over time without requiring the user to interpret complex analytics. |
 | PROG-10 | OPEN | Exact measures, units, date boundaries, filters, charts, and whether reports can be exported or shared must be decided separately. |
+| PROG-11 | MUST | Quran First MUST save the last successfully completed Quran position separately for tilawah and memorization. The saved position MUST identify the relevant surah and ayah range, and page range when applicable. |
+| PROG-12 | MUST | At the next activity of the same type, Quran First MUST offer a clear way to continue from the next unfinished position after the last successfully verified passage. |
+| PROG-13 | MUST | The user MUST remain free to choose a different passage instead of continuing from the saved position. A manual selection MUST NOT force the user into the full-Quran sequence. |
+| PROG-14 | MUST | The saved position MUST advance only after the activity meets the approved verification/qualification rules. A failed, cancelled, or uncertain activity MUST NOT advance it. |
+| PROG-15 | MUST | Updating the saved position for tilawah MUST NOT change the saved position for memorization, and vice versa. |
 
 The product must not invent a single combined score that mixes tilawah and memorization without an approved and understandable definition.
 
@@ -181,8 +190,16 @@ The first product build is not ready for acceptance until the following user-vis
 10. The selected apps are requested to re-lock when the configured access duration expires.
 11. Unlock and re-lock failures or unknown states are not presented as successes.
 12. Tilawah and memorization activities appear distinctly in history.
-13. Daily and weekly progress summaries reflect recorded activity and distinguish attempts from verified activities.
-14. Quran audio is not uploaded for cloud inference.
+13. A user can select a passage by surah and ayah range.
+14. A user can select a passage by page range using the supported Quran edition.
+15. A user can choose to proceed in order from the beginning through the end of the Quran.
+16. A user can freely choose another passage without being forced to follow the ordered journey.
+17. The next tilawah activity offers continuation from the last successfully verified tilawah position.
+18. The next memorization submission offers continuation from the last successfully verified memorization position.
+19. Tilawah and memorization continuation positions remain independent from each other.
+20. Failed, cancelled, or uncertain activities do not advance the saved continuation position.
+21. Daily and weekly progress summaries reflect recorded activity and distinguish attempts from verified activities.
+22. Quran audio is not uploaded for cloud inference.
 
 ## 13. Explicitly outside initial scope
 
@@ -204,7 +221,7 @@ These decisions must be resolved in the relevant design or technical work before
 2. **Permission inventory:** the exact platform capabilities and permissions required by the selected app-restriction design.
 3. **App selection:** supported app categories and any system restrictions on which apps can be selected.
 4. **Access duration:** available choices, range, and whether duration can vary per activity.
-5. **Quran task setup:** how tilawah and memorization passages are selected or assigned.
+5. **Quran reference and passage details:** the exact Quran text edition and page-numbering standard. The user-facing selection methods (surah/ayah range, page range, ordered journey, and free selection) are required; remaining interaction details such as supported recording length still need to be specified.
 6. **Qualification policy:** treatment of partial, imperfect, repeated, and uncertain recitations.
 7. **Verification references:** authoritative Quran text, audio reference, word segmentation, and licensing.
 8. **Failure recovery:** behavior after unlock/re-lock failure, device restart, force-stop, permission revocation, or background restrictions.
