@@ -52,16 +52,24 @@ Exact metrics and report presentation remain open decisions.
 | [08 — UI/UX Specification](docs/08-ui-ux-specification.md) | Screens, interactions, accessibility and honest operational states | Functional specification |
 | [09 — Data & Privacy](docs/09-data-privacy-specification.md) | Data inventory, local processing, storage, user rights and compliance gates | Privacy baseline |
 | [10 — Testing & Release Plan](docs/10-testing-release-plan.md) | Test strategy, device coverage, AI validation, release gates and rollout | Release plan |
+| [Architecture Standard](docs/05-technical-architecture.md) | Normative architecture, component boundaries, dependency rules and ADR governance | Mandatory for all implementation |
 | [Decision Register](docs/DECISION-REGISTER.md) | Source of truth for open decisions, owners, evidence and gates | Working register |
 | [Android Feasibility Prototype](docs/PROTOTYPE-ANDROID-FEASIBILITY.md) | Experimental plan for app selection, Usage Access, overlay and background limits | Prototype specification |
 | [AI Verification Prototype](docs/PROTOTYPE-AI-VERIFICATION.md) | Local model comparison, dataset governance, evaluation and false-qualified risk | Prototype specification |
 | [Research References](docs/RESEARCH-REFERENCES.md) | Best-practice sources and how they inform the product | Research record |
 
+## Instructions for AI agents and contributors
+
+- Read the repository-root [AGENTS.md](AGENTS.md) before performing any task.
+- [Technical Architecture](docs/05-technical-architecture.md) is the normative architecture source. Every AI-generated or human-written implementation must follow it.
+- Open technology choices require an Architecture Decision Record and product-owner approval before implementation. Do not silently introduce a framework, SDK, backend, service, database, or network path.
+- Read [AI Handoff](docs/AI-HANDOFF.md) when resuming work across sessions.
+
 ## Audit and source references
 
 The complete documentation set, decision register, prototype specifications and external best-practice sources are linked above. See [Research References](docs/RESEARCH-REFERENCES.md) for the official Android, Google Play, LPMQ, AI evaluation and Indonesian privacy-law sources used in this revision.
 
-The audit remediations are maintained on the draft branch until the pull request is reviewed. No Android or AI production source code has been added, and no prototype result is represented as passing.
+The audit remediation, decision register, and prototype plans were squash-merged into `main` through PR #1. No Android or AI production source code has been added, and no prototype result is represented as passing.
 
 ## Delivery status
 
@@ -84,4 +92,4 @@ The audit remediations are maintained on the draft branch until the pull request
 - Treat the Decision Register as the single source of truth for undecided items.
 - Do not convert an API capability, public model card, emulator result or assumed license into a production approval.
 - Do not claim a test passed unless an evidence artifact exists.
-- Keep the main branch unchanged until the draft pull request has been reviewed and merged.
+- Make implementation changes on the relevant feature branch and merge through an explicitly reviewed PR. Never bypass `AGENTS.md` or the normative architecture in Document 05.
