@@ -85,8 +85,8 @@ For the Quran First prototype:
 - The overlay should cover the usable content area of a selected app when that app is detected in the foreground and the Quran task is still pending.
 - The overlay should explain that the user needs to complete tilawah or memorization before temporary access is available.
 - The overlay should not show an in-app close, dismiss, or skip button.
-- The overlay should receive touch input across its blocking area so the user cannot tap controls in the covered app while the overlay is visible.
-- When a task qualifies, Quran First hides the overlay. The timer starts only after the overlay is hidden and the selected app can be used.
+- The overlay should receive and consume touch input across its blocking area so the user cannot tap controls in the covered app while the overlay is visible. Do not rely on touch pass-through or `FLAG_NOT_TOUCHABLE` to implement the blocking behavior. Android 12 and later block certain untrusted pass-through touch events for application overlays; the prototype must validate the intended touch-consuming behavior without attempting to bypass system protections.
+- When a task qualifies, if a selected app is foregrounded, the controller must confirm that no Quran First overlay remains attached over it (hiding it if one was attached); if no selected app is foregrounded, it must confirm that no overlay is attached or scheduled to cover a selected app. The access timer starts only after the applicable condition is established. These app-level signals do not guarantee that Android has verified every possible interaction with another app.
 - When the timer expires, Quran First shows the overlay again if a selected app is in the foreground, and shows it on the next detected opening of a selected app.
 
 There are important limits:
@@ -243,16 +243,16 @@ Do not resolve these items by assuming that a documented API is automatically av
 - [Android package visibility](https://developer.android.com/training/package-visibility/declaring)
 - [Google Play QUERY_ALL_PACKAGES policy](https://support.google.com/googleplay/android-developer/answer/10158779)
 - [UsageStatsManager API](https://developer.android.com/reference/android/app/usage/UsageStatsManager)
-- [Android special permissions](https://developer.android.com/training/permissions/requesting-special)
 - [DevicePolicyManager API](https://developer.android.com/reference/android/app/admin/DevicePolicyManager)
 - [Google Play AccessibilityService API policy](https://support.google.com/googleplay/android-developer/answer/10964491)
-- [Google Play sensitive permissions guidance](https://support.google.com/googleplay/android-developer/answer/16558241)
-- [Android overlay permission](https://developer.android.com/reference/android/Manifest.permission#SYSTEM_ALERT_WINDOW)
-- [TYPE_APPLICATION_OVERLAY](https://developer.android.com/reference/android/view/WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY)
-- [Android special permissions](https://developer.android.com/training/permissions/requesting-special)
-- [UsageStatsManager](https://developer.android.com/reference/android/app/usage/UsageStatsManager)
+- [Google Play Permissions and APIs that Access Sensitive Information](https://support.google.com/googleplay/android-developer/answer/16558241)
+- [Android special permission request flow](https://developer.android.com/training/permissions/requesting-special)
+- [SYSTEM_ALERT_WINDOW permission](https://developer.android.com/reference/android/Manifest.permission#SYSTEM_ALERT_WINDOW)
+- [TYPE_APPLICATION_OVERLAY behavior and limits](https://developer.android.com/reference/android/view/WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY)
+- [Android 12 behavior changes — untrusted touch events](https://developer.android.com/about/versions/12/behavior-changes-all)
 - [Android background tasks](https://developer.android.com/develop/background-work/background-tasks)
 - [Foreground service overview](https://developer.android.com/develop/background-work/services/fgs)
-- [Foreground-service background-start restrictions](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start)
-- [Google Play AccessibilityService policy](https://support.google.com/googleplay/android-developer/answer/10964491)
+- [Restrictions on starting foreground services from the background](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start)
+- [Android exact-alarm permission changes](https://developer.android.com/about/versions/14/changes/schedule-exact-alarms)
+- [Android schedule alarms guidance](https://developer.android.com/develop/background-work/services/alarms)
 - [Apple Family Controls](https://developer.apple.com/documentation/xcode/configuring-family-controls)
