@@ -188,9 +188,9 @@ The first product build is not ready for acceptance until the following user-vis
 4. Returning from system settings refreshes permission status automatically.
 5. A declined or revoked permission is shown honestly, with a clear recovery path where available.
 6. A user can select supported apps and configure temporary access duration.
-7. A non-qualifying or uncertain Quran activity does not unlock selected apps.
-8. A qualifying Quran activity triggers an unlock request.
-9. The access timer begins only after the platform indicates that access has taken effect.
+7. A non-qualifying or uncertain Quran activity does not hide the Blocking Overlay or grant temporary access.
+8. A qualifying Quran activity causes Quran First to hide the Blocking Overlay.
+9. The access timer begins only after the overlay is hidden and the selected app is available for normal interaction.
 10. When a selected app is detected in the foreground while a Quran task is pending, the Blocking Overlay appears over it.
 11. The overlay has no in-overlay close, dismiss, or skip control, and normal taps do not reach the covered app.
 12. After a qualifying task, the overlay is hidden and the access timer starts only after the selected app is available.
@@ -198,17 +198,17 @@ The first product build is not ready for acceptance until the following user-vis
 14. Opening a selected app from an icon, recent-apps screen, or notification is tested, with detection delay recorded.
 15. Direct notification actions that do not open the selected app and critical Android system screens are documented as limitations.
 16. Overlay, Usage Access, monitoring, and recovery failures are not presented as successful restriction.
-12. Tilawah and memorization activities appear distinctly in history.
-13. A user can select a passage by surah and ayah range.
-14. A user can select a passage by page range using the supported Quran edition.
-15. A user can choose to proceed in order from the beginning through the end of the Quran.
-16. A user can freely choose another passage without being forced to follow the ordered journey.
-17. The next tilawah activity offers continuation from the last successfully verified tilawah position.
-18. The next memorization submission offers continuation from the last successfully verified memorization position.
-19. Tilawah and memorization continuation positions remain independent from each other.
-20. Failed, cancelled, or uncertain activities do not advance the saved continuation position.
-21. Daily and weekly progress summaries reflect recorded activity and distinguish attempts from verified activities.
-22. Quran audio is not uploaded for cloud inference.
+17. Tilawah and memorization activities appear distinctly in history.
+18. A user can select a passage by surah and ayah range.
+19. A user can select a passage by page range using the supported Quran edition.
+20. A user can choose to proceed in order from the beginning through the end of the Quran.
+21. A user can freely choose another passage without being forced to follow the ordered journey.
+22. The next tilawah activity offers continuation from the last successfully verified tilawah position.
+23. The next memorization submission offers continuation from the last successfully verified memorization position.
+24. Tilawah and memorization continuation positions remain independent from each other.
+25. Failed, cancelled, or uncertain activities do not advance the saved continuation position.
+26. Daily and weekly progress summaries reflect recorded activity and distinguish attempts from verified activities.
+27. Quran audio is not uploaded for cloud inference.
 
 ## 13. Explicitly outside initial scope
 
