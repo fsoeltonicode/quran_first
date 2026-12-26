@@ -54,7 +54,7 @@ These are candidate categories, not a commitment that all of them will be scored
 
 Did the submitted activity meet the product's explicitly approved qualification policy?
 
-The verifier's recognition output is not itself the final app-unlock decision. The application layer must combine the assessment with the approved rules for passage completion, confidence, retries, and any allowed exceptions.
+The verifier's recognition output is not itself the final temporary-access decision. The application layer must combine the assessment with the approved rules for passage completion, confidence, retries, and any allowed exceptions.
 
 A model must not be asked to invent a religious ruling or silently decide what degree of recitation imperfection is acceptable.
 
@@ -216,7 +216,7 @@ Before implementation is considered production-ready, the product and qualified 
 - how many retries are allowed and whether a retry starts a new attempt;
 - how low-confidence findings are handled;
 - what happens when the model cannot evaluate one word or ayah; and
-- whether the user may proceed with an activity that has been recorded but does not unlock selected apps.
+- whether the user may proceed with an activity that has been recorded but does not qualify for temporary app access.
 
 Do not assume that all pronunciation deviations should automatically prevent temporary access. That is a product and religious-review decision, not an inference-engine default.
 
@@ -515,7 +515,7 @@ The detailed data-retention, deletion, consent, and local-storage policy belongs
 | Passage/reference data unavailable | TECHNICAL_FAILURE; do not evaluate against a different edition or guessed reference. |
 | Model not installed or model files fail integrity checks | TECHNICAL_FAILURE; repair or download the approved model asset without uploading audio. |
 | Unsupported device or runtime | Show an unsupported/unavailable state; do not silently fall back to cloud inference. |
-| Model confidence is insufficient | UNCERTAIN; do not automatically unlock selected apps. |
+| Model confidence is insufficient | UNCERTAIN; do not automatically grant temporary app access. |
 | Model detects a possible error in an unvalidated category | Do not use that signal to fail qualification; keep it out of user-facing correction until validated. |
 | App is interrupted or goes to background | End or cancel the recording safely; preserve only the minimal task state required for a user-controlled retry. |
 | A later retry qualifies | Record the retry as its own identifiable attempt and advance progress only under the approved policy. |
