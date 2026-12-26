@@ -43,11 +43,43 @@ Exact metrics and report presentation remain open decisions.
 
 | Document | Purpose | Status |
 |---|---|---|
-| [Product Vision](docs/01-product-vision.md) | Product purpose, focus-control loop, progress visibility, scope, and guardrails | Accepted |
-| [User Flow](docs/02-user-flow.md) | First-time setup, Quran activity, unlock/re-lock, and progress review journeys | Initial draft |
-| [Product Requirements](docs/03-product-requirements.md) | Testable product, permission, Quran activity, focus-control, progress, and privacy requirements | Initial draft |\n| [Android-First Platform Assessment](docs/04-android-first-platform-assessment.md) | Android capabilities, policy risks, prototype plan, and feasibility gates; iOS remains a later possibility | Initial draft |
+| [01 — Product Vision](docs/01-product-vision.md) | Product purpose, focus-control loop, progress visibility, scope and guardrails | Working baseline |
+| [02 — User Flow](docs/02-user-flow.md) | Setup, Quran activity, access-release and progress journeys | Working baseline |
+| [03 — Product Requirements](docs/03-product-requirements.md) | Testable product, permission, activity, focus, progress and privacy requirements | Working baseline |
+| [04 — Android Platform Assessment](docs/04-android-first-platform-assessment.md) | Android capabilities, policy risks, platform constraints and feasibility gates | Prototype required |
+| [05 — Technical Architecture](docs/05-technical-architecture.md) | Modular-monolith architecture, component boundaries, state machine and data flows | Architecture direction |
+| [06 — Quran Data & Progress](docs/06-quran-data-progress-specification.md) | MSI Usmani content identity, passage mapping, history and progress rules | Rights/data gates open |
+| [07 — AI Recitation Verification](docs/07-ai-recitation-verification-specification.md) | On-device recitation evaluation, model candidates, privacy and validation | No production model approved |
+| [08 — UI/UX Specification](docs/08-ui-ux-specification.md) | Screens, interactions, accessibility and honest operational states | Functional specification |
+| [09 — Data & Privacy](docs/09-data-privacy-specification.md) | Data inventory, local processing, storage, user rights and compliance gates | Privacy baseline |
+| [10 — Testing & Release Plan](docs/10-testing-release-plan.md) | Test strategy, device coverage, AI validation, release gates and rollout | Release plan |
+| [Decision Register](docs/DECISION-REGISTER.md) | Source of truth for open decisions, owners, evidence and gates | Working register |
+| [Android Feasibility Prototype](docs/PROTOTYPE-ANDROID-FEASIBILITY.md) | Experimental plan for app selection, Usage Access, overlay and background limits | Prototype specification |
+| [AI Verification Prototype](docs/PROTOTYPE-AI-VERIFICATION.md) | Local model comparison, dataset governance, evaluation and false-qualified risk | Prototype specification |
+| [Research References](docs/RESEARCH-REFERENCES.md) | Best-practice sources and how they inform the product | Research record |
 
-Other documents will be added only when their purpose is clear and the preceding product decisions are consistent.
+## Delivery status
+
+- Repository currently contains product/design documentation and prototype plans. It does not yet contain an Android application source tree, runnable Android prototype, AI model package, automated tests, or CI workflow.
+- The next implementation gate is to approve and execute the Android and AI feasibility prototypes; production development remains conditional on their evidence and the decisions in the register.
+- The product remains local-first: no cloud audio inference, no audio/transcript/phoneme/embedding upload, no hidden recording, no app-usage timeline, and no remote analytics/crash/advertising SDK in the baseline.
+- A qualified Quran activity does not itself prove temporary app access. The timer starts only after the applicable access-release condition has been established; failed or unknown release state means no active countdown.
+- Blocking Overlay remains a best-effort screen-level barrier, not OS package suspension or an unbypassable lock. Android user controls remain available.
+
+## Recommended delivery sequence
+
+1. Approve the decision owners and close the decisions that block the prototypes.
+2. Execute the Android feasibility prototype on emulators and physical OEM devices.
+3. Execute the AI comparison and validation protocol with qualified review and legally governed datasets.
+4. Close Quran content rights, security, privacy and Play distribution reviews.
+5. Freeze implementation architecture and start the product MVP only for features whose gates have passed.
+
+## Working rules
+
+- Treat the Decision Register as the single source of truth for undecided items.
+- Do not convert an API capability, public model card, emulator result or assumed license into a production approval.
+- Do not claim a test passed unless an evidence artifact exists.
+- Keep the main branch unchanged until the draft pull request has been reviewed and merged.
 
 ## Working rule
 
