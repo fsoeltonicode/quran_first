@@ -766,6 +766,14 @@ Never use "aplikasi sudah terbuka" based only on a hide request or permission gr
 The initial visual/interaction prototype must use simulated focus states only in a developer-labelled build; any fake/forced result must be impossible to enable in production.
 
 
+
+## 21B. Cross-document traceability and prototype boundary
+
+The UI must display no test-only qualification signals, forced overlay states, sample package allowlists, model-debug values, or fake countdowns in production variants. Prototype-only screens must be isolated from production navigation and cannot write verified progress or request access grants.
+
+Use the Decision Register as the single source for open choices. Access-release wording must stay synchronized with Documents 03–05 and 10; verification-result wording must stay synchronized with Document 07; audio and app-use privacy copy must stay synchronized with Document 09.
+
+
 ## 22. References
 
 - [Android edge-to-edge design guidance](https://developer.android.com/design/ui/mobile/guides/layout-and-content/edge-to-edge)
