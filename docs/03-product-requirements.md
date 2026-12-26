@@ -189,7 +189,7 @@ The first product build is not ready for acceptance until the following user-vis
 5. A declined or revoked permission is shown honestly, with a clear recovery path where available.
 6. A user can select supported apps and configure temporary access duration.
 7. A NOT_QUALIFIED, UNCERTAIN, TECHNICAL_FAILURE, or CANCELLED activity does not grant temporary access or advance verified progress.
-8. A QUALIFIED activity initiates the access-release flow: remove an active overlay if a selected app is foregrounded, or verify that no overlay is attached or scheduled if no selected app is foregrounded.
+8. A QUALIFIED activity initiates the access-release flow: if a selected app is foregrounded, confirm no overlay remains attached or scheduled (and confirm removal/app-state checks if an overlay was attached); if no selected app is foregrounded, confirm that no overlay is attached or scheduled to cover a selected app.
 9. The access timer begins only after the applicable access-release condition is established; if failed or unknown, no active timer is shown.
 10. When a selected app is detected in the foreground while a Quran task is pending, the Blocking Overlay appears over it.
 11. The overlay has no in-overlay close, dismiss, or skip control, and normal taps do not reach the covered app.
