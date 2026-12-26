@@ -1,6 +1,6 @@
 # Product Vision
 
-**Status:** Initial draft  
+**Status:** Approved by product owner  
 **Product:** Quran First
 
 ## 1. The problem
@@ -19,7 +19,7 @@ The product should feel like one understandable habit-building experience—not 
 
 ### A. Focus control
 
-Quran First lets users choose distracting apps, keep those apps restricted while a Quran task is pending, and grant temporary access after the task qualifies.
+Quran First lets users choose distracting apps and attempts to place a user-consented Blocking Overlay over a selected app when it is detected in the foreground while a Quran task is pending. After a task qualifies, the app attempts to release that restriction and grant temporary access. This is a best-effort screen-level barrier, not operating-system suspension.
 
 ### B. Progress visibility
 
@@ -31,11 +31,11 @@ Progress visibility supports the Quran habit; it must not become a separate, com
 
 1. **Choose apps.** The user selects the apps that Quran First should restrict.
 2. **Set access duration.** The user chooses how long the selected apps may be used after a successful Quran task.
-3. **Keep selected apps locked.** The selected apps are unavailable while the required Quran task is still pending, subject to operating-system capabilities.
+3. **Apply focus restriction.** While a Quran task is pending, Quran First attempts to display a touch-consuming Blocking Overlay when a selected app is detected in the foreground. The selected app itself is not suspended, and detection/display may be delayed or unavailable on some devices.
 4. **Complete a Quran task.** The user performs tilawah or submits a memorization recitation.
 5. **Verify the task.** Quran First evaluates whether the submitted activity meets the qualification rules. AI may assist with Quran-content and recitation checking.
 6. **Unlock selected apps.** If the task qualifies, Quran First asks the operating system to make the selected apps available.
-7. **Start the access timer.** The configured duration begins when the unlock actually takes effect—not when the user starts reciting or submits audio.
+7. **Start the access timer.** The configured duration begins only after the focus controller has confirmed the overlay-release condition using the approved platform signals. It does not count down while the user is completing the Quran task or while access release remains unconfirmed.
 8. **Lock again.** When the access duration expires, Quran First attempts to restrict the selected apps again.
 9. **Record progress.** The Quran activity and its outcome are saved to the user's activity history and reflected in progress summaries.
 
@@ -69,7 +69,7 @@ The initial audience is adults who:
 - want to review their Quran activity and consistency; and
 - are willing to grant the operating-system permissions needed for app restriction.
 
-The first release platform is still an open decision. Having an Android test device does not, by itself, make Android the selected launch platform.
+Android is prioritized for the first implementation. iOS remains a possible later platform. Android public-release readiness is conditional on the technical feasibility and distribution/policy gates in Document 4.
 
 ## 7. Initial product scope
 
@@ -78,7 +78,7 @@ The initial product should support the capabilities needed for focus control and
 **Focus control**
 - selecting apps to restrict;
 - configuring the temporary access duration;
-- keeping selected apps restricted while a Quran task is pending;
+- attempting the best-effort Blocking Overlay over selected apps detected in the foreground while a Quran task is pending;
 - completing tilawah or memorization submission;
 - evaluating whether the Quran task qualifies;
 - unlocking selected apps after qualification;
@@ -149,7 +149,7 @@ These are the current product guardrails carried into the new documentation:
 - Quran audio: not uploaded for cloud inference.
 - App restriction: best-effort, subject to operating-system capabilities.
 - Product includes basic activity history and daily/weekly progress summaries.
-- Platform for the first release: not yet selected.
+- Platform direction: Android-first; iOS may be considered later, subject to a separate assessment.
 
 These points should be revisited only when new evidence or an explicit product decision requires it.
 
@@ -157,7 +157,7 @@ These points should be revisited only when new evidence or an explicit product d
 
 The following items are intentionally not decided in this document:
 
-- first-release operating-system platform, evaluated for both app-restriction capability and permission setup friction;
+- minimum supported Android version, device compatibility, and the final release commitment after Android feasibility testing;
 - supported device and operating-system versions;
 - authoritative Quran text, audio reference, and licensing source;
 - exact qualification rules for tilawah and memorization, including how imperfect or uncertain recitations are handled;
