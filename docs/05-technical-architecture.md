@@ -99,13 +99,13 @@ Proposed logical states:
 | QURAN_TASK_IN_PROGRESS | The user is completing tilawah or memorization. |
 | VERIFYING_TASK | The submitted activity is being evaluated. |
 | ACCESS_RELEASE_PENDING | The task qualifies and overlay hiding has been requested. |
-| TEMP_ACCESS_ACTIVE | The applicable access-release condition is established and the persisted timer deadline is active. When a selected app is foregrounded, this requires confirmed overlay removal plus documented best-available app-state checks; when none is foregrounded, it requires confirmation that no overlay is attached or scheduled while the access state is active. |
+| TEMP_ACCESS_ACTIVE | The applicable access-release condition is established and the persisted timer deadline is active. When a selected app is foregrounded, this requires confirmation that no Quran First overlay remains attached over it or is scheduled; if an overlay was attached, this requires confirmed removal plus documented best-available app-state checks, and if none was attached the controller confirms that state and surfaces any focus-control limitation. When no selected app is foregrounded, it requires confirmation that no overlay is attached or scheduled to cover a selected app while the access state is active. |
 | RESTRICTION_RESTORE_PENDING | The deadline expired and overlay restoration is being attempted. |
 | LIMITED_OR_UNKNOWN | A permission or platform operation is unavailable, failed, or cannot be confirmed. |
 
 These are proposed states. Exact transitions, retries, and user-facing wording require prototype evidence and requirements review.
 
-**Critical timing invariant:** the timer must not start when a task is submitted or merely when verification succeeds. If a selected app is foregrounded and covered, the timer starts only after overlay removal is confirmed and the documented best-available foreground/window checks pass. If no selected app is foregrounded, the timer may start only after the controller confirms that no overlay is attached or scheduled while the temporary-access state is active. These are application-level release conditions based on observable signals, not an Android attestation that every interaction with another app is usable. If the required condition is failed or unknown, the app must not claim that temporary access has begun.
+**Critical timing invariant:** the timer must not start when a task is submitted or merely when verification succeeds. If a selected app is foregrounded, the timer starts only after the controller confirms that no Quran First overlay remains attached over it or is scheduled; if one was attached, removal and documented best-available foreground/window checks must pass, and if none was attached its absence and any focus-control limitation must be surfaced. If no selected app is foregrounded, the timer may start only after the controller confirms that no overlay is attached or scheduled to cover a selected app while the temporary-access state is active. These are application-level release conditions based on observable signals, not an Android attestation that every interaction with another app is usable. If the required condition is failed or unknown, the app must not claim that temporary access has begun.
 
 ### 5.4 Android platform adapters
 
@@ -229,9 +229,9 @@ sequenceDiagram
     Verifier-->>App: QUALIFIED
     App->>Store: Save verified activity
     App->>Focus: Request temporary access
-    alt Selected app is foregrounded and covered
-        Focus->>Overlay: Hide overlay
-        Overlay-->>Focus: Overlay removal confirmed; best-available app-state checks passed
+    alt A selected app is foregrounded
+        Focus->>Overlay: Confirm no overlay remains; hide it if attached
+        Overlay-->>Focus: No overlay attached; best-available app-state checks passed if removal was needed
     else No selected app is foregrounded
         Focus->>Overlay: Confirm no overlay is attached or scheduled
         Overlay-->>Focus: No overlay attached/scheduled confirmed
