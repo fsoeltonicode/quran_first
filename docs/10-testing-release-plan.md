@@ -93,7 +93,7 @@ Critical end-to-end paths include:
 1. first launch → explanation → capability setup → app selection → duration selection → Beranda;
 2. Beranda → Tilawah → passage selection → recording → verification;
 3. Beranda → Hafalan → passage selection → recording → verification;
-4. qualified result → applicable access-release condition established (foreground app overlay removed/checks pass, or no target app foregrounded/no overlay attached or scheduled) → timer start;
+4. qualified result → applicable access-release condition established (foreground selected app with no overlay attached/scheduled, including confirmed removal if an overlay was attached; or no selected app foregrounded/no overlay attached or scheduled) → timer start;
 5. timer expiry → re-lock request → overlay status reconciliation;
 6. permission revoked → recovery explanation → return from Android Settings → refreshed capability state;
 7. app process killed or device restarted → persisted session recovery;
