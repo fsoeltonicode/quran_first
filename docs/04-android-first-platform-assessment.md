@@ -154,6 +154,8 @@ The setup experience must:
 
 `SYSTEM_ALERT_WINDOW` is an Android special permission and is treated as a restricted permission under Google Play's sensitive-information policy. The app must use a clear, in-context explanation, direct the user to system Settings, respect denial without manipulation, and keep unaffected Quran features available. Usage Access and any data read through it must also be treated as sensitive: use it only for the selected-app focus function, minimize observations, and do not retain app-usage history. The exact permission checklist must be derived from the selected, policy-reviewed implementation. It is intentionally not prescribed here.
 
+Policy reference: [Google Play — Permissions and APIs that Access Sensitive Information](https://support.google.com/googleplay/android-developer/answer/16558241).
+
 ## 5. Platform-specific risks to prove
 
 | Area | Main risk | Evidence required |
