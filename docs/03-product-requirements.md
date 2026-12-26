@@ -103,13 +103,13 @@ A verification result and permission to unlock apps are related but distinct con
 | VER-01 | MUST | Each activity attempt MUST have a recorded outcome: QUALIFIED, NOT_QUALIFIED, UNCERTAIN, TECHNICAL_FAILURE, or CANCELLED. The verifier produces the first four assessment outcomes; CANCELLED is recorded by the activity/application layer when the user cancels before a qualifying result is produced. |
 | VER-02 | MUST | NOT_QUALIFIED, UNCERTAIN, TECHNICAL_FAILURE, and CANCELLED outcomes MUST NOT trigger automatic app access or advance verified Quran progress. |
 | VER-03 | MUST | The user MUST receive a concise explanation of the result or the reason the app could not determine it, to the extent supported by the verifier. |
-| VER-04 | MUST | The app MUST preserve the distinction between verification outcome and unlock outcome. |
+| VER-04 | MUST | The app MUST preserve the distinction between verification outcome and access-release outcome. |
 | VER-05 | OPEN | The qualification policy for imperfect-but-mostly-correct recitation, partial completion, retries, and required completion actions must be explicitly approved before implementation is treated as complete. |
 | VER-06 | OPEN | Exact verification thresholds, supported feedback detail, and the handling of low-confidence results must be defined and validated against the chosen Quran reference and verification engine. |
 
 No numerical accuracy threshold or “good enough” recitation policy is established by this document.
 
-## 8. Unlock, access timer, and re-lock
+## 8. Temporary access and focus restoration
 
 | ID | Priority | Requirement |
 |---|---|---|
