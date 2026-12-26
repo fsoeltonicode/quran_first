@@ -44,6 +44,7 @@ Exact metrics and report presentation remain open decisions.
 |---|---|---|
 | [Product Vision](docs/01-product-vision.md) | Product purpose, focus-control loop, progress visibility, scope, and guardrails | Accepted |
 | [User Flow](docs/02-user-flow.md) | First-time setup, Quran activity, unlock/re-lock, and progress review journeys | Initial draft |
+| [Product Requirements](docs/03-product-requirements.md) | Testable product, permission, Quran activity, focus-control, progress, and privacy requirements | Initial draft |
 
 Other documents will be added only when their purpose is clear and the preceding product decisions are consistent.
 
