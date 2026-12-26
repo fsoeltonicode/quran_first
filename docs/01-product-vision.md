@@ -115,6 +115,10 @@ Every feature must support the focus-control loop or help users understand their
 
 The user chooses which apps to restrict and the temporary access duration.
 
+### Permission setup should be low-friction
+
+Setting up Quran First must not feel like a technical chore. The app should request only the permissions needed for the user's chosen features, explain their purpose in plain language, and use the most direct system-supported activation flow available. Users should not be left to follow generic, multi-step instructions when a direct system prompt, picker, or relevant Settings handoff is available. The operating system remains in control of granting protected permissions.
+
 ### Quran task before temporary access
 
 Selected apps remain restricted until the required Quran task qualifies under the agreed verification rules.
@@ -153,7 +157,7 @@ These points should be revisited only when new evidence or an explicit product d
 
 The following items are intentionally not decided in this document:
 
-- first-release operating-system platform;
+- first-release operating-system platform, evaluated for both app-restriction capability and permission setup friction;
 - supported device and operating-system versions;
 - authoritative Quran text, audio reference, and licensing source;
 - exact qualification rules for tilawah and memorization, including how imperfect or uncertain recitations are handled;
@@ -169,6 +173,7 @@ Do not silently fill these gaps with assumptions. Resolve each decision in the r
 
 The initial product is successful when a user can:
 
+- complete essential setup through a guided, low-friction permission experience;
 - complete a qualifying Quran task before receiving temporary access to selected apps;
 - have those apps restricted again when the chosen access duration expires; and
 - review an accurate history and simple daily/weekly summary of Quran activities.
