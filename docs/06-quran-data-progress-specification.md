@@ -188,11 +188,12 @@ Keeping this separate from the last-completed passage prevents a free passage ch
 When the user starts tilawah or memorization again:
 
 1. Quran First checks the saved progress for that activity type.
-2. If a valid last-completed passage or sequential cursor exists, the app offers a continuation suggestion.
-3. The suggestion must identify the surah/ayah range and, where applicable, the page range.
-4. The user can accept the suggestion or choose a different passage.
-5. The app must not change the saved position merely because a suggestion was displayed or selected.
-6. The relevant saved progress changes only after the activity qualifies.
+2. If a last-completed passage exists, the app may offer a distinct "continue from the last completed passage" suggestion for that activity type.
+3. If a sequential-journey cursor exists, the app may offer a separate "continue the ordered journey" suggestion.
+4. Each suggestion must identify the surah/ayah range and, where applicable, the page range.
+5. The user can accept either available suggestion or choose a different passage.
+6. The app must not change either saved position merely because a suggestion was displayed or selected.
+7. The relevant last-completed passage and sequential cursor change only after the activity qualifies and the applicable journey rule is satisfied.
 
 For the first activity of a type, when no progress exists, the user may select any passage or choose to start the sequential journey from the beginning.
 
