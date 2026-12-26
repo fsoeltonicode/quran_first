@@ -1,6 +1,6 @@
 # Quran Data & Progress Specification
 
-**Status:** Approved direction; official API cost and data-use terms must be confirmed before production integration  
+**Status:** Approved direction; official API cost, paid-app use, local-caching, and data-use terms must be confirmed before production integration  
 **Product:** Quran First  
 **Parent documents:** [Product Vision](01-product-vision.md) · [User Flow](02-user-flow.md) · [Product Requirements](03-product-requirements.md) · [Technical Architecture](05-technical-architecture.md)
 
@@ -46,7 +46,7 @@ The canonical way to identify a passage is by:
 
 A passage reference therefore needs an edition context and an inclusive ayah range. A single ayah can be represented as a range where the start and end ayah are the same.
 
-This reference is the durable identity used by history, progress, verification requests, and continuation positions. Page numbers are useful for user selection and display, but must be resolved to canonical surah/ayah references before an activity is stored.
+This reference is the durable identity used by history, progress, verification requests, and continuation positions. Represent it as an inclusive, contiguous range in canonical Quran order, with an explicit starting `(surah, ayah)` coordinate and ending `(surah, ayah)` coordinate. A range may cross a surah boundary when it is produced by a page-range selection. The initial manual surah/ayah picker may remain limited to a range within one surah. Page numbers are useful for user selection and display, but must be resolved to canonical surah/ayah coordinates before an activity is stored.
 
 ### 3.2 Edition identity
 
@@ -88,10 +88,10 @@ The logical content model should provide the following entities:
 | Surah | edition ID, surah number, Arabic name, supported display names, metadata | Surah identity is scoped to a content edition. |
 | Ayah | edition ID, surah number, ayah number, canonical text reference, optional display text | Must preserve source numbering and text integrity. |
 | PageMapping | edition ID, page-layout profile, page number, first and last canonical passage references, optional layout metadata | Page mapping is edition-specific and must come from a verified, cleared MSI Usmani layout dataset. The public API portal does not describe its page-mapping endpoints; obtain confirmation/data from LPMQ rather than scraping undocumented endpoints or assuming a third-party page map matches MSI. |
-| PassageReference | edition ID, start surah/ayah, end surah/ayah | Canonical reference for a selected activity. |
+| PassageReference | edition ID, start surah/ayah coordinate, end surah/ayah coordinate, canonical order/range validation | Canonical contiguous reference for a selected activity; supports a cross-surah range when generated from a verified page range. |
 | ContentAsset | asset ID, type, version, checksum, license/attribution | May represent text, audio reference, font, or other content assets if approved. |
 
-The content model must not assume that an ayah is always wholly contained on one page. A page-selection flow must resolve a page range to the exact canonical passage boundaries defined by the approved page-layout dataset.
+The content model must not assume that an ayah is always wholly contained on one page. A page-selection flow must resolve a page range to the exact canonical passage boundaries defined by the approved page-layout dataset. A multi-page selection may cross surah boundaries and must still resolve to one valid contiguous canonical Quran range.
 
 ### 3.4 Text and display variants
 
@@ -311,7 +311,7 @@ For the initial on-device product:
 - The app should be able to identify the content edition/version associated with each history record even after a content package update.
 - Content updates must not silently rewrite the meaning of previously stored activity records.
 
-The local database, encryption, backup, deletion, export, and content-update delivery approach remain open for Documents 9 and subsequent technical design. For Quran content, use the approved MSI Usmani source package and do not bundle publisher-rendered page images, fonts, or decorative assets unless the required rights are confirmed.
+Document 9 defines the approved baseline privacy and data-handling policy. The exact local database, encryption implementation, key lifecycle, backup configuration, deletion/export implementation, and content-update delivery mechanism remain technical decisions to close before production. For Quran content, use the approved MSI Usmani source package and do not bundle publisher-rendered page images, fonts, or decorative assets unless the required rights are confirmed.
 
 ## 10. Functional acceptance criteria
 
