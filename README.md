@@ -4,18 +4,18 @@ Quran First is a personal self-discipline app that helps users build a consisten
 
 The product has two connected responsibilities:
 
-- **Focus control:** selected apps stay restricted until the user completes a qualifying Quran activity, then become available for a user-configured period.
+- **Focus control:** while a Quran task is pending, Quran First attempts to show a Blocking Overlay when a selected app is opened. After a qualifying Quran activity, the overlay is hidden for a user-configured access period and shown again when that period ends. This is a best-effort screen-level barrier, not operating-system suspension of other apps.
 - **Progress visibility:** Quran First records completed activities and gives the user a simple view of their tilawah and memorization progress over time.
 
 ## The product loop
 
 1. The user chooses which apps should be restricted.
 2. The user sets how long those apps may be accessed **after a Quran task has been successfully verified**.
-3. The selected apps remain locked until the user completes a supported Quran task: tilawah or memorization submission.
-4. Quran First checks the task. AI assists with Quran verification; it does not manage the app lock or the timer.
-5. When the task qualifies, Quran First requests the platform to unlock the selected apps.
-6. The access timer starts when the unlock actually takes effect.
-7. When the configured access duration expires, the selected apps are locked again.
+3. When a selected app is opened while a Quran task is pending, Quran First attempts to display a Blocking Overlay over it.
+4. The user completes a supported Quran task: tilawah or memorization submission. AI assists with Quran verification; it does not manage the overlay or the timer.
+5. When the task qualifies, Quran First hides the overlay.
+6. The access timer starts when the overlay is hidden and the selected app is available for normal interaction.
+7. When the configured access duration expires, Quran First attempts to show the overlay again over a selected app that is open, or on its next detected opening.
 8. The completed Quran activity is added to the user's history and progress summary.
 
 > The configured duration is the temporary access time **after verification**, not the amount of time the apps stay locked while the Quran task is pending.
@@ -35,7 +35,8 @@ Exact metrics and report presentation remain open decisions.
 - The initial audience is adults using their own personal devices.
 - Quran recitation verification initially targets Hafs 'an 'Asim.
 - Audio processing and AI inference are intended to run on-device. Quran audio is not uploaded for cloud inference.
-- App blocking is best-effort and depends on the capabilities and permissions of the chosen operating system. Quran First must not promise an absolute or unbypassable lock.
+- The Android-first prototype uses Usage Access and Display over other apps permission as candidate mechanisms for detecting a selected app and showing a Blocking Overlay. This does not disable or suspend the selected app.
+- App restriction is best-effort. Direct notification actions that do not open the selected app, critical Android system screens, permission revocation, stopping the app, or device behavior may limit the overlay. Quran First must not promise an absolute or unbypassable lock.
 - Android is prioritized for the first implementation; iOS remains a possible later platform. Android app-restriction feasibility must be proven before release commitment.
 
 ## Documentation
