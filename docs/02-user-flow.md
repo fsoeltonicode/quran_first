@@ -31,6 +31,35 @@ The main journey has three connected parts:
 
 The exact permission screens and setup sequence depend on the first-release platform and will be specified after that platform is selected.
 
+### Permission setup experience
+
+Permission setup is a first-class part of onboarding. The goal is to make it feel like a guided setup flow, not a collection of help articles.
+
+The intended experience:
+
+1. Quran First checks which required capabilities are already available.
+2. It shows only the permissions that are still needed for the user's chosen setup.
+3. Each permission has a short, plain-language explanation of what it enables and why it is needed.
+4. When the operating system supports a direct permission prompt, Quran First opens that prompt from the relevant step.
+5. When the operating system requires a Settings visit, Quran First opens the most specific supported system page for that permission instead of giving generic navigation instructions.
+6. When the user returns to Quran First, the app checks the permission status again and updates the setup step automatically.
+7. The user sees a clear status for each required capability: ready, not enabled, or unavailable/restricted.
+8. If a permission is denied or unavailable, Quran First explains which feature is affected and what options remain. It must not pretend the permission was granted.
+
+Permission UX requirements:
+
+- **No permission dump at first launch.** Ask only for capabilities needed by the feature the user is setting up or about to use.
+- **No generic directions as the default.** Prefer native system prompts, supported deep links to the exact Settings page, or system-provided pickers.
+- **No silent granting or deceptive prompts.** The user must make the system-level choice themselves wherever the operating system requires it.
+- **Automatic status refresh.** Re-check permissions when the app returns to the foreground; do not make users tap a separate "I have enabled it" confirmation as the only way to update status.
+- **One setup checklist.** Keep the user in one coherent Quran First setup experience, even when the operating system temporarily takes them to Settings.
+- **Request in context.** Explain and request a permission close to the moment the relevant feature is configured or used.
+- **Ask only for necessary permissions.** Every permission must map to a specific product capability. Avoid permissions that are merely convenient for implementation.
+- **Offer a recovery path.** When a user declines a permission, explain the impact and allow them to continue with unaffected features where possible.
+
+The exact permission inventory is intentionally not listed yet. It must be derived from the selected platform and the actual app-restriction implementation. Android runtime permissions, Android special app access, and iOS Screen Time authorization have different system flows; they must not be presented as if one generic permission procedure applies to all platforms.
+
+
 ## 4. Everyday use
 
 1. The user opens Quran First when they want to earn temporary access to their selected apps.
