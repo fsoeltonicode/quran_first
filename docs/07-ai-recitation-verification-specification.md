@@ -156,7 +156,7 @@ The system should separate raw model output, assessment findings, and the final 
 
 ### 7.1 Activity outcome model and verifier assessment outcomes
 
-| Outcome | Meaning | Can unlock selected apps? |
+| Outcome | Meaning | Can initiate temporary access? |
 |---|---|---|
 | **QUALIFIED** | The activity meets the approved qualification policy with sufficient evidence. | May initiate access release only after application orchestration applies the approved policy and the focus controller establishes the applicable access-release condition defined in Documents 3–5. |
 | **NOT_QUALIFIED** | The available evidence shows that the activity did not meet the approved task policy. | No. |
