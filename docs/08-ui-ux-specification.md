@@ -749,6 +749,23 @@ The first UI build should pass these user-visible scenarios:
 
 These decisions must be made explicitly before the corresponding visual or interaction details are treated as final.
 
+
+## 21A. UX acceptance gate for access release
+
+A Quran verification result and access availability are two separate facts. The qualified result screen must remain visible and truthful even when the focus controller cannot establish release.
+
+Use these states consistently:
+- **Bacaan memenuhi ketentuan sesi** — only after the approved qualification policy returns QUALIFIED.
+- **Menyiapkan akses sementara** — release operation is in progress; countdown is not active.
+- **Akses sementara aktif** — only after the correct release condition is confirmed and deadline is persisted.
+- **Akses belum dapat dipastikan** — relevant platform signal/capability is failed, stale or unknown; no countdown.
+- **Fokus terbatas/tidak tersedia** — app selection, foreground observation, overlay permission or execution capability is unavailable.
+
+Never use "aplikasi sudah terbuka" based only on a hide request or permission grant. Never imply the OS has guaranteed that every interaction with a selected app is accessible.
+
+The initial visual/interaction prototype must use simulated focus states only in a developer-labelled build; any fake/forced result must be impossible to enable in production.
+
+
 ## 22. References
 
 - [Android edge-to-edge design guidance](https://developer.android.com/design/ui/mobile/guides/layout-and-content/edge-to-edge)
