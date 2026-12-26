@@ -254,6 +254,15 @@ Every MUST requirement must map to:
 The decision register is the source of truth for open decisions. Do not create conflicting duplicate decisions across documents.
 
 
+## Audit remediation links
+
+- [Decision Register](DECISION-REGISTER.md)
+- [Android Feasibility Prototype](PROTOTYPE-ANDROID-FEASIBILITY.md)
+- [AI Verification Prototype](PROTOTYPE-AI-VERIFICATION.md)
+- [Best-Practice Research References](RESEARCH-REFERENCES.md)
+
+The register is the single source of truth for unresolved decisions. Prototype specifications are evidence plans; they do not approve production permissions, model deployment, automatic access grants, or changes to the privacy baseline.
+
 ## 14. Open product decisions
 
 These decisions must be resolved in the relevant design or technical work before the affected requirements can be considered implementation-ready:
