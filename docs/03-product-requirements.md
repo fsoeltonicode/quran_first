@@ -1,0 +1,214 @@
+# Product Requirements
+
+**Status:** Initial draft  
+**Parent documents:** [Product Vision](01-product-vision.md) · [User Flow](02-user-flow.md)
+
+## 1. Purpose
+
+This document defines what Quran First must do for its initial product release and how we will know whether each capability works.
+
+It translates the agreed product vision and user flow into testable requirements. It does not select a mobile platform, prescribe a technical architecture, or invent Quran-verification thresholds that have not yet been approved.
+
+## 2. Product scope
+
+The initial product has two connected pillars:
+
+1. **Focus control:** users choose apps to restrict, complete a qualifying Quran activity, receive temporary access, and have the selected apps restricted again when the configured duration expires.
+2. **Progress visibility:** users can review their Quran activity history and simple daily and weekly progress summaries.
+
+The product is for adults using their own personal devices. The first release platform remains undecided.
+
+## 3. Requirement language
+
+- **MUST** means required for the initial product.
+- **SHOULD** means strongly preferred, but may depend on platform capability or implementation evidence.
+- **OPEN** means a product decision is still required. It must not be silently treated as a requirement or assumed to be resolved.
+
+Each requirement has an identifier so it can be linked to design, implementation, and testing later.
+
+## 4. Onboarding and permission experience
+
+Permission setup is a core product requirement. Users must not be left to work through generic technical instructions when a more direct system-supported path exists.
+
+### Requirements
+
+| ID | Priority | Requirement |
+|---|---|---|
+| PERM-01 | MUST | On first setup, Quran First MUST explain the purpose of the setup and guide the user through one coherent checklist. |
+| PERM-02 | MUST | Before requesting a permission or protected capability, Quran First MUST explain in plain language what it enables and why it is needed. |
+| PERM-03 | MUST | Quran First MUST check the current permission/capability state before asking the user to enable it. Already available permissions MUST NOT be requested again unnecessarily. |
+| PERM-04 | MUST | Quran First MUST use the most direct system-supported activation path available: an in-context system prompt, native picker, or a link to the most specific relevant Settings page. |
+| PERM-05 | MUST | Generic, multi-step Settings instructions MUST NOT be the default when a direct system prompt, picker, or relevant Settings handoff is available. Instructions may be provided as a fallback when the platform offers no direct route. |
+| PERM-06 | MUST | When the user returns to Quran First from a system permission screen, the app MUST re-check the relevant state and update the checklist automatically. The user must not need to rely solely on a manual “I enabled it” button. |
+| PERM-07 | MUST | Each required capability MUST have a clear status, such as ready, action required, or unavailable/restricted. The interface MUST NOT show a capability as ready until its state has been verified. |
+| PERM-08 | MUST | Quran First MUST request only permissions that are necessary for the selected platform implementation and the features the user is setting up or using. |
+| PERM-09 | MUST | If a user declines, revokes, or cannot grant a permission, Quran First MUST explain the impact and offer a retry or a supported alternative where possible. It MUST NOT claim that a feature is active when it is not. |
+| PERM-10 | MUST | Quran First MUST respect operating-system authorization. It MUST NOT attempt to bypass, secretly grant, or misrepresent a protected permission. |
+| PERM-11 | SHOULD | The user SHOULD be able to resume an incomplete setup checklist without repeating steps that have already succeeded. |
+| PERM-12 | MUST | Permission setup MUST be evaluated as part of first-platform selection, including the number of system prompts, Settings handoffs, approval dependencies, and recovery paths. |
+
+### Permission inventory
+
+The exact permission list is intentionally not defined until the first platform and app-restriction mechanism are selected. The product MUST NOT request a broad permission simply because it is convenient for implementation.
+
+For every permission or protected capability identified during platform design, the team must record:
+
+- the product feature that requires it;
+- why it is necessary;
+- whether the system provides a direct prompt, picker, or Settings handoff;
+- how Quran First checks whether it is active;
+- what happens when the user denies or revokes it; and
+- whether distribution, entitlement, store-policy, or declaration approval is required.
+
+## 5. App selection and focus settings
+
+| ID | Priority | Requirement |
+|---|---|---|
+| APP-01 | MUST | The user MUST be able to select which supported apps Quran First should restrict. |
+| APP-02 | MUST | The user MUST be able to review and change the selected-app list from within Quran First. |
+| APP-03 | MUST | The user MUST be able to configure the temporary access duration that applies after a Quran task qualifies. |
+| APP-04 | MUST | The interface MUST describe this setting as access time after successful verification, not as the time apps remain locked. |
+| APP-05 | MUST | Quran First MUST show which apps are selected and whether focus control is ready to operate on the device. |
+| APP-06 | MUST | Quran First MUST explain when the operating system or a missing permission prevents an app from being selected or restricted. |
+| APP-07 | MUST | If no supported app is selected, Quran First MUST explain that focus control is not configured and MUST NOT imply that selected apps are being restricted. |
+
+The available duration options, minimum and maximum values, and whether the user can override the duration for an individual activity are **OPEN** decisions.
+
+## 6. Quran activity: tilawah and memorization
+
+| ID | Priority | Requirement |
+|---|---|---|
+| QUR-01 | MUST | The user MUST be able to start a tilawah activity. |
+| QUR-02 | MUST | The user MUST be able to start a memorization submission activity. |
+| QUR-03 | MUST | The app MUST make it clear which activity type the user is performing. |
+| QUR-04 | MUST | Quran recitation verification MUST initially target Hafs 'an 'Asim. |
+| QUR-05 | MUST | The app MUST provide a clear indication when it is recording or processing a recitation and when the submission is complete. |
+| QUR-06 | MUST | Audio used for AI verification MUST be processed on the user's device. Quran audio MUST NOT be uploaded for cloud inference. |
+| QUR-07 | MUST | The app MUST show the verification outcome in language understandable to a non-technical user. |
+| QUR-08 | MUST | The app MUST distinguish an attempted activity from an activity that passed verification. |
+| QUR-09 | MUST | Tilawah and memorization activity records MUST remain distinguishable in history and progress. |
+
+How users choose a passage, whether a task is assigned or self-selected, supported recording length, and the detailed interaction for each activity are **OPEN** decisions.
+
+## 7. Verification outcome and qualification
+
+A verification result and permission to unlock apps are related but distinct concepts. A technical result must not automatically grant access unless it satisfies the product's approved qualification policy.
+
+| ID | Priority | Requirement |
+|---|---|---|
+| VER-01 | MUST | Each submitted Quran activity MUST receive a clear outcome: qualifies, does not qualify, or uncertain/unable to determine. |
+| VER-02 | MUST | An activity marked does not qualify or uncertain MUST NOT trigger an automatic app unlock. |
+| VER-03 | MUST | The user MUST receive a concise explanation of the result or the reason the app could not determine it, to the extent supported by the verifier. |
+| VER-04 | MUST | The app MUST preserve the distinction between verification outcome and unlock outcome. |
+| VER-05 | OPEN | The qualification policy for imperfect-but-mostly-correct recitation, partial completion, retries, and required completion actions must be explicitly approved before implementation is treated as complete. |
+| VER-06 | OPEN | Exact verification thresholds, supported feedback detail, and the handling of low-confidence results must be defined and validated against the chosen Quran reference and verification engine. |
+
+No numerical accuracy threshold or “good enough” recitation policy is established by this document.
+
+## 8. Unlock, access timer, and re-lock
+
+| ID | Priority | Requirement |
+|---|---|---|
+| FOCUS-01 | MUST | Selected apps MUST remain restricted while the required Quran task is pending, subject to the capabilities and permissions of the selected operating system. |
+| FOCUS-02 | MUST | Only a qualifying Quran activity may trigger an unlock request. |
+| FOCUS-03 | MUST | After qualification, Quran First MUST request that the platform make the selected apps available. |
+| FOCUS-04 | MUST | The configured access timer MUST start only when the selected apps have actually become available, based on the platform's reliable confirmation or supported state indication. |
+| FOCUS-05 | MUST | The timer MUST represent elapsed access duration, not only time spent actively using one of the selected apps. |
+| FOCUS-06 | MUST | While temporary access is active, the user MUST be able to see the remaining access time in Quran First. |
+| FOCUS-07 | MUST | When the configured duration expires, Quran First MUST request that the selected apps be restricted again. |
+| FOCUS-08 | MUST | Quran First MUST distinguish a successful re-lock from a failed or unknown re-lock state. It MUST NOT claim that apps are locked when this has not been established. |
+| FOCUS-09 | MUST | A verification result alone MUST NOT be presented as proof that apps were successfully unlocked. |
+| FOCUS-10 | MUST | The app MUST communicate when permissions, operating-system limitations, or device state prevent reliable focus control. |
+| FOCUS-11 | OPEN | Recovery behavior for unlock failure, re-lock failure, device restart, force-stop, permission revocation, and operating-system background restrictions must be specified for the selected platform. |
+
+The exact platform mechanism and the degree of enforcement are platform-specific. Quran First MUST NOT promise an absolute or unbypassable app lock.
+
+## 9. Activity history, progress, and reports
+
+Progress and reporting are part of the initial product, but the first version should remain focused and easy to understand.
+
+| ID | Priority | Requirement |
+|---|---|---|
+| PROG-01 | MUST | Quran First MUST keep a dated history of Quran activities performed by the user. |
+| PROG-02 | MUST | Each history record MUST identify whether it was tilawah or memorization. |
+| PROG-03 | MUST | Each history record MUST distinguish attempted, verified/qualifying, not qualifying, and uncertain outcomes where applicable. |
+| PROG-04 | MUST | The user MUST be able to review their activity history in the app. |
+| PROG-05 | MUST | The user MUST be able to view a daily summary of Quran activity. |
+| PROG-06 | MUST | The user MUST be able to view a weekly summary of Quran activity. |
+| PROG-07 | MUST | Tilawah and memorization progress MUST be presented separately when their units or qualification rules differ. |
+| PROG-08 | MUST | Reports MUST be based on recorded activity and MUST NOT imply that an attempted activity passed verification. |
+| PROG-09 | SHOULD | The progress area SHOULD make it easy to understand consistency over time without requiring the user to interpret complex analytics. |
+| PROG-10 | OPEN | Exact measures, units, date boundaries, filters, charts, and whether reports can be exported or shared must be decided separately. |
+
+The product must not invent a single combined score that mixes tilawah and memorization without an approved and understandable definition.
+
+## 10. Privacy and data handling
+
+| ID | Priority | Requirement |
+|---|---|---|
+| DATA-01 | MUST | Quran audio MUST NOT be uploaded to a cloud service for AI inference. |
+| DATA-02 | MUST | The app MUST explain when audio is being captured and processed. |
+| DATA-03 | MUST | Any persistent storage of Quran audio requires an explicit product decision and clear user-facing disclosure. |
+| DATA-04 | MUST | The app MUST collect and retain only the data needed to provide the agreed Quran activity, history, and progress features. |
+| DATA-05 | OPEN | Exact retention, deletion, backup, export, and local data-protection rules must be defined before release. |
+
+## 11. Usability and reliability requirements
+
+- **USAB-01 — Low-friction setup:** A first-time user should be able to understand what setup remains without reading a long technical guide.
+- **USAB-02 — Clear system handoff:** When the operating system opens a system screen, Quran First should make it clear why the user is there and what to do next.
+- **USAB-03 — Automatic return handling:** Returning to Quran First should refresh the relevant permission and focus-control status automatically.
+- **USAB-04 — Honest state:** The interface must distinguish configured, active, pending, failed, and unknown states where those distinctions matter.
+- **RELY-01 — No false unlock:** An uncertain or non-qualifying verification outcome must not be treated as a qualifying result.
+- **RELY-02 — No false timer:** The access timer must not start before access actually takes effect.
+- **RELY-03 — No false re-lock:** The interface must not report re-lock success without a supported confirmation or state indication.
+- **PRIV-01 — Local inference:** Quran audio verification remains on-device in the initial product direction.
+
+Quantitative usability, latency, and reliability targets will be set after the first platform and implementation approach are evaluated.
+
+## 12. Initial acceptance checklist
+
+The first product build is not ready for acceptance until the following user-visible scenarios have been tested on the selected platform:
+
+1. A new user sees a guided setup checklist and understands why each required permission is needed.
+2. Permissions already enabled are recognized without unnecessary repeated requests.
+3. A direct system prompt, native picker, or the most specific supported Settings destination is used when available.
+4. Returning from system settings refreshes permission status automatically.
+5. A declined or revoked permission is shown honestly, with a clear recovery path where available.
+6. A user can select supported apps and configure temporary access duration.
+7. A non-qualifying or uncertain Quran activity does not unlock selected apps.
+8. A qualifying Quran activity triggers an unlock request.
+9. The access timer begins only after the platform indicates that access has taken effect.
+10. The selected apps are requested to re-lock when the configured access duration expires.
+11. Unlock and re-lock failures or unknown states are not presented as successes.
+12. Tilawah and memorization activities appear distinctly in history.
+13. Daily and weekly progress summaries reflect recorded activity and distinguish attempts from verified activities.
+14. Quran audio is not uploaded for cloud inference.
+
+## 13. Explicitly outside initial scope
+
+Unless separately approved, the initial product does not require:
+
+- managing another person's device or enterprise devices;
+- an absolute or unbypassable app lock;
+- cloud AI inference or cloud upload of Quran audio;
+- public social feeds, public leaderboards, or community competitions;
+- complex points, reward economies, or monetization;
+- advanced analytics beyond understandable activity history and basic daily/weekly summaries; or
+- a specific mobile platform before the platform-selection decision is made.
+
+## 14. Open product decisions
+
+These decisions must be resolved in the relevant design or technical work before the affected requirements can be considered implementation-ready:
+
+1. **Platform:** first-release operating system, supported versions, and required distribution approvals.
+2. **Permission inventory:** the exact platform capabilities and permissions required by the selected app-restriction design.
+3. **App selection:** supported app categories and any system restrictions on which apps can be selected.
+4. **Access duration:** available choices, range, and whether duration can vary per activity.
+5. **Quran task setup:** how tilawah and memorization passages are selected or assigned.
+6. **Qualification policy:** treatment of partial, imperfect, repeated, and uncertain recitations.
+7. **Verification references:** authoritative Quran text, audio reference, word segmentation, and licensing.
+8. **Failure recovery:** behavior after unlock/re-lock failure, device restart, force-stop, permission revocation, or background restrictions.
+9. **Progress metrics:** units and calculation rules for tilawah and memorization, and daily/weekly date boundaries.
+10. **Data lifecycle:** retention, deletion, backup, and export behavior.
+
+Do not resolve these questions by assumption. Record the decision and its rationale before treating the related requirement as final.
