@@ -140,8 +140,8 @@ Before recording, the user selects or accepts a memorization passage using the s
 
 1. A Quran activity receives a qualifying verification result.
 2. Quran First records the qualified activity and requests release of the focus restriction. If a selected app is currently covered, it requests that the Blocking Overlay be hidden. If no selected app is currently in the foreground, there may be no overlay to remove; the controller must still establish that the temporary-access state has been applied.
-3. If a selected app is in the foreground, Quran First verifies the overlay-removal operation and uses the documented best-available foreground/window signals to determine that no Quran First overlay remains over that app. These signals are not an Android guarantee that every interaction path will work.
-4. If no selected app is in the foreground, the controller verifies that no Blocking Overlay is attached or scheduled to cover an app while the temporary-access state is active.
+3. If a selected app is in the foreground, the controller must establish that no Quran First overlay remains attached over it and that no overlay is scheduled while temporary access is active. If an overlay was attached, this requires a successful hide request and the documented best-available foreground/window checks; if no overlay was attached, the controller must confirm that state and surface any focus-control limitation. These signals are not an Android guarantee that every interaction path will work.
+4. If no selected app is in the foreground, the controller confirms that no Blocking Overlay is attached or scheduled to cover a selected app while temporary access is active.
 5. **Only after the applicable release condition is established does the configured timer start.** If the condition remains unknown or failed, the Quran activity stays qualified but the timer is not shown as active.
 6. The user may use the selected apps while the timer is active.
 7. When the configured duration expires, Quran First changes the focus state back to pending.
@@ -183,8 +183,8 @@ flowchart TD
     M -->|No, uncertain, technical failure or cancelled| N[Show outcome; no access grant; keep pending focus behavior]
     N --> I
     M -->|Yes| O[Record qualified activity]
-    O --> P{Is a selected app foregrounded and covered?}
-    P -->|Yes| Q[Hide overlay and run app-state checks]
+    O --> P{Is a selected app foregrounded?}
+    P -->|Yes| Q[Confirm no overlay remains; hide it if attached and run app-state checks]
     P -->|No| R[Confirm no overlay is attached or scheduled]
     Q --> S{Is the release condition established?}
     R --> S
