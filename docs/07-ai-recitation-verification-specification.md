@@ -1,6 +1,6 @@
 # AI Recitation Verification Specification
 
-**Status:** Initial draft  
+**Status:** Approved by product owner; model, licensing, qualification, and validation release gates remain open  
 **Product:** Quran First  
 **Parent documents:** [Product Vision](01-product-vision.md) · [Product Requirements](03-product-requirements.md) · [Technical Architecture](05-technical-architecture.md) · [Quran Data & Progress Specification](06-quran-data-progress-specification.md)
 
@@ -162,9 +162,9 @@ The system should separate raw model output, assessment findings, and the final 
 | **NOT_QUALIFIED** | The available evidence shows that the activity did not meet the approved task policy. | No. |
 | **UNCERTAIN** | The system cannot reliably determine whether the activity qualifies. | No. |
 | **TECHNICAL_FAILURE** | Capture, audio quality, model execution, reference loading, or another technical step prevented a valid assessment. | No. |
-| **CANCELLED** | The user cancelled before a qualifying result was produced. | No. |
+| **CANCELLED** | The user cancelled the activity before a qualifying result was produced. This is an activity/application-layer terminal status, not an AI verifier assessment outcome. | No. |
 
-The verifier must not return QUALIFIED solely because it recognized some of the selected passage. Passage completion and the approved qualification policy must also be satisfied.
+The verifier returns only QUALIFIED, NOT_QUALIFIED, UNCERTAIN, or TECHNICAL_FAILURE. If the user cancels before a verifier result is produced, the activity/application layer records CANCELLED. The verifier must not return QUALIFIED solely because it recognized some of the selected passage. Passage completion and the approved qualification policy must also be satisfied.
 
 ### 7.2 Supporting assessment fields
 
@@ -174,7 +174,7 @@ A structured assessment may include:
 |---|---|
 | Activity ID and type | Links the assessment to tilawah or memorization attempt. |
 | Passage reference | Identifies the exact Quran edition, surah, and ayah range. |
-| Outcome | One of the top-level outcomes above. |
+| Outcome | One of the verifier assessment outcomes above; CANCELLED is recorded separately by the activity/application layer. |
 | Passage coverage | Indicates which expected portions were aligned, unclear, or not detected. |
 | Findings | List of supported observations, each linked to a passage location or time range. |
 | Confidence/calibration state | Indicates whether the result is within a validated operating range. |
@@ -530,10 +530,10 @@ Before a production release, the verification implementation must demonstrate:
 2. The model processes audio locally and the application does not send Quran audio to a server.
 3. The user explicitly starts capture and sees when recording is active.
 4. Capture stops on user stop/cancel and on relevant lifecycle interruption.
-5. The result distinguishes QUALIFIED, NOT_QUALIFIED, UNCERTAIN, TECHNICAL_FAILURE, and CANCELLED.
+5. The activity history distinguishes QUALIFIED, NOT_QUALIFIED, UNCERTAIN, TECHNICAL_FAILURE, and CANCELLED. CANCELLED is recorded by the activity/application layer, not emitted as an AI assessment.
 6. The verifier cannot directly control the focus controller, overlay, timer, or progress state.
 7. Only the application layer applies the approved qualification policy.
-8. A qualified result does not start the app-access timer until the focus controller confirms that the overlay is hidden and the selected app is usable.
+8. A qualified result does not start the app-access timer until the focus controller establishes the applicable access-release condition defined in Documents 3–5: overlay removal plus best-available app-state checks when a selected app is foregrounded, or no overlay attached/scheduled when no selected app is foregrounded.
 9. Failed, uncertain, technical-failure, and cancelled attempts do not advance verified Quran progress.
 10. Each result can be traced to the exact model, reference content, and qualification-policy versions.
 11. The enabled feedback categories pass the approved validation gate on representative adult Indonesian phone recordings.
@@ -556,7 +556,7 @@ Before a production release, the verification implementation must demonstrate:
 9. Supported Android device performance baseline and model-size limit.
 10. First-use model download, background model update, and offline operation requirements.
 11. Whether memorization mode hides the selected text during the attempt.
-12. Exact diagnostic and anonymous telemetry policy, if any.
+12. Baseline telemetry/analytics is excluded under Document 9. Any future optional diagnostic sharing must be user-initiated, separately approved, and exclude audio, transcripts, voice-derived data, Quran activity details, and selected-app history.
 13. Validation-dataset governance, consent, access, retention, and expert-review process.
 14. User-facing Indonesian wording and feedback detail.
 
