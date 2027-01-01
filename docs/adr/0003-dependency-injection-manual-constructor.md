@@ -1,6 +1,6 @@
 # ADR-0003: Dependency Injection — Manual Constructor Injection First
 
-- **Status:** PROPOSED — pending product-owner approval and prototype validation
+- **Status:** ACCEPTED FOR ANDROID PROTOTYPE — product-owner approval received 2 January 2027; production acceptance remains conditional on prototype validation
 - **Date:** 27 December 2026
 - **Decision owner:** Product owner + Android lead
 - **Scope:** Dependency construction and lifecycle wiring
@@ -32,6 +32,10 @@ Revisit Hilt when one or more evidence-based triggers occur:
 - Build-time graph validation and standardized Android lifecycle scopes justify the build/plugin cost.
 
 If adopted later, Hilt is the first framework to evaluate because it is the official Android-recommended integration and validates graph construction at compile time. Koin remains an alternative if runtime module loading or multiplatform sharing becomes a concrete requirement; neither is needed now.
+
+## Product-owner approval record
+
+**2 January 2027:** The product owner explicitly approved manual constructor injection with one explicit composition root as the Quran First Android prototype baseline. Do not add Hilt, Koin, a global service locator, or mutable singleton registry unless concrete dependency-graph complexity justifies a new ADR and explicit owner approval. Production acceptance remains subject to lifecycle and maintainability validation.
 
 ## Consequences
 
