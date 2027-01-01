@@ -4,6 +4,7 @@ import com.agasmus.quranfirst.domain.onboarding.OnboardingCapabilityProvider
 import com.agasmus.quranfirst.domain.onboarding.OnboardingCapabilityStatus
 import com.agasmus.quranfirst.domain.onboarding.OnboardingRepository
 import com.agasmus.quranfirst.domain.onboarding.PermissionSettingsLauncher
+import com.agasmus.quranfirst.domain.onboarding.SettingsLaunchResult
 import com.agasmus.quranfirst.navigation.StartDestination
 import com.agasmus.quranfirst.navigation.StartDestinationResolver
 
@@ -19,7 +20,9 @@ class OnboardingCoordinator(
 
     fun capabilityStatus(): OnboardingCapabilityStatus = capabilityProvider.currentStatus()
 
-    fun openUsageAccessSettings() = permissionSettingsLauncher.openUsageAccessSettings()
+    fun openUsageAccessSettings(): SettingsLaunchResult =
+        permissionSettingsLauncher.openUsageAccessSettings()
 
-    fun openDisplayOverOtherAppsSettings() = permissionSettingsLauncher.openDisplayOverOtherAppsSettings()
+    fun openDisplayOverOtherAppsSettings(): SettingsLaunchResult =
+        permissionSettingsLauncher.openDisplayOverOtherAppsSettings()
 }
