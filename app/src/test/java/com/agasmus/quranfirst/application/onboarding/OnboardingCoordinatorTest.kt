@@ -5,6 +5,7 @@ import com.agasmus.quranfirst.domain.onboarding.OnboardingCapabilityProvider
 import com.agasmus.quranfirst.domain.onboarding.OnboardingCapabilityStatus
 import com.agasmus.quranfirst.domain.onboarding.OnboardingRepository
 import com.agasmus.quranfirst.domain.onboarding.PermissionSettingsLauncher
+import com.agasmus.quranfirst.domain.onboarding.SettingsLaunchResult
 import com.agasmus.quranfirst.navigation.StartDestination
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -65,12 +66,14 @@ class OnboardingCoordinatorTest {
         var usageSettingsOpened = false
         var overlaySettingsOpened = false
 
-        override fun openUsageAccessSettings() {
+        override fun openUsageAccessSettings(): SettingsLaunchResult {
             usageSettingsOpened = true
+            return SettingsLaunchResult.REQUESTED
         }
 
-        override fun openDisplayOverOtherAppsSettings() {
+        override fun openDisplayOverOtherAppsSettings(): SettingsLaunchResult {
             overlaySettingsOpened = true
+            return SettingsLaunchResult.REQUESTED
         }
     }
 }
