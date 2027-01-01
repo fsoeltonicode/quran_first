@@ -29,7 +29,6 @@ import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,7 +42,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -54,6 +52,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.agasmus.quranfirst.application.onboarding.OnboardingCoordinator
 import com.agasmus.quranfirst.domain.onboarding.CapabilityState
+import com.agasmus.quranfirst.navigation.StartDestination
 
 private enum class AppScreen {
     WELCOME,
@@ -335,37 +334,6 @@ private fun ReviewStatus(label: String, value: String) {
     }
 }
 
-
-@Composable
-private fun OnboardingFeature(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    title: String,
-    description: String,
-) {
-    GlassCard(modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            Surface(
-                shape = RoundedCornerShape(15.dp),
-                color = Mint.copy(alpha = 0.13f),
-                modifier = Modifier.size(46.dp),
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(icon, contentDescription = null, tint = Mint)
-                }
-            }
-            Column(modifier = Modifier.weight(1f)) {
-                Text(title, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
-                Spacer(Modifier.height(4.dp))
-                Text(description, color = SoftText, fontSize = 12.sp, lineHeight = 18.sp)
-            }
-            Icon(Icons.Filled.CheckCircle, null, tint = Mint.copy(alpha = 0.75f), modifier = Modifier.size(18.dp))
-        }
-    }
-}
 
 @Composable
 private fun DashboardScreen() {
