@@ -8,26 +8,26 @@ import sys
 SOURCE_ROOT = Path("app/src/main/java")
 RULES = {
     "domain": [
-        r"^import android\\.",
-        r"^import androidx\\.(?!annotation\\.)",
-        r"^import dev\\.tilawa\\.",
-        r"^import (?:androidx\\.room|okhttp3|retrofit2)\\.",
+        r"^import android\.",
+        r"^import androidx\.(?!annotation\.)",
+        r"^import dev\.tilawa\.",
+        r"^import (?:androidx\.room|okhttp3|retrofit2)\.",
     ],
     "application": [
-        r"^import android\\.",
-        r"^import androidx\\.(?:compose|room|activity|appcompat)\\.",
-        r"^import com\\.agasmus\\.quranfirst\\.(?:data|platform\\.android)\\.",
-        r"^import dev\\.tilawa\\.",
+        r"^import android\.",
+        r"^import androidx\.(?:compose|room|activity|appcompat)\.",
+        r"^import com\.agasmus\.quranfirst\.(?:data|platform\.android)\.",
+        r"^import dev\.tilawa\.",
     ],
     "presentation": [
-        r"^import com\\.agasmus\\.quranfirst\\.(?:data|platform\\.android)\\.",
-        r"^import android\\.(?:app|content|provider|view|appops)\\.",
-        r"^import androidx\\.(?:room|work|service)\\.",
-        r"^import dev\\.tilawa\\.",
+        r"^import com\.agasmus\.quranfirst\.(?:data|platform\.android)\.",
+        r"^import android\.(?:app|content|provider|view|appops)\.",
+        r"^import androidx\.(?:room|work|service)\.",
+        r"^import dev\.tilawa\.",
     ],
     "data": [
-        r"^import com\\.agasmus\\.quranfirst\\.(?:presentation|application)\\.",
-        r"^import dev\\.tilawa\\.",
+        r"^import com\.agasmus\.quranfirst\.(?:presentation|application)\.",
+        r"^import dev\.tilawa\.",
     ],
 }
 
@@ -63,7 +63,7 @@ def main() -> int:
 
     if violations:
         print("Architecture quality gate FAILED:")
-        print("\\n".join(violations))
+        print("\n".join(violations))
         return 1
 
     print("Architecture quality gate PASSED: no forbidden inward-layer dependencies found.")
