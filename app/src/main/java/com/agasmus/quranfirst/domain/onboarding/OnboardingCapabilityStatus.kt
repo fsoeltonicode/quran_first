@@ -11,7 +11,9 @@ interface OnboardingCapabilityProvider {
     fun currentStatus(): OnboardingCapabilityStatus
 }
 
+enum class SettingsLaunchResult { REQUESTED, UNAVAILABLE }
+
 interface PermissionSettingsLauncher {
-    fun openUsageAccessSettings()
-    fun openDisplayOverOtherAppsSettings()
+    fun openUsageAccessSettings(): SettingsLaunchResult
+    fun openDisplayOverOtherAppsSettings(): SettingsLaunchResult
 }
