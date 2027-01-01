@@ -5,18 +5,16 @@ import com.agasmus.quranfirst.domain.onboarding.OnboardingCapabilityStatus
 import com.agasmus.quranfirst.domain.onboarding.OnboardingRepository
 import com.agasmus.quranfirst.domain.onboarding.PermissionSettingsLauncher
 import com.agasmus.quranfirst.domain.onboarding.SettingsLaunchResult
-import com.agasmus.quranfirst.navigation.StartDestination
-import com.agasmus.quranfirst.navigation.StartDestinationResolver
+import kotlinx.coroutines.flow.Flow
 
 class OnboardingCoordinator(
     private val repository: OnboardingRepository,
     private val capabilityProvider: OnboardingCapabilityProvider,
     private val permissionSettingsLauncher: PermissionSettingsLauncher,
 ) {
-    fun startDestination(): StartDestination =
-        StartDestinationResolver.resolve(repository.isCompleted())
+    fun onboardingCompleted(): Flow<Boolean> = repository.completionState()
 
-    fun completeOnboarding() = repository.markCompleted()
+    suspend fun completeOnboarding() = repository.markCompleted()
 
     fun capabilityStatus(): OnboardingCapabilityStatus = capabilityProvider.currentStatus()
 
