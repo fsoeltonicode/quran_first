@@ -1,6 +1,5 @@
 package com.agasmus.quranfirst
 
-import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -50,11 +49,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.agasmus.quranfirst.application.onboarding.OnboardingCoordinator
+import com.agasmus.quranfirst.data.local.PreferencesOnboardingRepository
 import com.agasmus.quranfirst.navigation.StartDestination
-import com.agasmus.quranfirst.navigation.StartDestinationResolver
-
-private const val PREFERENCES_NAME = "quran_first_preferences"
-private const val ONBOARDING_COMPLETED = "onboarding_completed"
 
 private enum class AppScreen {
     WELCOME,
@@ -78,20 +75,15 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun QuranFirstApp() {
     val context = androidx.compose.ui.platform.LocalContext.current
-    val preferences = remember {
-        context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
-    }
-    var hasCompletedOnboarding by remember {
-        mutableStateOf(preferences.getBoolean(ONBOARDING_COMPLETED, false))
+    val onboardingCoordinator = remember {
+        OnboardingCoordinator(PreferencesOnboardingRepository(context))
     }
     var screen by remember { mutableStateOf(AppScreen.WELCOME) }
 
     when (screen) {
         AppScreen.WELCOME -> WelcomeScreen(
             onContinue = {
-                screen = when (
-                    StartDestinationResolver.resolve(hasCompletedOnboarding)
-                ) {
+                screen = when (onboardingCoordinator.startDestination()) {
                     StartDestination.ONBOARDING -> AppScreen.ONBOARDING
                     StartDestination.DASHBOARD -> AppScreen.DASHBOARD
                 }
@@ -100,8 +92,7 @@ private fun QuranFirstApp() {
 
         AppScreen.ONBOARDING -> OnboardingScreen(
             onComplete = {
-                preferences.edit().putBoolean(ONBOARDING_COMPLETED, true).apply()
-                hasCompletedOnboarding = true
+                onboardingCoordinator.completeOnboarding()
                 screen = AppScreen.DASHBOARD
             },
         )
