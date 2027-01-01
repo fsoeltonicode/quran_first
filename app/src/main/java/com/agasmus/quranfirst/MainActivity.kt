@@ -1,6 +1,11 @@
 package com.agasmus.quranfirst
 
 import android.os.Bundle
+import android.app.AppOpsManager
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.BorderStroke
@@ -183,67 +188,171 @@ private fun WelcomeScreen(onContinue: () -> Unit) {
 
 @Composable
 private fun OnboardingScreen(onComplete: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var currentStep by remember { mutableStateOf(0) }
+    var usageAccessGranted by remember { mutableStateOf(hasUsageAccess(context)) }
+    var overlayGranted by remember { mutableStateOf(Settings.canDrawOverlays(context)) }
+
+    LaunchedEffect(currentStep) {
+        usageAccessGranted = hasUsageAccess(context)
+        overlayGranted = Settings.canDrawOverlays(context)
+    }
+
+    val steps = listOf("Fokus", "Izin", "Aplikasi", "Durasi", "Review")
     AppBackground {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 24.dp, vertical = 30.dp),
-            verticalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
             BrandHeader()
-
-            Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                Text(
-                    "YOUR JOURNEY STARTS HERE",
-                    color = Mint,
-                    fontSize = 11.sp,
-                    letterSpacing = 2.sp,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    "Sedikit demi\nsedikit, jadi dekat.",
-                    color = Color.White,
-                    fontSize = 34.sp,
-                    lineHeight = 40.sp,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    "Quran First membantumu memberi ruang untuk Al-Qur’an di tengah kesibukan.",
-                    color = SoftText,
-                    fontSize = 15.sp,
-                    lineHeight = 24.sp,
-                )
-                Spacer(Modifier.height(6.dp))
-                OnboardingFeature(
-                    icon = Icons.Filled.MenuBook,
-                    title = "Bangun rutinitas Quran",
-                    description = "Mulai dari tilawah dan hafalan sesuai ritmemu.",
-                )
-                OnboardingFeature(
-                    icon = Icons.Filled.Timer,
-                    title = "Kelola waktu fokus",
-                    description = "Beri jeda yang sehat dari aplikasi pengalih perhatian.",
-                )
-                OnboardingFeature(
-                    icon = Icons.Filled.ShieldMoon,
-                    title = "Privasi tetap terjaga",
-                    description = "Pengalaman dirancang local-first di perangkatmu.",
-                )
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("PENGATURAN AWAL", color = Mint, fontSize = 11.sp, letterSpacing = 2.sp, fontWeight = FontWeight.Bold)
+                Text("Siapkan ruang untuk Quran.", color = Color.White, fontSize = 27.sp, lineHeight = 33.sp, fontWeight = FontWeight.Bold)
+                HorizontalOnboardingStepper(currentStep, steps)
             }
 
-            Column {
-                PrimaryButton(text = "Selesaikan onboarding", onClick = onComplete)
-                Spacer(Modifier.height(12.dp))
-                Text(
-                    "Kamu bisa menyesuaikan perjalananmu nanti.",
-                    color = SoftText,
-                    fontSize = 12.sp,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+            GlassCard(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    when (currentStep) {
+                        0 -> {
+                            StepEyebrow("01 / FOCUS CONTROL")
+                            Text("Fokus tanpa kehilangan kendali.", color = Color.White, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)
+                            Text("Quran First dirancang membantumu mengurangi gangguan saat waktu tilawah atau hafalan. Pembatasan aplikasi bekerja sebagai overlay di layar, bukan menangguhkan atau mengunci sistem Android.", color = SoftText, fontSize = 14.sp, lineHeight = 22.sp)
+                            InfoLine("Kamu tetap mengendalikan perangkat dan pengaturan Android.")
+                            InfoLine("Navigasi sistem, notifikasi, atau pencabutan izin dapat membatasi Focus Control.")
+                            InfoLine("Fitur Quran tetap dapat digunakan meskipun Focus Control belum tersedia.")
+                        }
+                        1 -> {
+                            StepEyebrow("02 / PERMISSIONS")
+                            Text("Periksa akses perangkat.", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                            Text("Akses berikut adalah kandidat untuk pengujian Focus Control. Status diperiksa di perangkat; izin tidak akan diberikan otomatis.", color = SoftText, fontSize = 13.sp, lineHeight = 20.sp)
+                            PermissionStatusCard("Usage Access", "Membantu aplikasi mengenali aplikasi yang sedang digunakan.", usageAccessGranted) {
+                                context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+                            }
+                            PermissionStatusCard("Display over other apps", "Mengizinkan tampilan overlay di atas aplikasi lain.", overlayGranted) {
+                                context.startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + context.packageName)))
+                            }
+                            Text("Kebutuhan akhir izin masih mengikuti validasi Focus Control pada perangkat.", color = SoftText, fontSize = 11.sp, lineHeight = 16.sp)
+                        }
+                        2 -> {
+                            StepEyebrow("03 / APP SELECTION")
+                            Text("Pilih aplikasi yang ingin dibatasi.", color = Color.White, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)
+                            Text("Pemilih aplikasi belum diaktifkan pada build ini. Daftar aplikasi dan mekanisme pemilihannya masih menunggu validasi kompatibilitas Android.", color = SoftText, fontSize = 14.sp, lineHeight = 22.sp)
+                            InfoLine("Belum ada aplikasi yang dipilih.")
+                            InfoLine("Quran First tidak akan mengklaim pembatasan aktif sebelum fitur ini benar-benar tersedia.")
+                        }
+                        3 -> {
+                            StepEyebrow("04 / TEMPORARY ACCESS")
+                            Text("Atur durasi akses sementara.", color = Color.White, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)
+                            Text("Durasi akses sementara digunakan setelah aktivitas Quran berhasil diverifikasi. Pilihan durasi belum ditetapkan pada spesifikasi produk, jadi belum ada nilai yang bisa dipilih di build ini.", color = SoftText, fontSize = 14.sp, lineHeight = 22.sp)
+                            InfoLine("Belum ada durasi yang dikonfigurasi.")
+                            InfoLine("Timer tidak akan dimulai sebelum syarat pelepasan akses tervalidasi.")
+                        }
+                        else -> {
+                            StepEyebrow("05 / REVIEW")
+                            Text("Periksa pengaturan awalmu.", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                            ReviewStatus("Usage Access", if (usageAccessGranted) "Terdeteksi aktif" else "Belum aktif")
+                            ReviewStatus("Display over other apps", if (overlayGranted) "Terdeteksi aktif" else "Belum aktif")
+                            ReviewStatus("Aplikasi dibatasi", "Belum dikonfigurasi")
+                            ReviewStatus("Durasi akses", "Belum dikonfigurasi")
+                            Text("Focus Control belum dinyatakan siap. Kamu tetap bisa masuk dan menggunakan fitur Quran yang tersedia.", color = SoftText, fontSize = 13.sp, lineHeight = 20.sp)
+                        }
+                    }
+                }
+            }
+
+            Spacer(Modifier.weight(1f))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (currentStep > 0) {
+                    Button(
+                        onClick = { currentStep -= 1 },
+                        modifier = Modifier.weight(0.9f).height(56.dp),
+                        shape = RoundedCornerShape(17.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.10f), contentColor = Color.White),
+                    ) { Text("Kembali", fontWeight = FontWeight.SemiBold) }
+                }
+                Button(
+                    onClick = { if (currentStep < steps.lastIndex) currentStep += 1 else onComplete() },
+                    modifier = Modifier.weight(1.4f).height(56.dp),
+                    shape = RoundedCornerShape(17.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Mint, contentColor = DeepGreen),
+                ) {
+                    Text(if (currentStep == steps.lastIndex) "Masuk ke Quran First" else "Lanjut", fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.size(8.dp))
+                    Icon(Icons.Filled.ArrowForward, null, modifier = Modifier.size(18.dp))
+                }
+            }
+            Text("Langkah " + (currentStep + 1) + " dari " + steps.size, color = Color.White.copy(alpha = 0.45f), fontSize = 11.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        }
+    }
+}
+
+@Composable
+private fun HorizontalOnboardingStepper(currentStep: Int, steps: List<String>) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            steps.forEachIndexed { index, _ ->
+                Surface(
+                    modifier = Modifier.size(27.dp),
+                    shape = CircleShape,
+                    color = when { index < currentStep -> Mint; index == currentStep -> Mint.copy(alpha = 0.22f); else -> Color.White.copy(alpha = 0.08f) },
+                    border = BorderStroke(1.dp, if (index <= currentStep) Mint.copy(alpha = 0.8f) else Color.White.copy(alpha = 0.18f)),
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(if (index < currentStep) "✓" else (index + 1).toString(), color = if (index < currentStep) DeepGreen else Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+                if (index < steps.lastIndex) Box(modifier = Modifier.weight(1f).height(2.dp).background(if (index < currentStep) Mint else Color.White.copy(alpha = 0.15f)))
+            }
+        }
+        Row {
+            steps.forEachIndexed { index, label ->
+                Text(label, modifier = Modifier.weight(1f), color = if (index == currentStep) Mint else SoftText.copy(alpha = 0.7f), fontSize = 9.sp, fontWeight = if (index == currentStep) FontWeight.Bold else FontWeight.Normal, textAlign = when (index) { 0 -> TextAlign.Start; steps.lastIndex -> TextAlign.End; else -> TextAlign.Center }, maxLines = 1)
             }
         }
     }
+}
+
+@Composable
+private fun StepEyebrow(text: String) {
+    Text(text, color = Mint, fontSize = 10.sp, letterSpacing = 1.6.sp, fontWeight = FontWeight.Bold)
+}
+
+@Composable
+private fun InfoLine(text: String) {
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
+        Icon(Icons.Filled.CheckCircle, null, tint = Mint.copy(alpha = 0.8f), modifier = Modifier.size(17.dp))
+        Text(text, color = SoftText, fontSize = 12.sp, lineHeight = 18.sp)
+    }
+}
+
+@Composable
+private fun PermissionStatusCard(title: String, description: String, granted: Boolean, onClick: () -> Unit) {
+    GlassCard(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(title, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                Text(if (granted) "AKTIF" else "PERLU CEK", color = if (granted) Mint else Color(0xFFFFD28A), fontSize = 9.sp, fontWeight = FontWeight.Bold)
+            }
+            Text(description, color = SoftText, fontSize = 11.sp, lineHeight = 16.sp)
+            Button(onClick = onClick, modifier = Modifier.fillMaxWidth().height(42.dp), shape = RoundedCornerShape(13.dp), colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.10f), contentColor = Mint)) {
+                Text(if (granted) "Buka pengaturan" else "Periksa / aktifkan", fontSize = 12.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReviewStatus(label: String, value: String) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+        Text(label, color = SoftText, fontSize = 12.sp)
+        Text(value, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+private fun hasUsageAccess(context: Context): Boolean {
+    val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
+    return appOps.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), context.packageName) == AppOpsManager.MODE_ALLOWED
 }
 
 @Composable
