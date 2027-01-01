@@ -171,8 +171,7 @@ private fun WelcomeScreen(onContinue: () -> Unit) {
 private fun OnboardingScreen(coordinator: OnboardingCoordinator, lifecycle: Lifecycle, onComplete: () -> Unit) {
     var currentStep by remember { mutableStateOf(0) }
     var capabilityStatus by remember { mutableStateOf(coordinator.capabilityStatus()) }
-    val usageAccessGranted = capabilityStatus.usageAccess == CapabilityState.READY
-    val overlayGranted = capabilityStatus.displayOverOtherApps == CapabilityState.READY
+    var settingsMessage by remember { mutableStateOf<String?>(null) }
 
     DisposableEffect(lifecycle, coordinator) {
         val observer = LifecycleEventObserver { _, event ->
@@ -210,11 +209,14 @@ private fun OnboardingScreen(coordinator: OnboardingCoordinator, lifecycle: Life
                             StepEyebrow("02 / PERMISSIONS")
                             Text("Periksa akses perangkat.", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                             Text("Akses berikut adalah kandidat untuk pengujian Focus Control. Status diperiksa di perangkat; izin tidak akan diberikan otomatis.", color = SoftText, fontSize = 13.sp, lineHeight = 20.sp)
-                            PermissionStatusCard("Usage Access", "Membantu aplikasi mengenali aplikasi yang sedang digunakan.", usageAccessGranted) {
-                                coordinator.openUsageAccessSettings()
+                            PermissionStatusCard("Usage Access", "Membantu aplikasi mengenali aplikasi yang sedang digunakan.", capabilityStatus.usageAccess) {
+                                settingsMessage = settingsLaunchMessage(coordinator.openUsageAccessSettings())
                             }
-                            PermissionStatusCard("Display over other apps", "Mengizinkan tampilan overlay di atas aplikasi lain.", overlayGranted) {
-                                coordinator.openDisplayOverOtherAppsSettings()
+                            PermissionStatusCard("Display over other apps", "Mengizinkan tampilan overlay di atas aplikasi lain.", capabilityStatus.displayOverOtherApps) {
+                                settingsMessage = settingsLaunchMessage(coordinator.openDisplayOverOtherAppsSettings())
+                            }
+                            settingsMessage?.let {
+                                Text(it, color = SoftText, fontSize = 11.sp, lineHeight = 16.sp)
                             }
                             Text("Kebutuhan akhir izin masih mengikuti validasi Focus Control pada perangkat.", color = SoftText, fontSize = 11.sp, lineHeight = 16.sp)
                         }
@@ -235,8 +237,8 @@ private fun OnboardingScreen(coordinator: OnboardingCoordinator, lifecycle: Life
                         else -> {
                             StepEyebrow("05 / REVIEW")
                             Text("Periksa pengaturan awalmu.", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                            ReviewStatus("Usage Access", if (usageAccessGranted) "Terdeteksi aktif" else "Belum aktif")
-                            ReviewStatus("Display over other apps", if (overlayGranted) "Terdeteksi aktif" else "Belum aktif")
+                            ReviewStatus("Usage Access", capabilityLabel(capabilityStatus.usageAccess))
+                            ReviewStatus("Display over other apps", capabilityLabel(capabilityStatus.displayOverOtherApps))
                             ReviewStatus("Aplikasi dibatasi", "Belum dikonfigurasi")
                             ReviewStatus("Durasi akses", "Belum dikonfigurasi")
                             Text("Focus Control belum dinyatakan siap. Kamu tetap bisa masuk dan menggunakan fitur Quran yang tersedia.", color = SoftText, fontSize = 13.sp, lineHeight = 20.sp)
@@ -311,19 +313,41 @@ private fun InfoLine(text: String) {
 }
 
 @Composable
-private fun PermissionStatusCard(title: String, description: String, granted: Boolean, onClick: () -> Unit) {
+private fun PermissionStatusCard(title: String, description: String, state: CapabilityState, onClick: () -> Unit) {
+    val statusLabel = when (state) {
+        CapabilityState.READY -> "SIAP"
+        CapabilityState.ACTION_REQUIRED -> "IZIN BELUM AKTIF"
+        CapabilityState.UNAVAILABLE -> "TIDAK TERSEDIA"
+    }
+    val statusColor = when (state) {
+        CapabilityState.READY -> Mint
+        CapabilityState.ACTION_REQUIRED -> Color(0xFFFFD28A)
+        CapabilityState.UNAVAILABLE -> Color(0xFFFF9B9B)
+    }
+    val actionLabel = if (state == CapabilityState.READY) "Buka pengaturan" else "Coba pengaturan"
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(title, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, modifier = Modifier.weight(1f))
-                Text(if (granted) "AKTIF" else "PERLU CEK", color = if (granted) Mint else Color(0xFFFFD28A), fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                Text(statusLabel, color = statusColor, fontSize = 9.sp, fontWeight = FontWeight.Bold)
             }
             Text(description, color = SoftText, fontSize = 11.sp, lineHeight = 16.sp)
             Button(onClick = onClick, modifier = Modifier.fillMaxWidth().height(42.dp), shape = RoundedCornerShape(13.dp), colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.10f), contentColor = Mint)) {
-                Text(if (granted) "Buka pengaturan" else "Periksa / aktifkan", fontSize = 12.sp)
+                Text(actionLabel, fontSize = 12.sp)
             }
         }
     }
+}
+
+private fun capabilityLabel(state: CapabilityState): String = when (state) {
+    CapabilityState.READY -> "Terdeteksi aktif"
+    CapabilityState.ACTION_REQUIRED -> "Belum aktif"
+    CapabilityState.UNAVAILABLE -> "Tidak tersedia"
+}
+
+private fun settingsLaunchMessage(result: com.agasmus.quranfirst.domain.onboarding.SettingsLaunchResult): String = when (result) {
+    com.agasmus.quranfirst.domain.onboarding.SettingsLaunchResult.REQUESTED -> "Permintaan membuka pengaturan Android telah dikirim."
+    com.agasmus.quranfirst.domain.onboarding.SettingsLaunchResult.UNAVAILABLE -> "Halaman pengaturan tidak tersedia pada perangkat ini."
 }
 
 @Composable
