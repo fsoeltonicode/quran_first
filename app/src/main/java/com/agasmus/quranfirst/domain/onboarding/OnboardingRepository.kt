@@ -1,6 +1,8 @@
 package com.agasmus.quranfirst.domain.onboarding
 
+import kotlinx.coroutines.flow.Flow
+
 interface OnboardingRepository {
-    fun isCompleted(): Boolean
-    fun markCompleted()
+    fun completionState(): Flow<Boolean>
+    suspend fun markCompleted()
 }
