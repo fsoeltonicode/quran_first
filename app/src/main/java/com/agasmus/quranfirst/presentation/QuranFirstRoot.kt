@@ -32,9 +32,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,7 +53,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.agasmus.quranfirst.application.onboarding.OnboardingCoordinator
 import com.agasmus.quranfirst.domain.onboarding.CapabilityState
-import com.agasmus.quranfirst.navigation.StartDestination
+import kotlinx.coroutines.launch
 
 private enum class AppScreen {
     WELCOME,
@@ -62,14 +64,14 @@ private enum class AppScreen {
 @Composable
 fun QuranFirstRoot(onboardingCoordinator: OnboardingCoordinator, lifecycle: Lifecycle) {
     var screen by remember { mutableStateOf(AppScreen.WELCOME) }
+    val onboardingCompleted by onboardingCoordinator.onboardingCompleted().collectAsState(initial = null)
+    val coroutineScope = rememberCoroutineScope()
 
     when (screen) {
         AppScreen.WELCOME -> WelcomeScreen(
+            canContinue = onboardingCompleted != null,
             onContinue = {
-                screen = when (onboardingCoordinator.startDestination()) {
-                    StartDestination.ONBOARDING -> AppScreen.ONBOARDING
-                    StartDestination.DASHBOARD -> AppScreen.DASHBOARD
-                }
+                screen = if (onboardingCompleted == true) AppScreen.DASHBOARD else AppScreen.ONBOARDING
             },
         )
 
@@ -77,8 +79,10 @@ fun QuranFirstRoot(onboardingCoordinator: OnboardingCoordinator, lifecycle: Life
             coordinator = onboardingCoordinator,
             lifecycle = lifecycle,
             onComplete = {
-                onboardingCoordinator.completeOnboarding()
-                screen = AppScreen.DASHBOARD
+                coroutineScope.launch {
+                    onboardingCoordinator.completeOnboarding()
+                    screen = AppScreen.DASHBOARD
+                }
             },
         )
 
@@ -87,7 +91,7 @@ fun QuranFirstRoot(onboardingCoordinator: OnboardingCoordinator, lifecycle: Life
 }
 
 @Composable
-private fun WelcomeScreen(onContinue: () -> Unit) {
+private fun WelcomeScreen(canContinue: Boolean, onContinue: () -> Unit) {
     AppBackground {
         Column(
             modifier = Modifier
@@ -151,7 +155,7 @@ private fun WelcomeScreen(onContinue: () -> Unit) {
             }
 
             Column {
-                PrimaryButton(text = "Mulai perjalanan", onClick = onContinue)
+                PrimaryButton(text = if (canContinue) "Mulai perjalanan" else "Memuat...", onClick = onContinue, enabled = canContinue)
                 Spacer(Modifier.height(14.dp))
                 Text(
                     text = "QURAN FIRST  •  A MORE INTENTIONAL DAY",
@@ -465,9 +469,10 @@ private fun BrandHeader() {
 }
 
 @Composable
-private fun PrimaryButton(text: String, onClick: () -> Unit) {
+private fun PrimaryButton(text: String, onClick: () -> Unit, enabled: Boolean = true) {
     Button(
         onClick = onClick,
+        enabled = enabled,
         modifier = Modifier
             .fillMaxWidth()
             .height(58.dp),
