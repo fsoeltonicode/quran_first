@@ -7,6 +7,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -419,6 +420,7 @@ private fun GlassCard(
         modifier = modifier
             .clip(RoundedCornerShape(24.dp))
             .background(Color.White.copy(alpha = 0.075f))
+            .border(BorderStroke(1.dp, Color.White.copy(alpha = 0.13f)), RoundedCornerShape(24.dp))
             .background(
                 Brush.linearGradient(
                     listOf(Color.White.copy(alpha = 0.035f), Color.White.copy(alpha = 0.005f)),
