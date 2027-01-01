@@ -1,6 +1,6 @@
 # ADR-0002: Local Persistence — Room + DataStore
 
-- **Status:** PRODUCT-OWNER APPROVED IN PRINCIPLE — 31 December 2026; implementation remains gated by migration, corruption, backup, encryption, deletion and device validation
+- **Status:** ACCEPTED FOR ANDROID PROTOTYPE — product-owner approval reaffirmed 2 January 2027; implementation remains gated by migration, corruption, backup, encryption, deletion and device validation
 - **Date:** 27 December 2026
 - **Decision owner:** Product owner + Android/data lead
 - **Scope:** Quran First local persistence
@@ -48,7 +48,7 @@ Mandatory data rules:
 
 ## Product-owner approval record
 
-**31 December 2026:** The product owner approved the architectural choice of Room for structured relational/session records and DataStore for small preferences. This approves the storage direction, not an immediate implementation or any encryption/backup behavior. Exact dependency versions, schema/migration strategy, transaction tests, DEC-014/015 privacy controls, and device validation remain required before implementation/production use. Encryption and backup details are proposed in ADR-0011 and require separate approval.
+**31 December 2026, reaffirmed 2 January 2027:** The product owner approved the architectural choice of Room for structured relational/session records and DataStore for small preferences for the Android prototype. This approves the storage direction, not an immediate implementation or any encryption/backup behavior. Exact dependency versions, schema/migration strategy, transaction tests, DEC-014/015 privacy controls, and device validation remain required before implementation/production use. Encryption and backup details are proposed in ADR-0011 and require separate approval.
 
 ## Consequences
 
